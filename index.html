@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>정빈이 겨울방학 공부 루틴</title>
+<style>
+  :root {
+    --bg: #FFF9ED;
+    --bg-accent: #FFEED2;
+    --card: #FFFFFF;
+    --fill: #F4F1EA;
+    --text: #1B1E28;
+    --quiet: #646B7A;
+    --line: rgba(27,30,40,0.08);
+    --primary: #FF4B3A;
+    --master: #7C3AED;
+    --master-soft: rgba(124,58,237,0.12);
+    --gmax: #E11D48;
+    --blue: #2F7DFF;
+    --blue-soft: rgba(47,125,255,0.12);
+    --green: #16B368;
+    --green-soft: rgba(22,179,104,0.14);
+    --gold: #FFB703;
+    --gold-soft: rgba(255,183,3,0.18);
+    --shadow: 0 6px 20px rgba(27,30,40,0.07);
+    --radius: 22px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1424;
+      --bg-accent: #1B2340;
+      --card: #1A2236;
+      --fill: rgba(255,255,255,0.08);
+      --text: #F5F7FC;
+      --quiet: #A5B0C7;
+      --line: rgba(255,255,255,0.1);
+      --primary: #FF5D4D;
+      --master: #A78BFA;
+      --master-soft: rgba(167,139,250,0.18);
+      --gmax: #FB7185;
+      --blue: #5C9DFF;
+      --blue-soft: rgba(92,157,255,0.18);
+      --green: #2DD484;
+      --green-soft: rgba(45,212,132,0.18);
+      --gold: #FFC933;
+      --gold-soft: rgba(255,201,51,0.2);
+      --shadow: 0 8px 24px rgba(0,0,0,0.34);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100vh;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    background-image:
+      radial-gradient(circle at 12% 4%, var(--bg-accent) 0%, transparent 40%),
+      radial-gradient(circle at 92% 10%, var(--master-soft) 0%, transparent 38%);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .title-font { font-family: Jua, Pretendard, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px 0; }
+  .brand h1 { margin: 0; font-size: 23px; line-height: 1.2; }
+  .brand p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 14px; border: none;
+    background: var(--card); color: var(--text); box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; flex-shrink: 0;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1E1B4B 0%, #3B1F74 52%, #7F1D1D 100%);
+    color: #fff; border-radius: var(--radius); padding: 18px;
+    box-shadow: 0 12px 28px rgba(30,27,75,0.28);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -26px; top: -26px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,113,133,0.4), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+  .lv-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+  }
+  .hero-stats { display: flex; align-items: baseline; gap: 6px; }
+  .hero-big { font-size: 32px; line-height: 1; font-weight: 800; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .xp-track { margin-top: 14px; height: 12px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; position: relative; z-index: 1; }
+  .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FFD43B, #FF5D4D, #E879F9); border-radius: 999px; transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .hero-foot { margin-top: 8px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--fill); padding: 5px; border-radius: 16px; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--quiet);
+    font-family: Jua, Pretendard, sans-serif; font-size: 16px;
+    padding: 11px 10px; border-radius: 12px; cursor: pointer; min-height: 44px;
+  }
+  .tab-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  /* Days */
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+  .day-btn {
+    border: none; background: var(--card); color: var(--quiet);
+    border-radius: 14px; padding: 10px 4px; min-height: 54px; cursor: pointer;
+    box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-size: 14px; font-weight: 700;
+  }
+  .day-btn.active { background: var(--master); color: #fff; }
+  .day-btn .dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+  .day-btn.has-done .dot { background: var(--green); }
+  .day-btn.active.has-done .dot { background: #FFD43B; }
+
+  /* Card */
+  .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .section-head h2 { margin: 0; font-size: 19px; }
+  .pill-info { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
+
+  /* Missions */
+  .missions { display: flex; flex-direction: column; gap: 10px; }
+  .mission {
+    width: 100%; text-align: left; border: 2px solid var(--line);
+    background: var(--card); color: var(--text); border-radius: 18px;
+    padding: 13px; min-height: 78px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+  }
+  .mission:active { transform: scale(0.97); }
+  .mission.legend-task { border-color: rgba(124,58,237,0.28); }
+  .mission.done { border-color: var(--green); background: var(--green-soft); }
+  .mission-check {
+    width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--quiet);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 18px; font-weight: 900; color: transparent; background: var(--card);
+  }
+  .mission.done .mission-check { background: var(--green); border-color: var(--green); color: #fff; }
+  .mission-body { flex: 1; min-width: 0; }
+  .mission-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+  .mission-time { font-size: 12px; font-weight: 700; color: var(--primary); }
+  .mission.legend-task .mission-time { color: var(--master); }
+  .mission.done .mission-time { color: var(--green); }
+  .ball-tag {
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  }
+  .tag-master { background: var(--master-soft); color: var(--master); }
+  .tag-normal { background: rgba(255,75,58,0.12); color: var(--primary); }
+  .mission-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .mission.done .mission-title { text-decoration: line-through; opacity: 0.78; }
+  .mission-desc { font-size: 13px; color: var(--quiet); margin-top: 2px; line-height: 1.3; }
+  .mission-ball { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  .clear-banner {
+    display: none; margin-top: 12px;
+    background: linear-gradient(135deg, #FFD43B, #FB7185, #A78BFA);
+    color: #1F1235; border-radius: 16px; padding: 14px 16px;
+    text-align: center; font-size: 16px; font-weight: 800;
+  }
+  .clear-banner.show { display: block; }
+
+  /* Dex filter pills */
+  .dex-filters { display: flex; gap: 6px; margin-bottom: 12px; }
+  .flt-btn {
+    border: none; background: var(--fill); color: var(--quiet);
+    font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; min-height: 38px;
+  }
+  .flt-btn.active { background: var(--master); color: #fff; }
+
+  /* Dex Grid */
+  .dex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .dex-grid { grid-template-columns: repeat(3, 1fr); } }
+  .dex-slot {
+    border: 2px solid var(--line); border-radius: 20px; background: var(--card);
+    padding: 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    position: relative; text-align: center;
+  }
+  .dex-slot.unlocked { border-color: rgba(124,58,237,0.38); }
+  .dex-slot.is-legend.unlocked { background: linear-gradient(180deg, rgba(124,58,237,0.12), var(--card)); border-color: rgba(124,58,237,0.65); }
+  .dex-slot.is-gmax.unlocked {
+    background: linear-gradient(180deg, rgba(225,29,72,0.18), rgba(124,58,237,0.12), var(--card));
+    border-color: #E11D48;
+    box-shadow: 0 0 18px rgba(225,29,72,0.28);
+  }
+  .dex-art { width: 82px; height: 82px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .dex-art svg { width: 80px; height: 80px; }
+  .dex-slot.locked .dex-art svg { filter: brightness(0.14) opacity(0.22); }
+  @media (prefers-color-scheme: dark) {
+    .dex-slot.locked .dex-art svg { filter: brightness(0.14) opacity(0.22); }
+  }
+  .dex-stage {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  }
+  .st-base { background: var(--fill); color: var(--quiet); }
+  .st-evo { background: var(--blue-soft); color: var(--blue); }
+  .st-gmax { background: #E11D48; color: #fff; }
+  .dex-name { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .dex-candy { font-size: 12px; color: var(--quiet); }
+  .evolve-btn {
+    margin-top: 4px; width: 100%; border: none; border-radius: 12px;
+    padding: 8px 10px; min-height: 38px;
+    background: linear-gradient(90deg, #7C3AED, #E11D48);
+    color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 14px;
+    cursor: pointer;
+    animation: pulseGlow 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  .dex-badge-type {
+    position: absolute; top: 8px; left: 8px;
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    background: var(--master); color: #fff;
+  }
+  .dex-badge-cnt {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: var(--primary); color: #fff;
+  }
+
+  /* Timer */
+  .timer-digits { font-family: "JetBrains Mono", Pretendard, monospace; font-size: 38px; font-weight: 800; line-height: 1; }
+  .timer-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .preset-btn { border: none; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+  .preset-btn.active { background: var(--blue); color: #fff; }
+  .timer-bar { height: 8px; border-radius: 999px; background: var(--fill); margin-top: 12px; overflow: hidden; }
+  .timer-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.4s linear; }
+  .timer-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-main { flex: 1; border: none; border-radius: 14px; min-height: 48px; background: var(--primary); color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 18px; cursor: pointer; }
+  .btn-sub { border: none; border-radius: 14px; min-height: 48px; padding: 0 18px; background: var(--fill); color: var(--text); font-weight: 700; font-size: 15px; cursor: pointer; }
+
+  /* Quick links */
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .link-tile { text-decoration: none; background: var(--fill); color: var(--text); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 3px; min-height: 60px; justify-content: center; }
+  .link-tile strong { font-size: 14px; }
+  .link-tile span { font-size: 12px; color: var(--quiet); }
+
+  /* Dramatic Pop-Out Overlay */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(12, 10, 28, 0.8);
+    backdrop-filter: blur(7px); display: none; align-items: center; justify-content: center;
+    z-index: 999; padding: 18px;
+  }
+  .overlay.show { display: flex; }
+  .pop-stage {
+    background: var(--card); border-radius: 30px; padding: 26px 20px 22px;
+    width: 100%; max-width: 350px; text-align: center; position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.52); overflow: hidden;
+  }
+  .pop-stage.gmax-mode {
+    background: linear-gradient(180deg, #3B0726 0%, #1E1B4B 100%);
+    color: #fff;
+    animation: gmaxShake 0.45s ease-in-out;
+  }
+  .pop-stage.legend-mode {
+    background: linear-gradient(180deg, #2E1065 0%, #172554 100%);
+    color: #fff;
+  }
+  @keyframes gmaxShake {
+    0%, 100% { transform: translate(0,0); }
+    20% { transform: translate(-8px, 4px); }
+    40% { transform: translate(8px, -4px); }
+    60% { transform: translate(-6px, -3px); }
+    80% { transform: translate(6px, 3px); }
+  }
+  .sunburst {
+    position: absolute; left: 50%; top: 42%; width: 380px; height: 380px;
+    margin-left: -190px; margin-top: -190px;
+    background: repeating-conic-gradient(from 0deg, rgba(255,212,59,0.28) 0deg 14deg, transparent 14deg 28deg);
+    border-radius: 50%; animation: spinSlow 8s linear infinite; pointer-events: none;
+  }
+  .pop-stage.gmax-mode .sunburst {
+    background: repeating-conic-gradient(from 0deg, rgba(251,113,133,0.42) 0deg 15deg, transparent 15deg 30deg);
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .capsule-wrap { position: relative; height: 186px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .ball-anim { width: 112px; height: 112px; animation: ballWobble 0.56s ease-in-out; }
+  @keyframes ballWobble {
+    0% { transform: scale(0.45) rotate(0deg); }
+    25% { transform: scale(1.12) rotate(-20deg); }
+    50% { transform: scale(1.06) rotate(20deg); }
+    75% { transform: scale(1.18) rotate(-14deg); }
+    100% { transform: scale(1.45) rotate(0deg); opacity: 0; }
+  }
+  .poke-pop {
+    width: 170px; height: 170px; display: none;
+    animation: pokeJump 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    filter: drop-shadow(0 14px 24px rgba(0,0,0,0.32));
+  }
+  .pop-stage.gmax-mode .poke-pop { width: 190px; height: 190px; }
+  @keyframes pokeJump {
+    0% { transform: scale(0.1) translateY(40px); opacity: 0; }
+    60% { transform: scale(1.22) translateY(-12px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .pop-title { margin: 4px 0 4px; font-size: 27px; position: relative; z-index: 2; }
+  .pop-msg { margin: 0 0 14px; font-size: 14px; opacity: 0.88; position: relative; z-index: 2; }
+  .pop-close {
+    width: 100%; border: none; border-radius: 16px; min-height: 50px;
+    background: var(--primary); color: #fff;
+    font-family: Jua, Pretendard, sans-serif; font-size: 19px;
+    cursor: pointer; position: relative; z-index: 2;
+  }
+  .pop-stage.legend-mode .pop-close { background: linear-gradient(90deg, #7C3AED, #2563EB); }
+  .pop-stage.gmax-mode .pop-close { background: linear-gradient(90deg, #E11D48, #F59E0B); }
+  .hidden { display: none !important; }
+  #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1200; }
+
+  .art-frame {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 18px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: 2px solid rgba(168,85,247,0.35); box-shadow: 0 4px 12px rgba(168,85,247,0.12);
+  }
+  .art-frame.normal-bg { background: #FFFFFF; border: 1.5px solid rgba(0,0,0,0.06); }
+  .art-frame img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .dex-slot.locked .art-frame img { filter: brightness(0.08) opacity(0.35); }
+  @media (prefers-color-scheme: dark) {
+    .dex-slot.locked .art-frame img { filter: brightness(0) invert(1) opacity(0.22); }
+  }
+  .art-frame.evo-frame {
+    box-shadow: 0 0 0 3px #FACC15, 0 0 18px rgba(250,204,21,0.65);
+  }
+  .art-frame.evo-frame img { transform: scale(1.07); }
+  .art-frame.gmax-frame {
+    box-shadow: 0 0 0 3.5px #E11D48, 0 0 26px rgba(225,29,72,0.85), 0 0 42px rgba(251,113,133,0.55);
+  }
+  .art-frame.gmax-frame img { transform: scale(1.13); filter: saturate(1.22) contrast(1.08); }
+  .gmax-clouds {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+  .dex-art { width: 92px; height: 92px; border-radius: 18px; }
+  .poke-pop { width: 196px; height: 196px; border-radius: 26px; overflow: hidden; }
+  .pop-stage.gmax-mode .poke-pop { width: 214px; height: 214px; }
+
+
+  .focus-card {
+    background: var(--card); border-radius: 24px; padding: 20px;
+    border: 2.5px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px;
+    cursor: pointer; width: 100%; text-align: left;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .focus-card:active { transform: scale(0.985); }
+  .focus-card.legend-focus {
+    border-color: rgba(124,58,237,0.45);
+    background: linear-gradient(155deg, rgba(124,58,237,0.09), var(--card) 55%);
+  }
+  .focus-eyebrow {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px; font-weight: 800; color: var(--sub);
+  }
+  .focus-now-pill {
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .focus-card.legend-focus .focus-now-pill { background: var(--purple); }
+  .focus-main { display: flex; align-items: center; gap: 14px; }
+  .focus-ball { width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .focus-ball svg { width: 48px; height: 48px; }
+  .focus-title { font-size: 21px; font-weight: 900; line-height: 1.25; }
+  .focus-desc { font-size: 14px; color: var(--sub); margin-top: 3px; }
+  .focus-cta {
+    width: 100%; text-align: center; padding: 13px; border-radius: 14px;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 15px;
+  }
+  .focus-card.legend-focus .focus-cta { background: var(--purple); }
+  .toggle-all-btn {
+    width: 100%; padding: 11px 14px; border-radius: 14px;
+    background: transparent; border: 1.5px dashed var(--border);
+    color: var(--sub); font-size: 13px; font-weight: 800; cursor: pointer;
+    margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .missions.collapsed { display: none; }
+
+
+  .backup-box {
+    margin-top: 16px; background: var(--card); border-radius: 18px;
+    border: 1.5px solid var(--border); padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .backup-title { font-size: 14px; font-weight: 800; }
+  .backup-desc { font-size: 12px; color: var(--sub); line-height: 1.45; }
+  .backup-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bk-btn {
+    padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; text-align: center;
+  }
+  .bk-btn.primary { background: var(--blue); color: #fff; border-color: transparent; }
+  .bk-textarea {
+    width: 100%; min-height: 54px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--ink); padding: 8px 10px; font-size: 11px;
+    font-family: monospace; resize: vertical;
+  }
+  .bk-restore-panel { display: none; flex-direction: column; gap: 8px; }
+  .bk-restore-panel.open { display: flex; }
+  .toast {
+    position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%) translateY(20px); background: rgba(24,18,43,0.92);
+    color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 999;
+    white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+  :root {
+    --sub: var(--quiet);
+    --border: var(--line);
+    --ink: var(--text);
+    --purple: var(--master);
+  }
+  .tabs { grid-template-columns: repeat(3, 1fr); }
+  .tab-btn { font-size: 14px; padding: 11px 6px; white-space: nowrap; }
+
+  /* Explicit Save Button Bar */
+  .save-bar {
+    margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 14px; border-radius: 16px;
+    background: var(--fill); border: 1.5px solid var(--line);
+  }
+  .save-meta { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .save-meta strong { display: block; color: var(--text); font-size: 13px; }
+  .save-btn {
+    border: none; border-radius: 14px; padding: 12px 16px; min-height: 46px;
+    background: linear-gradient(90deg, #16B368, #0D9488); color: #fff;
+    font-family: Jua, Pretendard, sans-serif; font-size: 16px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(22,179,104,0.3); white-space: nowrap; flex-shrink: 0;
+  }
+  .save-btn:active { transform: scale(0.95); }
+
+  /* iOS Clock Style Timer & Stopwatch */
+  .clock-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--fill); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .clock-seg-btn {
+    border: none; background: transparent; color: var(--quiet);
+    font-size: 14px; font-weight: 800; padding: 9px 8px; border-radius: 9px; cursor: pointer; min-height: 38px;
+  }
+  .clock-seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .ios-clock-face {
+    background: #0A0A0D; color: #FFFFFF; border-radius: 22px; padding: 20px 16px 16px;
+    text-align: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .ios-digits {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "JetBrains Mono", monospace;
+    font-size: 52px; font-weight: 200; letter-spacing: -0.02em; line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .ios-sub { font-size: 12px; color: rgba(255,255,255,0.62); margin-top: 4px; }
+  .ios-btn-row {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 280px; margin: 18px auto 0;
+  }
+  .ios-circle-wrap {
+    width: 78px; height: 78px; border-radius: 50%; padding: 3px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ios-circle-wrap.gray { border: 2px solid #3A3A3C; }
+  .ios-circle-wrap.green { border: 2px solid #0E3D22; }
+  .ios-circle-wrap.red { border: 2px solid #4A1414; }
+  .ios-circle-wrap.orange { border: 2px solid #5B3309; }
+  .ios-circle {
+    width: 100%; height: 100%; border-radius: 50%; border: none;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ios-circle.gray { background: #333336; color: #FFFFFF; }
+  .ios-circle.green { background: #0C3A20; color: #30D158; }
+  .ios-circle.red { background: #3D1212; color: #FF453A; }
+  .ios-circle.orange { background: #3B2308; color: #FF9F0A; }
+  .ios-circle:active { opacity: 0.72; transform: scale(0.95); }
+  .ios-laps {
+    margin-top: 14px; max-height: 150px; overflow-y: auto;
+    border-top: 1px solid rgba(255,255,255,0.12); text-align: left;
+  }
+  .ios-lap-row {
+    display: flex; justify-content: space-between; padding: 9px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ios-lap-row.best { color: #30D158; }
+  .ios-lap-row.worst { color: #FF453A; }
+
+  /* Battle Tab */
+  .battle-lock {
+    text-align: center; padding: 26px 16px;
+    background: linear-gradient(160deg, rgba(124,58,237,0.1), var(--card));
+    border-radius: 20px; border: 2px dashed rgba(124,58,237,0.38);
+  }
+  .battle-lock-icon { font-size: 46px; margin-bottom: 8px; }
+  .lock-checks { display: flex; flex-direction: column; gap: 8px; max-width: 280px; margin: 14px auto 16px; text-align: left; }
+  .lock-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border: 1.5px solid var(--line);
+    padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700;
+  }
+  .lock-row.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .battle-picker {
+    display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pick-chip {
+    min-width: 78px; flex-shrink: 0; border: 2px solid var(--line);
+    background: var(--card); color: var(--text); border-radius: 16px;
+    padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; font-size: 11px; font-weight: 800;
+  }
+  .pick-chip svg { width: 46px; height: 46px; }
+  .pick-chip.active { border-color: var(--master); background: var(--master-soft); }
+  .arena {
+    background: linear-gradient(180deg, #1E1B4B 0%, #312E81 55%, #064E3B 100%);
+    color: #fff; border-radius: 22px; padding: 16px 14px; margin-top: 10px;
+    box-shadow: 0 12px 28px rgba(30,27,75,0.3);
+  }
+  .fighter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .fighter-hud { flex: 1; background: rgba(0,0,0,0.36); border-radius: 14px; padding: 8px 10px; }
+  .fighter-name { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .hp-track { height: 10px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #22C55E, #A3E635); border-radius: 999px; transition: width 0.3s ease; }
+  .hp-fill.low { background: linear-gradient(90deg, #EF4444, #F97316); }
+  .fighter-sprite { width: 102px; height: 102px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fighter-sprite svg { width: 100px; height: 100px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
+  .hit-shake { animation: hitShake 0.32s ease; }
+  @keyframes hitShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-6px); }
+  }
+  .battle-log {
+    background: rgba(0,0,0,0.42); border-radius: 14px; padding: 11px 12px;
+    font-size: 13px; line-height: 1.45; min-height: 48px; margin: 12px 0;
+    color: #FEF08A; font-weight: 700; text-align: center;
+  }
+  .battle-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .move-btn {
+    border: none; border-radius: 14px; padding: 12px 6px; min-height: 52px;
+    font-family: Jua, Pretendard, sans-serif; font-size: 14px; color: #fff;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .move-btn span { font-family: Pretendard, sans-serif; font-size: 11px; opacity: 0.85; font-weight: 700; }
+  .move-btn.atk { background: linear-gradient(180deg, #2563EB, #1D4ED8); }
+  .move-btn.spc { background: linear-gradient(180deg, #E11D48, #BE123C); }
+  .move-btn.def { background: linear-gradient(180deg, #0D9488, #0F766E); }
+  .move-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .win-pill {
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--gold-soft); color: #B45309;
+  }
+
+</style>
+</head>
+<body>
+<canvas id="fx-canvas"></canvas>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <h1 class="title-font">⚡ 정빈이 포켓몬 공부 루틴</h1>
+      <p id="today-label">숙제는 전설 포켓몬! 놀이는 일반 포켓몬!</p>
+    </div>
+    <button class="icon-btn" id="sound-btn" aria-label="효과음">🔊</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="lv-badge">
+        <span id="lv-text">Lv.1 트레이너</span>
+        <span>·</span>
+        <span id="xp-text">0 XP</span>
+      </div>
+      <div class="hero-stats">
+        <span class="hero-big title-font" id="done-count">0/5</span>
+        <span class="hero-sub">완료</span>
+      </div>
+    </div>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    <div class="hero-foot">
+      <span id="dex-progress">포켓몬 도감 0 / 44 · 거다이맥스 0</span>
+      <span id="next-lv-text">다음 레벨까지 100 XP</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-today">오늘 미션</button>
+    <button class="tab-btn" id="tab-dex">포켓몬 도감</button>
+    <button class="tab-btn" id="tab-battle">⚔️ 배틀 게임</button>
+  </div>
+
+  <!-- TODAY -->
+  <div id="view-today">
+    <div class="days" id="days-row"></div>
+    <div class="card">
+      <div class="section-head">
+        <h2 class="title-font" id="day-heading">오늘 미션</h2>
+        <span class="pill-info" id="academy-chip">학원 일정</span>
+      </div>
+      <div id="focus-slot"></div>
+      <button type="button" class="toggle-all-btn" id="toggle-all-btn">전체 미션 보기 ▼</button>
+      <div class="missions collapsed" id="missions-list"></div>
+      <div class="clear-banner title-font" id="clear-banner">👑 오늘 미션 올클리어! 거다이맥스 파워 폭발! 👑</div>
+      <div class="save-bar">
+        <div class="save-meta">
+          <strong>💾 오늘 기록 안전 저장</strong>
+          <span id="save-status-text">체크할 때마다 자동 저장돼요</span>
+        </div>
+        <button type="button" class="save-btn" id="save-now-btn">저장하기</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="section-head" style="margin-bottom:10px;">
+        <h2 class="title-font">⏱ 공부 시계</h2>
+        <span class="pill-info" id="timer-status">20분 타이머</span>
+      </div>
+      <div class="clock-seg">
+        <button type="button" class="clock-seg-btn active" id="mode-timer-btn">20분 타이머</button>
+        <button type="button" class="clock-seg-btn" id="mode-sw-btn">스톱워치</button>
+      </div>
+      <!-- 20-min Timer Panel -->
+      <div id="panel-timer">
+        <div class="ios-clock-face">
+          <div class="ios-digits" id="timer-digits">20:00</div>
+          <div class="ios-sub" id="timer-sub">20분 집중 완료 시 전설 사탕 보상!</div>
+          <div class="timer-bar" style="background:rgba(255,255,255,0.16);margin-top:14px;"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
+          <div class="ios-btn-row">
+            <div class="ios-circle-wrap gray"><button type="button" class="ios-circle gray" id="timer-reset">취소</button></div>
+            <div class="ios-circle-wrap green" id="timer-toggle-wrap"><button type="button" class="ios-circle green" id="timer-toggle">시작</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- iPhone Stopwatch Panel -->
+      <div id="panel-sw" class="hidden">
+        <div class="ios-clock-face">
+          <div class="ios-digits" id="sw-digits">00:00.00</div>
+          <div class="ios-sub">공부한 시간을 재 보세요</div>
+          <div class="ios-btn-row">
+            <div class="ios-circle-wrap gray"><button type="button" class="ios-circle gray" id="sw-lap-reset">재설정</button></div>
+            <div class="ios-circle-wrap green" id="sw-toggle-wrap"><button type="button" class="ios-circle green" id="sw-toggle">시작</button></div>
+          </div>
+          <div class="ios-laps" id="sw-laps"></div>
+        </div>
+      </div>
+    </div>
+<div class="card" style="margin-top:14px;">
+      <div class="section-head" style="margin-bottom:10px;">
+        <h2 class="title-font">📺 바로 보기 · EBS</h2>
+      </div>
+      <div class="links">
+        <a class="link-tile" href="https://home.ebs.co.kr/dqhistory/main" target="_blank" rel="noopener">
+          <strong>덩이랑 쾡이랑 한국사</strong>
+          <span>EBS 1TV 저녁 6:40</span>
+        </a>
+        <a class="link-tile" href="https://primary.ebs.co.kr/course/view?courseId=100007215&left=grade" target="_blank" rel="noopener">
+          <strong>어휘가 문해력이다 5-1</strong>
+          <span>손은지 쌤 · 20강 무료</span>
+        </a>
+        <a class="link-tile" href="https://primary.ebs.co.kr/course/primary/index" target="_blank" rel="noopener">
+          <strong>EBS 겨울방학생활 4학년</strong>
+          <span>월·화 10:45 PLUS2 / 목 11:00 2TV</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEX -->
+  <div id="view-dex" class="hidden">
+    <div class="card">
+      <div class="section-head">
+        <h2 class="title-font">🟣 포켓몬 도감 · 진화 · 거다이맥스</h2>
+        <span class="pill-info" id="dex-badge">0 / 44</span>
+      </div>
+      <div class="dex-filters">
+        <button class="flt-btn active" data-flt="all">전체</button>
+        <button class="flt-btn" data-flt="legend">🟣 전설 (숙제)</button>
+        <button class="flt-btn" data-flt="normal">🔴 일반 (놀이)</button>
+      </div>
+      <div class="dex-grid" id="dex-grid"></div>
+    <div class="backup-box">
+      <div class="backup-title">💾 도감 백업 · 복원</div>
+      <div class="backup-desc">새 파일로 바꿀 때 기록이 날아가지 않게 미리 저장해 두세요!</div>
+      <div class="backup-btns">
+        <button type="button" class="bk-btn primary" id="bk-copy-btn">백업 코드 복사</button>
+        <button type="button" class="bk-btn" id="bk-dl-btn">백업 파일 저장</button>
+        <button type="button" class="bk-btn" id="bk-open-restore">코드로 복원</button>
+        <label class="bk-btn" style="display:flex;align-items:center;justify-content:center;">
+          파일로 복원<input type="file" id="bk-file-input" accept=".json,application/json,text/plain" style="display:none;">
+        </label>
+      </div>
+      <div class="bk-restore-panel" id="bk-restore-panel">
+        <textarea class="bk-textarea" id="bk-textarea" placeholder="복사해 둔 백업 코드를 여기에 붙여 넣으세요"></textarea>
+        <button type="button" class="bk-btn primary" id="bk-apply-btn">이 코드로 도감 복원하기</button>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- BATTLE -->
+  <div id="view-battle" class="hidden">
+    <div class="card">
+      <div class="section-head">
+        <h2 class="title-font">⚔️ 포켓몬 배틀 미니게임</h2>
+        <span class="win-pill" id="battle-wins-pill">승리 0회</span>
+      </div>
+      <div id="battle-lock-box" class="battle-lock">
+        <div class="battle-lock-icon">🔒</div>
+        <h3 class="title-font" style="margin:0 0 6px;font-size:21px;">오늘 숙제 1·2를 모두 끝내면 열려요!</h3>
+        <p style="margin:0;font-size:13px;color:var(--quiet);">숙제를 다 하면 내가 모은 포켓몬으로 대결할 수 있어요!</p>
+        <div class="lock-checks" id="lock-checks"></div>
+        <button type="button" class="btn-main" id="go-today-hw-btn" style="max-width:240px;margin:0 auto;">오늘 숙제 하러 가기</button>
+      </div>
+      <div id="battle-play-box" class="hidden">
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">내 포켓몬 고르기 (모은 포켓몬)</div>
+        <div class="battle-picker" id="battle-picker"></div>
+        <div class="arena">
+          <div class="fighter-row">
+            <div class="fighter-hud">
+              <div class="fighter-name"><span id="enemy-name">야생 상대</span><span id="enemy-hp-text">100/100</span></div>
+              <div class="hp-track"><div class="hp-fill" id="enemy-hp-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="fighter-sprite" id="enemy-sprite"></div>
+          </div>
+          <div class="battle-log" id="battle-log">포켓몬을 고르고 배틀을 시작하세요!</div>
+          <div class="fighter-row">
+            <div class="fighter-sprite" id="player-sprite"></div>
+            <div class="fighter-hud">
+              <div class="fighter-name"><span id="player-name">내 포켓몬</span><span id="player-hp-text">100/100</span></div>
+              <div class="hp-track"><div class="hp-fill" id="player-hp-fill" style="width:100%;"></div></div>
+            </div>
+          </div>
+          <div class="battle-moves" style="margin-top:14px;">
+            <button type="button" class="move-btn atk" id="mv-atk">⚡ 일반 공격<span>안정 데미지</span></button>
+            <button type="button" class="move-btn spc" id="mv-spc">🔥 필살기<span id="spc-cd">강력! (준비됨)</span></button>
+            <button type="button" class="move-btn def" id="mv-def">🛡️ 방어<span>막기 + 회복</span></button>
+          </div>
+          <button type="button" class="btn-sub" id="battle-restart-btn" style="width:100%;margin-top:10px;background:rgba(255,255,255,0.16);color:#fff;">🔄 새 상대와 배틀하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="pop-stage" id="pop-stage">
+    <div class="sunburst"></div>
+    <div class="capsule-wrap">
+      <div id="ball-holder"></div>
+      <div class="poke-pop" id="poke-pop"></div>
+    </div>
+    <div id="pop-badge-wrap" style="position:relative;z-index:2;margin-bottom:4px;"></div>
+    <h3 class="pop-title title-font" id="pop-title">뮤츠 등장!</h3>
+    <p class="pop-msg" id="pop-msg">사탕 획득!</p>
+    <button class="pop-close" id="pop-close">야호! 계속하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  // Helper: Pokeball / Masterball SVGs
+  const BALL_MASTER = `<svg class="ball-anim" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="6"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#7C3AED" stroke="#18122B" stroke-width="6"/><ellipse cx="26" cy="36" rx="10" ry="7" transform="rotate(-35 26 36)" fill="#EC4899"/><ellipse cx="94" cy="36" rx="10" ry="7" transform="rotate(35 94 36)" fill="#EC4899"/><path d="M47 44 L54 28 L60 39 L66 28 L73 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="6"/><circle cx="60" cy="60" r="6" fill="#FFD43B"/></svg>`;
+  const BALL_NORMAL = `<svg class="ball-anim" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="6"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#FF4B3A" stroke="#18122B" stroke-width="6"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="6"/></svg>`;
+  const MINI_MASTER = `<svg width="36" height="36" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="7"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#7C3AED" stroke="#18122B" stroke-width="7"/><circle cx="28" cy="36" r="8" fill="#EC4899"/><circle cx="92" cy="36" r="8" fill="#EC4899"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="7"/></svg>`;
+  const MINI_NORMAL = `<svg width="36" height="36" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="7"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#FF4B3A" stroke="#18122B" stroke-width="7"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="7"/></svg>`;
+
+  // Dynamax red-pink cloud aura wrapper
+  function gmaxAura(inner) {
+    return `<svg viewBox="0 0 140 140">
+      <defs>
+        <radialGradient id="gx" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FB7185" stop-opacity="0.7"/>
+          <stop offset="65%" stop-color="#E11D48" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="70" cy="70" r="66" fill="url(#gx)"/>
+      <g transform="translate(10,16) scale(1)">${inner}</g>
+      <ellipse cx="44" cy="24" rx="18" ry="8" fill="#FB7185" opacity="0.92"/>
+      <ellipse cx="70" cy="18" rx="22" ry="9" fill="#FF4D6D" opacity="0.95"/>
+      <ellipse cx="96" cy="25" rx="16" ry="7" fill="#FB7185" opacity="0.9"/>
+      <ellipse cx="58" cy="22" rx="10" ry="4" fill="#FFF1F2" opacity="0.6"/>
+      <path d="M22 46 L14 62 L24 62 L18 76" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M118 44 L126 60 L116 60 L122 76" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Stylized Pokemon Artwork Builder (distinctive silhouettes, colors, evolution visuals!)
+  const POKEMON = [
+    // LEGENDARY (숙제 · 공부 보상!)
+    {
+      id: 'mewtwo', group: 'legend',
+      stages: ['뮤츠', '메가뮤츠', '거다이맥스 뮤츠'],
+      color: '#C084FC', accent: '#6B21A8',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M78 86 Q112 84 104 52 Q98 72 82 70 Z" fill="#9333EA" stroke="#1E1B4B" stroke-width="4"/><path d="M40 34 L36 14 L52 28 Z" fill="#E9D5FF" stroke="#1E1B4B" stroke-width="4"/><path d="M80 34 L84 14 L68 28 Z" fill="#E9D5FF" stroke="#1E1B4B" stroke-width="4"/><ellipse cx="60" cy="76" rx="26" ry="26" fill="#E9D5FF" stroke="#1E1B4B" stroke-width="4"/><ellipse cx="60" cy="44" rx="24" ry="20" fill="#F3E8FF" stroke="#1E1B4B" stroke-width="4"/><ellipse cx="50" cy="44" rx="5" ry="6" fill="#7E22CE"/><ellipse cx="70" cy="44" rx="5" ry="6" fill="#7E22CE"/><path d="M50 56 Q60 61 70 56" fill="none" stroke="#1E1B4B" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(168,85,247,0.22)"/><path d="M40 34 Q60 2 80 34" fill="none" stroke="#A855F7" stroke-width="7" stroke-linecap="round"/><ellipse cx="60" cy="76" rx="26" ry="27" fill="#DDD6FE" stroke="#3B0764" stroke-width="4"/><ellipse cx="60" cy="46" rx="25" ry="21" fill="#F5F3FF" stroke="#3B0764" stroke-width="4"/><ellipse cx="49" cy="45" rx="6" ry="6" fill="#C026D3"/><ellipse cx="71" cy="45" rx="6" ry="6" fill="#C026D3"/><path d="M48 58 Q60 64 72 58" fill="none" stroke="#3B0764" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'rayquaza', group: 'legend',
+      stages: ['레쿠쟈', '메가레쿠쟈', '거다이맥스 레쿠쟈'],
+      color: '#10B981', accent: '#065F46',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M22 88 Q20 40 60 32 Q100 24 96 66 Q92 98 54 96 Q38 95 22 88 Z" fill="#10B981" stroke="#064E3B" stroke-width="4"/><path d="M36 30 L24 14 L48 24 Z" fill="#FDE047" stroke="#064E3B" stroke-width="3"/><path d="M80 28 L96 12 L72 24 Z" fill="#FDE047" stroke="#064E3B" stroke-width="3"/><circle cx="52" cy="48" r="5" fill="#FDE047" stroke="#064E3B" stroke-width="2"/><circle cx="72" cy="48" r="5" fill="#FDE047" stroke="#064E3B" stroke-width="2"/><path d="M46 62 L62 66 L78 60" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="76" r="6" fill="none" stroke="#FDE047" stroke-width="3"/><circle cx="80" cy="80" r="6" fill="none" stroke="#FDE047" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(16,185,129,0.22)"/><path d="M18 90 Q16 34 60 28 Q104 22 98 68 Q94 102 52 98 Z" fill="#059669" stroke="#022C22" stroke-width="4"/><path d="M20 46 Q4 28 28 28" fill="none" stroke="#FDE047" stroke-width="5"/><path d="M98 44 Q116 26 92 26" fill="none" stroke="#FDE047" stroke-width="5"/><circle cx="50" cy="48" r="6" fill="#FDE047" stroke="#022C22" stroke-width="2"/><circle cx="72" cy="48" r="6" fill="#FDE047" stroke="#022C22" stroke-width="2"/><path d="M44 62 Q60 72 78 60" fill="none" stroke="#F97316" stroke-width="4.5"/></svg>`
+    },
+    {
+      id: 'zacian', group: 'legend',
+      stages: ['자시안', '검왕 자시안', '거다이맥스 자시안'],
+      color: '#38BDF8', accent: '#0369A1',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M32 46 L22 18 L48 36 Z" fill="#0EA5E9" stroke="#0F172A" stroke-width="4"/><path d="M88 46 L98 18 L72 36 Z" fill="#EC4899" stroke="#0F172A" stroke-width="4"/><circle cx="60" cy="62" r="32" fill="#38BDF8" stroke="#0F172A" stroke-width="4"/><path d="M36 58 Q60 40 84 58 L80 86 Q60 98 40 86 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/><circle cx="48" cy="58" r="5" fill="#0F172A"/><circle cx="72" cy="58" r="5" fill="#0F172A"/><path d="M22 74 L98 62" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/><path d="M90 56 L106 60 L92 70 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.24)"/><path d="M28 42 L18 14 L50 32 Z" fill="#FDE047" stroke="#0F172A" stroke-width="4"/><path d="M92 42 L102 14 L70 32 Z" fill="#FDE047" stroke="#0F172A" stroke-width="4"/><circle cx="60" cy="62" r="33" fill="#0284C7" stroke="#0F172A" stroke-width="4"/><circle cx="48" cy="58" r="5.5" fill="#FDE047"/><circle cx="72" cy="58" r="5.5" fill="#FDE047"/><path d="M14 78 L106 54" stroke="#38BDF8" stroke-width="9" stroke-linecap="round"/><path d="M14 78 L106 54" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'arceus', group: 'legend',
+      stages: ['아르세우스', '빛의 아르세우스', '거다이맥스 아르세우스'],
+      color: '#FDE047', accent: '#A16207',
+      baseSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="36" fill="none" stroke="#FACC15" stroke-width="10"/><circle cx="60" cy="62" r="36" fill="none" stroke="#1E293B" stroke-width="2"/><circle cx="34" cy="40" r="6" fill="#22C55E"/><circle cx="86" cy="40" r="6" fill="#22C55E"/><circle cx="34" cy="84" r="6" fill="#22C55E"/><circle cx="86" cy="84" r="6" fill="#22C55E"/><ellipse cx="60" cy="62" rx="22" ry="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/><path d="M46 52 L56 56 L46 60 Z" fill="#16A34A"/><path d="M74 52 L64 56 L74 60 Z" fill="#16A34A"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(250,204,21,0.3)"/><circle cx="60" cy="62" r="40" fill="none" stroke="#FDE047" stroke-width="11"/><ellipse cx="60" cy="62" rx="24" ry="30" fill="#FFFBEB" stroke="#92400E" stroke-width="4"/><circle cx="50" cy="54" r="5" fill="#16A34A"/><circle cx="70" cy="54" r="5" fill="#16A34A"/><path d="M60 12 L60 28 M60 96 L60 112" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 'lugia', group: 'legend',
+      stages: ['루기아', '폭풍 루기아', '거다이맥스 루기아'],
+      color: '#60A5FA', accent: '#1D4ED8',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M12 52 Q36 22 54 58 L20 76 Z" fill="#E2E8F0" stroke="#1E3A8A" stroke-width="4"/><path d="M108 52 Q84 22 66 58 L100 76 Z" fill="#E2E8F0" stroke="#1E3A8A" stroke-width="4"/><ellipse cx="60" cy="64" rx="26" ry="32" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/><ellipse cx="60" cy="70" rx="17" ry="20" fill="#3B82F6"/><path d="M44 42 Q50 32 56 42" fill="#1E3A8A"/><path d="M64 42 Q70 32 76 42" fill="#1E3A8A"/><circle cx="50" cy="48" r="4" fill="#0F172A"/><circle cx="70" cy="48" r="4" fill="#0F172A"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(96,165,250,0.28)"/><path d="M6 48 Q34 14 54 58 L16 80 Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="4"/><path d="M114 48 Q86 14 66 58 L104 80 Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="4"/><ellipse cx="60" cy="64" rx="27" ry="33" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="4"/><ellipse cx="60" cy="70" rx="18" ry="21" fill="#1D4ED8"/><circle cx="50" cy="48" r="5" fill="#1E3A8A"/><circle cx="70" cy="48" r="5" fill="#1E3A8A"/></svg>`
+    },
+    {
+      id: 'eternatus', group: 'legend',
+      stages: ['무한다이노', '다이나믹스 무한다이노', '무한다이맥스'],
+      color: '#F43F5E', accent: '#881337',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M22 36 L44 58 L18 76 L50 86 L60 108 L70 86 L102 76 L76 58 L98 36 L68 44 L60 16 L52 44 Z" fill="#312E81" stroke="#F43F5E" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="60" r="18" fill="#FB7185" stroke="#fff" stroke-width="3"/><circle cx="60" cy="60" r="8" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="rgba(244,63,94,0.32)"/><path d="M14 28 L42 54 L12 78 L48 88 L60 112 L72 88 L108 78 L78 54 L106 28 L70 42 L60 10 L50 42 Z" fill="#881337" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="60" r="21" fill="#38BDF8" stroke="#fff" stroke-width="3"/><circle cx="60" cy="60" r="10" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'lunala', group: 'legend',
+      stages: ['루나아라', '풀문 루나아라', '거다이맥스 루나아라'],
+      color: '#6366F1', accent: '#312E81',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M16 58 Q36 16 60 54 Q84 16 104 58 Q86 88 60 76 Q34 88 16 58 Z" fill="#312E81" stroke="#FDE047" stroke-width="4"/><circle cx="60" cy="54" r="20" fill="#1E1B4B" stroke="#FDE047" stroke-width="3.5"/><path d="M50 48 A12 12 0 1 0 70 48 A9 9 0 1 1 50 48 Z" fill="#FDE047"/><circle cx="52" cy="56" r="3.5" fill="#38BDF8"/><circle cx="68" cy="56" r="3.5" fill="#38BDF8"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(99,102,241,0.28)"/><path d="M10 56 Q34 10 60 52 Q86 10 110 56 Q90 94 60 78 Q30 94 10 56 Z" fill="#4338CA" stroke="#FDE047" stroke-width="4.5"/><circle cx="60" cy="54" r="22" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><circle cx="60" cy="54" r="10" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'solgaleo', group: 'legend',
+      stages: ['솔가레오', '라이징 솔가레오', '거다이맥스 솔가레오'],
+      color: '#F59E0B', accent: '#B45309',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M60 10 L70 30 L92 20 L84 42 L106 46 L88 60 L106 76 L84 78 L92 100 L70 90 L60 110 L50 90 L28 100 L36 78 L14 76 L32 60 L14 46 L36 42 L28 20 L50 30 Z" fill="#FB923C" stroke="#7C2D12" stroke-width="3"/><circle cx="60" cy="60" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="60" cy="54" rx="16" ry="10" fill="#0F172A"/><circle cx="52" cy="54" r="3.5" fill="#38BDF8"/><circle cx="68" cy="54" r="3.5" fill="#38BDF8"/><path d="M54 68 L60 74 L66 68" fill="none" stroke="#1E293B" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(251,146,60,0.28)"/><path d="M60 6 L72 28 L96 16 L86 40 L112 46 L90 60 L112 76 L86 80 L96 104 L72 92 L60 114 L48 92 L24 104 L34 80 L8 76 L30 60 L8 46 L34 40 L24 16 L48 28 Z" fill="#FDE047" stroke="#EA580C" stroke-width="3.5"/><circle cx="60" cy="60" r="29" fill="#FFFBEB" stroke="#9A3412" stroke-width="4"/><ellipse cx="60" cy="54" rx="17" ry="11" fill="#1E1B4B"/><circle cx="52" cy="54" r="4" fill="#FDE047"/><circle cx="68" cy="54" r="4" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'giratina', group: 'legend',
+      stages: ['기라티나', '오리진 기라티나', '거다이맥스 기라티나'],
+      color: '#EF4444', accent: '#7F1D1D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M16 32 L46 56 L14 82 L44 74 Z" fill="#1E293B" stroke="#EF4444" stroke-width="3.5"/><path d="M104 32 L74 56 L106 82 L76 74 Z" fill="#1E293B" stroke="#EF4444" stroke-width="3.5"/><circle cx="60" cy="62" r="30" fill="#334155" stroke="#0F172A" stroke-width="4"/><rect x="42" y="34" width="36" height="12" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="3"/><circle cx="49" cy="58" r="5" fill="#EF4444"/><circle cx="71" cy="58" r="5" fill="#EF4444"/><rect x="40" y="72" width="40" height="8" rx="4" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(239,68,68,0.26)"/><path d="M8 22 L44 52 L8 88 L46 78 Z" fill="#0F172A" stroke="#EF4444" stroke-width="4"/><path d="M112 22 L76 52 L112 88 L74 78 Z" fill="#0F172A" stroke="#EF4444" stroke-width="4"/><circle cx="60" cy="62" r="31" fill="#1E293B" stroke="#FDE047" stroke-width="4"/><circle cx="49" cy="58" r="5.5" fill="#EF4444"/><circle cx="71" cy="58" r="5.5" fill="#EF4444"/></svg>`
+    },
+    {
+      id: 'kyogre', group: 'legend',
+      stages: ['가이오가', '원시 가이오가', '거다이맥스 가이오가'],
+      color: '#2563EB', accent: '#1E3A8A',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M12 64 Q24 38 42 60 L20 82 Z" fill="#2563EB" stroke="#0F172A" stroke-width="4"/><path d="M108 64 Q96 38 78 60 L100 82 Z" fill="#2563EB" stroke="#0F172A" stroke-width="4"/><ellipse cx="60" cy="64" rx="38" ry="24" fill="#1D4ED8" stroke="#0F172A" stroke-width="4"/><path d="M30 56 L46 62 L34 72" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M90 56 L74 62 L86 72" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="52" r="4.5" fill="#FDE047"/><circle cx="72" cy="52" r="4.5" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(37,99,235,0.28)"/><ellipse cx="60" cy="64" rx="42" ry="28" fill="#1E3A8A" stroke="#38BDF8" stroke-width="4"/><path d="M26 52 L48 64 L30 78" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/><path d="M94 52 L72 64 L90 78" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/><circle cx="48" cy="52" r="5" fill="#38BDF8"/><circle cx="72" cy="52" r="5" fill="#38BDF8"/></svg>`
+    },
+    {
+      id: 'groudon', group: 'legend',
+      stages: ['그란돈', '원시 그란돈', '거다이맥스 그란돈'],
+      color: '#DC2626', accent: '#7F1D1D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M24 46 L42 22 L56 40 L74 22 L92 44" fill="none" stroke="#991B1B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="42" width="68" height="50" rx="22" fill="#DC2626" stroke="#1E1B18" stroke-width="4"/><path d="M38 62 L52 62 M68 62 L82 62 M60 48 L60 84" stroke="#1E1B18" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="54" r="4.5" fill="#FDE047"/><circle cx="72" cy="54" r="4.5" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(220,38,38,0.28)"/><rect x="22" y="38" width="76" height="56" rx="24" fill="#B91C1C" stroke="#FDE047" stroke-width="4.5"/><path d="M34 62 L52 62 M68 62 L86 62 M60 44 L60 88" stroke="#FDE047" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="52" r="5" fill="#FEF08A"/><circle cx="72" cy="52" r="5" fill="#FEF08A"/></svg>`
+    },
+    {
+      id: 'dialga', group: 'legend',
+      stages: ['디아루가', '오리진 디아루가', '거다이맥스 디아루가'],
+      color: '#06B6D4', accent: '#155E75',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M32 38 L22 14 L50 32 Z" fill="#0E7490" stroke="#0F172A" stroke-width="4"/><path d="M88 38 L98 14 L70 32 Z" fill="#0E7490" stroke="#0F172A" stroke-width="4"/><circle cx="60" cy="62" r="32" fill="#1E3A8A" stroke="#0F172A" stroke-width="4"/><polygon points="60,44 74,62 60,80 46,62" fill="#67E8F9" stroke="#0F172A" stroke-width="3"/><circle cx="45" cy="54" r="4.5" fill="#EF4444"/><circle cx="75" cy="54" r="4.5" fill="#EF4444"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(6,182,212,0.28)"/><circle cx="60" cy="62" r="34" fill="#155E75" stroke="#67E8F9" stroke-width="4.5"/><polygon points="60,36 78,62 60,88 42,62" fill="#A5F3FC" stroke="#FDE047" stroke-width="3.5"/><circle cx="44" cy="54" r="5" fill="#EF4444"/><circle cx="76" cy="54" r="5" fill="#EF4444"/></svg>`
+    },
+    {
+      id: 'hooh', group: 'legend',
+      stages: ['칠색조', '무지개 칠색조', '거다이맥스 칠색조'],
+      color: '#F97316', accent: '#9A3412',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M8 50 Q30 14 54 58 L16 80 Z" fill="#EF4444" stroke="#451A03" stroke-width="3.5"/><path d="M14 58 Q34 38 50 62 L20 82 Z" fill="#22C55E"/><path d="M112 50 Q90 14 66 58 L104 80 Z" fill="#EF4444" stroke="#451A03" stroke-width="3.5"/><path d="M106 58 Q86 38 70 62 L100 82 Z" fill="#22C55E"/><ellipse cx="60" cy="64" rx="24" ry="29" fill="#EF4444" stroke="#451A03" stroke-width="3.5"/><ellipse cx="60" cy="70" rx="16" ry="18" fill="#FFFBEB"/><path d="M52 24 L60 8 L68 24 Z" fill="#FDE047" stroke="#451A03" stroke-width="2.5"/><path d="M54 48 L60 60 L66 48 Z" fill="#FDE047" stroke="#451A03" stroke-width="2"/><circle cx="50" cy="44" r="4" fill="#1E1B18"/><circle cx="70" cy="44" r="4" fill="#1E1B18"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="rgba(251,191,36,0.28)"/><path d="M6 46 Q28 8 54 56 L14 82 Z" fill="#FDE047" stroke="#7C2D12" stroke-width="3.5"/><path d="M114 46 Q92 8 66 56 L106 82 Z" fill="#FDE047" stroke="#7C2D12" stroke-width="3.5"/><path d="M14 56 Q34 30 50 60 L20 84 Z" fill="#EF4444"/><path d="M106 56 Q86 30 70 60 L100 84 Z" fill="#22C55E"/><ellipse cx="60" cy="64" rx="25" ry="30" fill="#DC2626" stroke="#7C2D12" stroke-width="3.5"/><ellipse cx="60" cy="70" rx="16" ry="18" fill="#FEF08A"/><circle cx="50" cy="44" r="4.5" fill="#1E1B18"/><circle cx="70" cy="44" r="4.5" fill="#1E1B18"/></svg>`
+    },
+    {
+      id: 'palkia', group: 'legend',
+      stages: ['펄기아', '오리진 펄기아', '거다이맥스 펄기아'],
+      color: '#EC4899', accent: '#9D174D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M16 40 L48 58 L18 76 Z" fill="#FBCFE8" stroke="#831843" stroke-width="3.5"/><path d="M104 40 L72 58 L102 76 Z" fill="#FBCFE8" stroke="#831843" stroke-width="3.5"/><circle cx="60" cy="62" r="30" fill="#F5D0FE" stroke="#831843" stroke-width="4"/><circle cx="38" cy="54" r="10" fill="#EC4899" stroke="#831843" stroke-width="3"/><circle cx="82" cy="54" r="10" fill="#EC4899" stroke="#831843" stroke-width="3"/><circle cx="50" cy="54" r="4.5" fill="#701A75"/><circle cx="70" cy="54" r="4.5" fill="#701A75"/><path d="M48 70 L72 70" stroke="#9D174D" stroke-width="4" stroke-linecap="round"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(236,72,153,0.28)"/><circle cx="60" cy="62" r="32" fill="#E879F9" stroke="#831843" stroke-width="4"/><path d="M10 34 L48 58 L14 84 Z" fill="#FCE7F3" stroke="#EC4899" stroke-width="3.5"/><path d="M110 34 L72 58 L106 84 Z" fill="#FCE7F3" stroke="#EC4899" stroke-width="3.5"/><circle cx="60" cy="64" r="11" fill="#FDE047" stroke="#831843" stroke-width="3"/><circle cx="50" cy="52" r="5" fill="#831843"/><circle cx="70" cy="52" r="5" fill="#831843"/></svg>`
+    },
+    {
+      id: 'zekrom', group: 'legend',
+      stages: ['제크로무', '오버드라이브 제크로무', '거다이맥스 제크로무'],
+      color: '#334155', accent: '#0F172A',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M10 42 L44 58 L12 78 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="3.5"/><path d="M110 42 L76 58 L108 78 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="3.5"/><path d="M42 36 L60 12 L78 36 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/><ellipse cx="60" cy="66" rx="28" ry="30" fill="#0F172A" stroke="#475569" stroke-width="3.5"/><polygon points="48,54 57,58 48,60" fill="#EF4444"/><polygon points="72,54 63,58 72,60" fill="#EF4444"/><circle cx="60" cy="80" r="8" fill="#38BDF8"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.28)"/><path d="M6 34 L44 56 L10 86 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><path d="M114 34 L76 56 L110 86 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><ellipse cx="60" cy="66" rx="30" ry="32" fill="#020617" stroke="#38BDF8" stroke-width="4"/><circle cx="49" cy="56" r="5" fill="#EF4444"/><circle cx="71" cy="56" r="5" fill="#EF4444"/><circle cx="60" cy="80" r="11" fill="#7DD3FC"/></svg>`
+    },
+    {
+      id: 'reshiram', group: 'legend',
+      stages: ['레시라무', '터보블레이즈 레시라무', '거다이맥스 레시라무'],
+      color: '#F8FAFC', accent: '#64748B',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M8 46 Q28 18 52 58 L14 82 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.5"/><path d="M112 46 Q92 18 68 58 L106 82 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="27" ry="30" fill="#FFFFFF" stroke="#64748B" stroke-width="3.5"/><path d="M44 36 L60 12 L76 36 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/><circle cx="49" cy="54" r="5" fill="#38BDF8"/><circle cx="71" cy="54" r="5" fill="#38BDF8"/><circle cx="60" cy="80" r="8" fill="#F97316"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(251,146,60,0.28)"/><path d="M6 40 Q28 12 52 56 L12 86 Z" fill="#FFFBEB" stroke="#F97316" stroke-width="3.5"/><path d="M114 40 Q92 12 68 56 L108 86 Z" fill="#FFFBEB" stroke="#F97316" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="28" ry="31" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/><circle cx="49" cy="54" r="5.5" fill="#0EA5E9"/><circle cx="71" cy="54" r="5.5" fill="#0EA5E9"/><circle cx="60" cy="80" r="11" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'zamazenta', group: 'legend',
+      stages: ['자마젠타', '방패왕 자마젠타', '거다이맥스 자마젠타'],
+      color: '#E11D48', accent: '#881337',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M22 44 L18 18 L48 34 Z" fill="#DC2626" stroke="#1E1B18" stroke-width="3.5"/><path d="M98 44 L102 18 L72 34 Z" fill="#1D4ED8" stroke="#1E1B18" stroke-width="3.5"/><path d="M22 62 Q60 18 98 62 L88 94 Q60 108 32 94 Z" fill="#FDE047" stroke="#9A3412" stroke-width="4"/><circle cx="60" cy="62" r="24" fill="#DC2626" stroke="#1E1B18" stroke-width="3.5"/><circle cx="50" cy="58" r="4.5" fill="#FDE047"/><circle cx="70" cy="58" r="4.5" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="rgba(250,204,21,0.3)"/><path d="M16 58 Q60 10 104 58 L92 98 Q60 112 28 98 Z" fill="#FACC15" stroke="#B91C1C" stroke-width="4.5"/><circle cx="60" cy="62" r="25" fill="#B91C1C" stroke="#1E1B18" stroke-width="3.5"/><circle cx="50" cy="58" r="5" fill="#FEF08A"/><circle cx="70" cy="58" r="5" fill="#FEF08A"/></svg>`
+    },
+    {
+      id: 'necrozma', group: 'legend',
+      stages: ['네크로즈마', '울트라 네크로즈마', '거다이맥스 네크로즈마'],
+      color: '#1E1B4B', accent: '#09090B',
+      baseSvg: `<svg viewBox="0 0 120 120"><polygon points="60,12 88,40 108,60 88,80 60,108 32,80 12,60 32,40" fill="#09090B" stroke="#FDE047" stroke-width="3"/><polygon points="60,34 80,60 60,86 40,60" fill="#18181B" stroke="#A855F7" stroke-width="2.5"/><path d="M46 58 L56 54 L64 62 L74 58" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="56" r="3" fill="#38BDF8"/><circle cx="70" cy="56" r="3" fill="#22C55E"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="rgba(253,224,71,0.34)"/><polygon points="60,6 92,38 114,60 92,82 60,114 28,82 6,60 28,38" fill="#FDE047" stroke="#EA580C" stroke-width="3.5"/><polygon points="60,30 84,60 60,90 36,60" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/><circle cx="50" cy="56" r="4.5" fill="#0EA5E9"/><circle cx="70" cy="56" r="4.5" fill="#0EA5E9"/></svg>`
+    },
+    {
+      id: 'koraidon', group: 'legend',
+      stages: ['코라이돈', '완전폼 코라이돈', '거다이맥스 코라이돈'],
+      color: '#EF4444', accent: '#991B1B',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M36 32 Q60 6 84 32 L78 46 Q60 32 42 46 Z" fill="#FDE047" stroke="#7F1D1D" stroke-width="3"/><ellipse cx="60" cy="66" rx="30" ry="30" fill="#DC2626" stroke="#1E1B18" stroke-width="4"/><circle cx="60" cy="80" r="14" fill="#1E293B" stroke="#FDE047" stroke-width="3"/><path d="M30 48 L12 22 L42 38 Z" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="3"/><path d="M90 48 L108 22 L78 38 Z" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="3"/><circle cx="48" cy="56" r="5" fill="#FDE047"/><circle cx="72" cy="56" r="5" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(239,68,68,0.28)"/><path d="M26 48 L6 16 L44 36 Z" fill="#FDE047" stroke="#991B1B" stroke-width="3.5"/><path d="M94 48 L114 16 L76 36 Z" fill="#FDE047" stroke="#991B1B" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="32" ry="32" fill="#B91C1C" stroke="#FDE047" stroke-width="4"/><circle cx="60" cy="80" r="15" fill="#0F172A" stroke="#38BDF8" stroke-width="3.5"/><circle cx="48" cy="56" r="5.5" fill="#FEF08A"/><circle cx="72" cy="56" r="5.5" fill="#FEF08A"/></svg>`
+    },
+    {
+      id: 'miraidon', group: 'legend',
+      stages: ['미라이돈', '완전폼 미라이돈', '거다이맥스 미라이돈'],
+      color: '#7C3AED', accent: '#4C1D95',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M28 42 L10 18 L48 34 Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="3"/><path d="M92 42 L110 18 L72 34 Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="3"/><ellipse cx="60" cy="66" rx="30" ry="30" fill="#6D28D9" stroke="#1E1B4B" stroke-width="4"/><rect x="40" y="50" width="40" height="12" rx="6" fill="#0F172A"/><circle cx="50" cy="56" r="4" fill="#38BDF8"/><circle cx="70" cy="56" r="4" fill="#38BDF8"/><circle cx="60" cy="82" r="13" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(124,58,237,0.3)"/><path d="M22 40 L6 14 L46 32 Z" fill="#FDE047" stroke="#4C1D95" stroke-width="3.5"/><path d="M98 40 L114 14 L74 32 Z" fill="#FDE047" stroke="#4C1D95" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="32" ry="32" fill="#4C1D95" stroke="#38BDF8" stroke-width="4"/><rect x="38" y="49" width="44" height="14" rx="7" fill="#020617"/><circle cx="50" cy="56" r="4.5" fill="#FDE047"/><circle cx="70" cy="56" r="4.5" fill="#FDE047"/><circle cx="60" cy="82" r="14" fill="#0F172A" stroke="#A78BFA" stroke-width="4"/></svg>`
+    },
+
+    // NORMAL (게임 · 놀이 · 휴식 보상!)
+    {
+      id: 'pikachu', group: 'normal',
+      stages: ['피카츄', '라이츄', '거다이맥스 피카츄'],
+      color: '#FDE047', accent: '#CA8A04',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M30 48 L18 14 L48 34 Z" fill="#FACC15" stroke="#1E1B18" stroke-width="4" stroke-linejoin="round"/><path d="M90 48 L102 14 L72 34 Z" fill="#FACC15" stroke="#1E1B18" stroke-width="4" stroke-linejoin="round"/><path d="M22 22 L28 36 L19 32 Z" fill="#1E1B18"/><path d="M98 22 L92 36 L101 32 Z" fill="#1E1B18"/><circle cx="60" cy="66" r="34" fill="#FDE047" stroke="#1E1B18" stroke-width="4.5"/><circle cx="46" cy="62" r="5" fill="#1E1B18"/><circle cx="74" cy="62" r="5" fill="#1E1B18"/><circle cx="44" cy="60" r="2" fill="#fff"/><circle cx="72" cy="60" r="2" fill="#fff"/><circle cx="34" cy="74" r="7.5" fill="#EF4444"/><circle cx="86" cy="74" r="7.5" fill="#EF4444"/><path d="M53 74 Q60 80 67 74" fill="none" stroke="#1E1B18" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><path d="M28 46 Q10 14 48 34 Z" fill="#F59E0B" stroke="#1E1B18" stroke-width="4"/><path d="M92 46 Q110 14 72 34 Z" fill="#F59E0B" stroke="#1E1B18" stroke-width="4"/><circle cx="60" cy="66" r="35" fill="#FB923C" stroke="#1E1B18" stroke-width="4.5"/><circle cx="46" cy="62" r="5" fill="#1E1B18"/><circle cx="74" cy="62" r="5" fill="#1E1B18"/><circle cx="34" cy="74" r="8" fill="#FDE047"/><circle cx="86" cy="74" r="8" fill="#FDE047"/><path d="M52 75 Q60 82 68 75" fill="none" stroke="#1E1B18" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'charizard', group: 'normal',
+      stages: ['리자몽', '메가리자몽 X', '거다이맥스 리자몽'],
+      color: '#EA580C', accent: '#9A3412',
+      baseSvg: `<svg viewBox="0 0 120 120">
+        <!-- Big Bat Wings (outer orange, inner teal) -->
+        <path d="M46 58 L10 28 L16 54 L8 68 L28 68 L34 78 L48 70 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M42 57 L16 36 L20 55 L14 64 L30 63 L35 71 L45 66 Z" fill="#0F766E" stroke="#1E1B18" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M74 58 L110 28 L104 54 L112 68 L92 68 L86 78 L72 70 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M78 57 L104 36 L100 55 L106 64 L90 63 L85 71 L75 66 Z" fill="#0F766E" stroke="#1E1B18" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Tail & Bright Flame -->
+        <path d="M72 90 Q100 96 105 78 Q106 66 96 64 Q100 78 88 82 Q78 84 70 80 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3"/>
+        <path d="M97 65 Q110 52 98 38 Q94 49 88 44 Q86 58 94 65 Z" fill="#F97316" stroke="#9A3412" stroke-width="1.8"/>
+        <path d="M97 62 Q103 54 97 46 Q92 54 95 62 Z" fill="#FEF08A"/>
+        <!-- Legs & Claws -->
+        <path d="M44 92 L38 106 L52 106 L54 94 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M76 92 L82 106 L68 106 L66 94 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M38 106 L35 109 M43 106 L43 110 M49 106 L52 109 M71 106 L68 109 M77 106 L77 110 M82 106 L85 109" stroke="#FFFBEB" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Full Dragon Body & Cream Belly -->
+        <ellipse cx="60" cy="79" rx="19" ry="21" fill="#EA580C" stroke="#1E1B18" stroke-width="3.2"/>
+        <ellipse cx="60" cy="82" rx="12" ry="15" fill="#FEF3C7"/>
+        <!-- Arms -->
+        <path d="M44 68 L30 78 L34 84 L47 75 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M76 68 L90 78 L86 84 L73 75 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Neck & Head with 2 Horns & Snout -->
+        <rect x="52" y="42" width="16" height="22" rx="7" fill="#EA580C" stroke="#1E1B18" stroke-width="3"/>
+        <path d="M51 28 L42 12 L57 24 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M69 28 L78 12 L63 24 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M46 34 Q60 18 74 34 L77 45 Q60 54 43 45 Z" fill="#EA580C" stroke="#1E1B18" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Fierce Eyes & Snout -->
+        <polygon points="49,33 56,36 49,38" fill="#FFFBEB" stroke="#1E1B18" stroke-width="1.2"/>
+        <polygon points="71,33 64,36 71,38" fill="#FFFBEB" stroke="#1E1B18" stroke-width="1.2"/>
+        <circle cx="52" cy="36" r="1.7" fill="#0F766E"/>
+        <circle cx="68" cy="36" r="1.7" fill="#0F766E"/>
+        <path d="M51 43 L60 47 L69 43" fill="none" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="56" cy="40" r="1.1" fill="#1E1B18"/><circle cx="64" cy="40" r="1.1" fill="#1E1B18"/>
+      </svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="rgba(56,189,248,0.22)"/>
+        <!-- Mega Charizard X Spiky Black Wings (Sky Blue Inner) -->
+        <path d="M45 58 L6 22 L18 48 L4 66 L26 65 L32 80 L48 70 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M41 56 L14 31 L22 50 L12 61 L28 60 L34 72 L45 66 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M75 58 L114 22 L102 48 L116 66 L94 65 L88 80 L72 70 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M79 56 L106 31 L98 50 L108 61 L92 60 L86 72 L75 66 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Tail & Blue Flame -->
+        <path d="M72 90 Q100 96 106 76 Q106 64 96 62 Q99 77 86 82 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <path d="M97 63 Q112 48 98 32 Q93 46 87 40 Q85 56 94 63 Z" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="1.6"/>
+        <path d="M97 60 Q104 51 97 42 Q91 51 95 60 Z" fill="#E0F2FE"/>
+        <!-- Legs -->
+        <path d="M44 92 L38 106 L52 106 L54 94 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <path d="M76 92 L82 106 L68 106 L66 94 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <!-- Body & Sky Blue Belly -->
+        <ellipse cx="60" cy="79" rx="19" ry="21" fill="#1E293B" stroke="#0F172A" stroke-width="3.2"/>
+        <ellipse cx="60" cy="82" rx="12" ry="15" fill="#7DD3FC"/>
+        <!-- Shoulder Spikes -->
+        <path d="M42 64 L32 54 L44 58 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+        <path d="M78 64 L88 54 L76 58 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+        <!-- Arms -->
+        <path d="M44 68 L30 78 L35 84 L47 75 Z" fill="#1E293B" stroke="#0F172A" stroke-width="2.6"/>
+        <path d="M76 68 L90 78 L85 84 L73 75 Z" fill="#1E293B" stroke="#0F172A" stroke-width="2.6"/>
+        <!-- Neck & Head with Blue-Tipped Horns -->
+        <rect x="52" y="42" width="16" height="22" rx="7" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <path d="M51 28 L40 10 L57 24 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="2.6"/>
+        <path d="M69 28 L80 10 L63 24 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="2.6"/>
+        <path d="M46 34 Q60 18 74 34 L77 45 Q60 54 43 45 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3.2"/>
+        <!-- Glowing Red Eyes & Side Blue Flames -->
+        <polygon points="49,33 56,36 49,38" fill="#EF4444"/>
+        <polygon points="71,33 64,36 71,38" fill="#EF4444"/>
+        <path d="M44 43 Q32 39 36 51 Q41 47 46 46 Z" fill="#38BDF8"/>
+        <path d="M76 43 Q88 39 84 51 Q79 47 74 46 Z" fill="#38BDF8"/>
+        <path d="M50 43 L60 47 L70 43" fill="none" stroke="#E0F2FE" stroke-width="2.2"/>
+      </svg>`,
+      gmaxSvg: `<svg viewBox="0 0 140 140">
+        <defs>
+          <radialGradient id="cgz" cx="50%" cy="50%" r="52%">
+            <stop offset="0%" stop-color="#FB7185" stop-opacity="0.82"/>
+            <stop offset="65%" stop-color="#E11D48" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="68" fill="url(#cgz)"/>
+        <!-- Blazing Giant Fire Wings -->
+        <path d="M54 70 L8 26 L22 58 L6 78 L34 76 L42 94 L56 80 Z" fill="#F97316" stroke="#7C2D12" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M50 68 L18 38 L28 60 L16 74 L36 72 L42 84 L52 76 Z" fill="#FEF08A"/>
+        <path d="M86 70 L132 26 L118 58 L134 78 L106 76 L98 94 L84 80 Z" fill="#F97316" stroke="#7C2D12" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M90 68 L122 38 L112 60 L124 74 L104 72 L98 84 L88 76 Z" fill="#FEF08A"/>
+        <!-- Giant Flaming Tail -->
+        <path d="M82 106 Q116 114 122 88 Q122 74 110 72 Q114 90 98 96 Z" fill="#EA580C" stroke="#451A03" stroke-width="3"/>
+        <path d="M112 72 Q130 50 112 30 Q106 50 98 42 Q96 64 108 72 Z" fill="#FDE047" stroke="#DC2626" stroke-width="2"/>
+        <!-- Legs & Armored Body -->
+        <path d="M52 106 L44 124 L62 124 L64 108 Z" fill="#C2410C" stroke="#451A03" stroke-width="3"/>
+        <path d="M88 106 L96 124 L78 124 L76 108 Z" fill="#C2410C" stroke="#451A03" stroke-width="3"/>
+        <ellipse cx="70" cy="92" rx="22" ry="24" fill="#EA580C" stroke="#451A03" stroke-width="3.2"/>
+        <ellipse cx="70" cy="96" rx="14" ry="17" fill="#FEF08A"/>
+        <path d="M62 94 L70 84 L78 94 L70 106 Z" fill="#F97316"/>
+        <!-- Neck & Roaring Head with Fire Horns -->
+        <rect x="61" y="50" width="18" height="24" rx="8" fill="#EA580C" stroke="#451A03" stroke-width="3"/>
+        <path d="M60 36 L46 14 L67 30 Z" fill="#FDE047" stroke="#DC2626" stroke-width="2.6"/>
+        <path d="M80 36 L94 14 L73 30 Z" fill="#FDE047" stroke="#DC2626" stroke-width="2.6"/>
+        <path d="M54 44 Q70 24 86 44 L88 57 Q70 67 52 57 Z" fill="#EA580C" stroke="#451A03" stroke-width="3.2"/>
+        <polygon points="57,41 65,45 57,47" fill="#FEF08A"/>
+        <polygon points="83,41 75,45 83,47" fill="#FEF08A"/>
+        <path d="M59 53 L70 60 L81 53 Z" fill="#FEF08A" stroke="#DC2626" stroke-width="2"/>
+        <!-- Dynamax Red Clouds & Lightning -->
+        <ellipse cx="44" cy="22" rx="20" ry="8" fill="#FB7185" opacity="0.93"/>
+        <ellipse cx="70" cy="15" rx="24" ry="9" fill="#FF4D6D" opacity="0.96"/>
+        <ellipse cx="96" cy="23" rx="18" ry="8" fill="#FB7185" opacity="0.92"/>
+        <path d="M22 46 L14 62 L24 62 L18 78" fill="none" stroke="#FDE047" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M118 44 L126 60 L116 60 L122 78" fill="none" stroke="#FDE047" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'squirtle', group: 'normal',
+      stages: ['꼬부기', '거북왕', '거다이맥스 거북왕'],
+      color: '#38BDF8', accent: '#0284C7',
+      baseSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="64" r="34" fill="#38BDF8" stroke="#1E293B" stroke-width="4.5"/><ellipse cx="60" cy="78" rx="23" ry="14" fill="#FEF08A" stroke="#1E293B" stroke-width="3"/><circle cx="46" cy="58" r="5" fill="#1E293B"/><circle cx="74" cy="58" r="5" fill="#1E293B"/><circle cx="44" cy="56" r="2" fill="#fff"/><circle cx="72" cy="56" r="2" fill="#fff"/><path d="M50 68 Q60 77 70 68" fill="none" stroke="#1E293B" stroke-width="3.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><rect x="20" y="26" width="14" height="32" rx="6" fill="#94A3B8" stroke="#0F172A" stroke-width="3.5" transform="rotate(-24 27 42)"/><rect x="86" y="26" width="14" height="32" rx="6" fill="#94A3B8" stroke="#0F172A" stroke-width="3.5" transform="rotate(24 93 42)"/><circle cx="60" cy="66" r="34" fill="#0284C7" stroke="#0F172A" stroke-width="4.5"/><ellipse cx="60" cy="80" rx="22" ry="14" fill="#FEF08A" stroke="#0F172A" stroke-width="3"/><circle cx="46" cy="60" r="5" fill="#0F172A"/><circle cx="74" cy="60" r="5" fill="#0F172A"/><path d="M49 71 L60 77 L71 71" fill="none" stroke="#0F172A" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'bulbasaur', group: 'normal',
+      stages: ['이상해씨', '이상해꽃', '거다이맥스 이상해꽃'],
+      color: '#4ADE80', accent: '#15803D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M40 44 Q60 12 80 44 Z" fill="#16A34A" stroke="#14532D" stroke-width="4"/><circle cx="60" cy="70" r="32" fill="#4ADE80" stroke="#14532D" stroke-width="4.5"/><circle cx="46" cy="66" r="5" fill="#DC2626"/><circle cx="74" cy="66" r="5" fill="#DC2626"/><path d="M50 78 Q60 85 70 78" fill="none" stroke="#14532D" stroke-width="3.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="36" r="24" fill="#F43F5E" stroke="#14532D" stroke-width="4"/><circle cx="60" cy="36" r="10" fill="#FDE047"/><circle cx="60" cy="74" r="31" fill="#22C55E" stroke="#14532D" stroke-width="4.5"/><circle cx="46" cy="70" r="5" fill="#DC2626"/><circle cx="74" cy="70" r="5" fill="#DC2626"/><path d="M48 82 Q60 89 72 82" fill="none" stroke="#14532D" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'eevee', group: 'normal',
+      stages: ['이브이', '블래키', '거다이맥스 이브이'],
+      color: '#D6A46F', accent: '#78350F',
+      baseSvg: `<svg viewBox="0 0 120 120"><ellipse cx="38" cy="30" rx="10" ry="22" fill="#C68E55" stroke="#3F2305" stroke-width="4" transform="rotate(-18 38 30)"/><ellipse cx="82" cy="30" rx="10" ry="22" fill="#C68E55" stroke="#3F2305" stroke-width="4" transform="rotate(18 82 30)"/><circle cx="60" cy="66" r="30" fill="#D6A46F" stroke="#3F2305" stroke-width="4.5"/><ellipse cx="60" cy="92" rx="26" ry="12" fill="#FEF3C7" stroke="#3F2305" stroke-width="3"/><circle cx="47" cy="64" r="5" fill="#3F2305"/><circle cx="73" cy="64" r="5" fill="#3F2305"/><circle cx="45" cy="62" r="2" fill="#fff"/><circle cx="71" cy="62" r="2" fill="#fff"/><path d="M54 74 Q60 80 66 74" fill="none" stroke="#3F2305" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><ellipse cx="36" cy="28" rx="9" ry="22" fill="#1E293B" stroke="#0F172A" stroke-width="4" transform="rotate(-18 36 28)"/><ellipse cx="84" cy="28" rx="9" ry="22" fill="#1E293B" stroke="#0F172A" stroke-width="4" transform="rotate(18 84 28)"/><circle cx="60" cy="66" r="31" fill="#1E293B" stroke="#0F172A" stroke-width="4.5"/><circle cx="60" cy="48" r="8" fill="none" stroke="#FDE047" stroke-width="3.5"/><circle cx="47" cy="65" r="5" fill="#EF4444"/><circle cx="73" cy="65" r="5" fill="#EF4444"/><path d="M54 76 Q60 81 66 76" fill="none" stroke="#F8FAFC" stroke-width="3"/></svg>`
+    },
+    {
+      id: 'gengar', group: 'normal',
+      stages: ['고오스', '팬텀', '거다이맥스 팬텀'],
+      color: '#7E22CE', accent: '#4C1D95',
+      baseSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="36" fill="rgba(126,34,206,0.28)"/><circle cx="60" cy="62" r="28" fill="#1E1B4B" stroke="#581C87" stroke-width="4"/><path d="M46 56 L58 60 L46 64 Z" fill="#fff"/><path d="M74 56 L62 60 L74 64 Z" fill="#fff"/><path d="M48 72 Q60 84 72 72" fill="#F43F5E"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><path d="M26 52 L22 18 L50 38 Z" fill="#7E22CE" stroke="#2E1065" stroke-width="4"/><path d="M94 52 L98 18 L70 38 Z" fill="#7E22CE" stroke="#2E1065" stroke-width="4"/><circle cx="60" cy="66" r="35" fill="#7E22CE" stroke="#2E1065" stroke-width="4.5"/><path d="M40 56 L56 62 L40 66 Z" fill="#EF4444"/><path d="M80 56 L64 62 L80 66 Z" fill="#EF4444"/><path d="M40 76 Q60 92 80 76 Q60 80 40 76 Z" fill="#fff" stroke="#2E1065" stroke-width="2.5"/></svg>`
+    },
+    {
+      id: 'snorlax', group: 'normal',
+      stages: ['잠만보', '거대 잠만보', '거다이맥스 잠만보'],
+      color: '#0D9488', accent: '#115E59',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M28 42 L24 22 L46 34 Z" fill="#0F766E" stroke="#042F2E" stroke-width="4"/><path d="M92 42 L96 22 L74 34 Z" fill="#0F766E" stroke="#042F2E" stroke-width="4"/><circle cx="60" cy="66" r="38" fill="#0D9488" stroke="#042F2E" stroke-width="4.5"/><ellipse cx="60" cy="72" rx="28" ry="24" fill="#FEF3C7"/><path d="M42 58 L54 58 M66 58 L78 58" stroke="#042F2E" stroke-width="4" stroke-linecap="round"/><path d="M50 70 Q60 76 70 70" fill="none" stroke="#042F2E" stroke-width="3.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="66" r="42" fill="#0F766E" stroke="#042F2E" stroke-width="4.5"/><ellipse cx="60" cy="72" rx="31" ry="26" fill="#FFFBEB"/><path d="M40 58 L54 58 M66 58 L80 58" stroke="#042F2E" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="78" r="6" fill="#4ADE80"/></svg>`
+    },
+    {
+      id: 'jigglypuff', group: 'normal',
+      stages: ['푸린', '푸크린', '거다이맥스 푸린'],
+      color: '#F9A8D4', accent: '#DB2777',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M26 48 L22 20 L48 34 Z" fill="#F9A8D4" stroke="#831843" stroke-width="4"/><path d="M94 48 L98 20 L72 34 Z" fill="#F9A8D4" stroke="#831843" stroke-width="4"/><circle cx="60" cy="66" r="35" fill="#FBCFE8" stroke="#831843" stroke-width="4.5"/><path d="M54 36 Q62 24 68 38 Q62 48 56 42" fill="none" stroke="#831843" stroke-width="3.5"/><circle cx="46" cy="64" r="8" fill="#0EA5E9" stroke="#831843" stroke-width="2.5"/><circle cx="74" cy="64" r="8" fill="#0EA5E9" stroke="#831843" stroke-width="2.5"/><path d="M54 78 Q60 84 66 78" fill="none" stroke="#831843" stroke-width="3.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><ellipse cx="36" cy="28" rx="10" ry="24" fill="#F9A8D4" stroke="#831843" stroke-width="4" transform="rotate(-12 36 28)"/><ellipse cx="84" cy="28" rx="10" ry="24" fill="#F9A8D4" stroke="#831843" stroke-width="4" transform="rotate(12 84 28)"/><circle cx="60" cy="68" r="36" fill="#FBCFE8" stroke="#831843" stroke-width="4.5"/><circle cx="46" cy="64" r="9" fill="#0284C7"/><circle cx="74" cy="64" r="9" fill="#0284C7"/><path d="M52 78 Q60 86 68 78" fill="none" stroke="#831843" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'lucario', group: 'normal',
+      stages: ['루카리오', '메가루카리오', '거다이맥스 루카리오'],
+      color: '#3B82F6', accent: '#1D4ED8',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M34 46 L26 14 L50 36 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="4"/><path d="M86 46 L94 14 L70 36 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="4"/><circle cx="60" cy="66" r="32" fill="#3B82F6" stroke="#0F172A" stroke-width="4.5"/><path d="M36 58 L60 72 L84 58 L76 46 L44 46 Z" fill="#0F172A"/><circle cx="48" cy="58" r="4.5" fill="#EF4444"/><circle cx="72" cy="58" r="4.5" fill="#EF4444"/><rect x="48" y="78" width="24" height="12" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(59,130,246,0.22)"/><path d="M32 42 L20 10 L50 32 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4"/><path d="M88 42 L100 10 L70 32 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4"/><circle cx="60" cy="66" r="33" fill="#1D4ED8" stroke="#0F172A" stroke-width="4.5"/><circle cx="48" cy="58" r="5" fill="#FDE047"/><circle cx="72" cy="58" r="5" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'greninja', group: 'normal',
+      stages: ['개굴닌자', '지우개굴닌자', '거다이맥스 개굴닌자'],
+      color: '#0284C7', accent: '#0C4A6E',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M28 50 L18 26 L48 38 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/><path d="M92 50 L102 26 L72 38 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/><circle cx="60" cy="60" r="32" fill="#0369A1" stroke="#0F172A" stroke-width="4.5"/><path d="M30 74 Q60 92 90 74 L98 86 Q60 106 22 86 Z" fill="#F472B6" stroke="#831843" stroke-width="3.5"/><ellipse cx="46" cy="56" rx="8" ry="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/><ellipse cx="74" cy="56" rx="8" ry="5" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(14,165,233,0.24)"/><circle cx="60" cy="60" r="34" fill="#0C4A6E" stroke="#38BDF8" stroke-width="4.5"/><path d="M24 74 Q60 96 96 74 L106 88 Q60 110 14 88 Z" fill="#EC4899" stroke="#831843" stroke-width="4"/><circle cx="46" cy="56" r="6" fill="#FDE047"/><circle cx="74" cy="56" r="6" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'sylveon', group: 'normal',
+      stages: ['님피아', '리본 님피아', '거다이맥스 님피아'],
+      color: '#F472B6', accent: '#BE185D',
+      baseSvg: `<svg viewBox="0 0 120 120"><ellipse cx="36" cy="28" rx="9" ry="24" fill="#F9A8D4" stroke="#9D174D" stroke-width="4" transform="rotate(-18 36 28)"/><ellipse cx="84" cy="28" rx="9" ry="24" fill="#F9A8D4" stroke="#9D174D" stroke-width="4" transform="rotate(18 84 28)"/><circle cx="60" cy="66" r="31" fill="#FFF1F2" stroke="#9D174D" stroke-width="4"/><path d="M38 44 L60 54 L82 44 L60 36 Z" fill="#38BDF8" stroke="#9D174D" stroke-width="2.5"/><circle cx="47" cy="66" r="5.5" fill="#0284C7"/><circle cx="73" cy="66" r="5.5" fill="#0284C7"/><path d="M54 78 Q60 83 66 78" fill="none" stroke="#9D174D" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(244,114,182,0.24)"/><circle cx="60" cy="66" r="33" fill="#FCE7F3" stroke="#BE185D" stroke-width="4"/><path d="M32 42 L60 56 L88 42 L60 30 Z" fill="#FDE047" stroke="#BE185D" stroke-width="3"/><circle cx="47" cy="66" r="6" fill="#0284C7"/><circle cx="73" cy="66" r="6" fill="#0284C7"/></svg>`
+    },
+    {
+      id: 'mimikyu', group: 'normal',
+      stages: ['따라큐', '변장 따라큐', '거다이맥스 따라큐'],
+      color: '#FACC15', accent: '#854D0E',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M34 46 L22 14 L50 34 Z" fill="#FEF08A" stroke="#422006" stroke-width="4"/><path d="M86 46 L104 24 L74 34 Z" fill="#FEF08A" stroke="#422006" stroke-width="4"/><path d="M30 92 Q28 40 60 40 Q92 40 90 92 L78 86 L68 96 L60 86 L52 96 L42 86 Z" fill="#FEF08A" stroke="#422006" stroke-width="4"/><circle cx="46" cy="62" r="5" fill="#1E1B18"/><circle cx="74" cy="62" r="5" fill="#1E1B18"/><circle cx="34" cy="72" r="5" fill="#EF4444"/><circle cx="86" cy="72" r="5" fill="#EF4444"/><path d="M46 74 L52 70 L58 76 L64 70 L70 76 L76 72" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(168,85,247,0.22)"/><path d="M28 94 Q26 36 60 36 Q94 36 92 94 L78 86 L68 98 L60 86 L52 98 L42 86 Z" fill="#FDE047" stroke="#581C87" stroke-width="4.5"/><circle cx="46" cy="60" r="5.5" fill="#7E22CE"/><circle cx="74" cy="60" r="5.5" fill="#7E22CE"/><path d="M44 74 L52 68 L60 78 L68 68 L76 76" fill="none" stroke="#581C87" stroke-width="3.5"/></svg>`
+    },
+    {
+      id: 'dragonite', group: 'normal',
+      stages: ['망나뇽', '강화 망나뇽', '거다이맥스 망나뇽'],
+      color: '#F59E0B', accent: '#B45309',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M12 52 Q30 22 48 60 L20 76 Z" fill="#0D9488" stroke="#451A03" stroke-width="3.5"/><path d="M108 52 Q90 22 72 60 L100 76 Z" fill="#0D9488" stroke="#451A03" stroke-width="3.5"/><ellipse cx="60" cy="66" rx="28" ry="30" fill="#F59E0B" stroke="#451A03" stroke-width="3.8"/><ellipse cx="60" cy="76" rx="18" ry="18" fill="#FEF3C7"/><path d="M48 34 Q42 18 36 22 M72 34 Q78 18 84 22" fill="none" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/><circle cx="49" cy="54" r="4.5" fill="#1E1B18"/><circle cx="71" cy="54" r="4.5" fill="#1E1B18"/><path d="M52 64 Q60 70 68 64" fill="none" stroke="#451A03" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(245,158,11,0.24)"/><path d="M6 46 Q26 14 48 58 L14 80 Z" fill="#0F766E" stroke="#451A03" stroke-width="4"/><path d="M114 46 Q94 14 72 58 L106 80 Z" fill="#0F766E" stroke="#451A03" stroke-width="4"/><ellipse cx="60" cy="66" rx="30" ry="32" fill="#D97706" stroke="#451A03" stroke-width="4"/><ellipse cx="60" cy="76" rx="19" ry="19" fill="#FFFBEB"/><circle cx="49" cy="54" r="5" fill="#1E1B18"/><circle cx="71" cy="54" r="5" fill="#1E1B18"/></svg>`
+    },
+    {
+      id: 'gyarados', group: 'normal',
+      stages: ['갸라도스', '메가갸라도스', '거다이맥스 갸라도스'],
+      color: '#0284C7', accent: '#0C4A6E',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M32 38 L22 14 L48 30 Z" fill="#FDE047" stroke="#0C4A6E" stroke-width="3"/><path d="M88 38 L98 14 L72 30 Z" fill="#FDE047" stroke="#0C4A6E" stroke-width="3"/><path d="M60 12 L48 30 L72 30 Z" fill="#38BDF8" stroke="#0C4A6E" stroke-width="3"/><circle cx="60" cy="64" r="32" fill="#0284C7" stroke="#0C4A6E" stroke-width="4"/><ellipse cx="60" cy="76" rx="22" ry="14" fill="#FEF08A"/><polygon points="46,52 54,56 46,59" fill="#EF4444"/><polygon points="74,52 66,56 74,59" fill="#EF4444"/><path d="M44 68 L76 68 L70 82 L50 82 Z" fill="#991B1B" stroke="#0C4A6E" stroke-width="2.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(2,132,199,0.28)"/><circle cx="60" cy="64" r="34" fill="#1E3A8A" stroke="#EF4444" stroke-width="4"/><path d="M42 54 L54 58 L42 62 Z" fill="#FDE047"/><path d="M78 54 L66 58 L78 62 Z" fill="#FDE047"/><path d="M42 70 L78 70 L72 86 L48 86 Z" fill="#DC2626"/></svg>`
+    },
+    {
+      id: 'lapras', group: 'normal',
+      stages: ['라프라스', '바다 라프라스', '거다이맥스 라프라스'],
+      color: '#38BDF8', accent: '#0369A1',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M22 72 Q60 32 98 72 L94 94 L26 94 Z" fill="#64748B" stroke="#0F172A" stroke-width="3.5"/><circle cx="60" cy="54" r="24" fill="#38BDF8" stroke="#0F172A" stroke-width="3.5"/><ellipse cx="60" cy="62" rx="15" ry="12" fill="#FEF3C7"/><path d="M56 30 L60 16 L64 30 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5"/><circle cx="50" cy="50" r="4" fill="#0F172A"/><circle cx="70" cy="50" r="4" fill="#0F172A"/><path d="M52 60 Q60 66 68 60" fill="none" stroke="#0F172A" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.28)"/><path d="M16 74 Q60 28 104 74 L98 98 L22 98 Z" fill="#0284C7" stroke="#38BDF8" stroke-width="4"/><circle cx="60" cy="54" r="25" fill="#7DD3FC" stroke="#0F172A" stroke-width="3.5"/><circle cx="50" cy="50" r="4.5" fill="#0F172A"/><circle cx="70" cy="50" r="4.5" fill="#0F172A"/></svg>`
+    },
+    {
+      id: 'gardevoir', group: 'normal',
+      stages: ['가디안', '메가가디안', '거다이맥스 가디안'],
+      color: '#4ADE80', accent: '#15803D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M26 74 Q60 22 94 74 L86 104 L34 104 Z" fill="#FFFFFF" stroke="#15803D" stroke-width="3.5"/><path d="M36 44 Q60 14 84 44 L80 62 Q60 44 40 62 Z" fill="#22C55E" stroke="#14532D" stroke-width="3.5"/><circle cx="60" cy="48" r="18" fill="#FFFFFF" stroke="#14532D" stroke-width="3"/><path d="M56 72 L60 60 L64 72 L60 80 Z" fill="#EF4444"/><circle cx="52" cy="48" r="3.5" fill="#DC2626"/><circle cx="68" cy="48" r="3.5" fill="#DC2626"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(74,222,128,0.26)"/><path d="M18 78 Q60 18 102 78 L92 108 L28 108 Z" fill="#F8FAFC" stroke="#16A34A" stroke-width="4"/><path d="M34 42 Q60 10 86 42 L82 62 Q60 42 38 62 Z" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/><circle cx="60" cy="48" r="19" fill="#FFFFFF" stroke="#14532D" stroke-width="3"/><circle cx="60" cy="70" r="8" fill="#F43F5E"/></svg>`
+    },
+    {
+      id: 'garchomp', group: 'normal',
+      stages: ['한카리아스', '메가한카리아스', '거다이맥스 한카리아스'],
+      color: '#1D4ED8', accent: '#1E3A8A',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M22 46 L8 34 L36 32 Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/><path d="M98 46 L112 34 L84 32 Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="3"/><circle cx="60" cy="62" r="32" fill="#1D4ED8" stroke="#0F172A" stroke-width="4"/><path d="M40 72 Q60 98 80 72 Z" fill="#EF4444"/><polygon points="48,54 56,58 48,60" fill="#FDE047"/><polygon points="72,54 64,58 72,60" fill="#FDE047"/><polygon points="56,34 60,16 64,34" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(29,78,216,0.28)"/><circle cx="60" cy="62" r="34" fill="#1E3A8A" stroke="#EF4444" stroke-width="4"/><path d="M36 74 Q60 102 84 74 Z" fill="#DC2626"/><circle cx="48" cy="54" r="5" fill="#FDE047"/><circle cx="72" cy="54" r="5" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'cinderace', group: 'normal',
+      stages: ['에이스번', '리베로 에이스번', '거다이맥스 에이스번'],
+      color: '#F97316', accent: '#C2410C',
+      baseSvg: `<svg viewBox="0 0 120 120"><ellipse cx="38" cy="24" rx="8" ry="22" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5" transform="rotate(-14 38 24)"/><ellipse cx="82" cy="24" rx="8" ry="22" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3.5" transform="rotate(14 82 24)"/><circle cx="60" cy="64" r="30" fill="#FFFFFF" stroke="#1E1B18" stroke-width="4"/><path d="M34 60 Q60 40 86 60" fill="#EF4444"/><rect x="46" y="78" width="28" height="14" rx="7" fill="#F97316"/><circle cx="49" cy="62" r="4.5" fill="#DC2626"/><circle cx="71" cy="62" r="4.5" fill="#DC2626"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(249,115,22,0.28)"/><circle cx="60" cy="64" r="32" fill="#FFFBEB" stroke="#DC2626" stroke-width="4"/><circle cx="60" cy="94" r="14" fill="#F97316" stroke="#FDE047" stroke-width="3.5"/><circle cx="49" cy="60" r="5" fill="#DC2626"/><circle cx="71" cy="60" r="5" fill="#DC2626"/></svg>`
+    },
+    {
+      id: 'meowth', group: 'normal',
+      stages: ['나옹', '페르시온', '거다이맥스 나옹'],
+      color: '#FEF3C7', accent: '#B45309',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M28 48 L22 18 L48 34 Z" fill="#FEF3C7" stroke="#451A03" stroke-width="3.5"/><path d="M92 48 L98 18 L72 34 Z" fill="#FEF3C7" stroke="#451A03" stroke-width="3.5"/><circle cx="60" cy="66" r="32" fill="#FEF3C7" stroke="#451A03" stroke-width="4"/><ellipse cx="60" cy="40" rx="7" ry="12" fill="#FDE047" stroke="#92400E" stroke-width="3"/><circle cx="46" cy="64" r="5" fill="#1E1B18"/><circle cx="74" cy="64" r="5" fill="#1E1B18"/><path d="M52 78 Q60 84 68 78" fill="none" stroke="#451A03" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(250,204,21,0.25)"/><circle cx="60" cy="66" r="34" fill="#FFFBEB" stroke="#B45309" stroke-width="4"/><ellipse cx="60" cy="36" rx="9" ry="15" fill="#FACC15" stroke="#92400E" stroke-width="3"/><circle cx="46" cy="64" r="5.5" fill="#1E1B18"/><circle cx="74" cy="64" r="5.5" fill="#1E1B18"/></svg>`
+    },
+    {
+      id: 'psyduck', group: 'normal',
+      stages: ['고라파덕', '골덕', '거다이맥스 고라파덕'],
+      color: '#FACC15', accent: '#A16207',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M54 30 L52 14 M60 30 L60 12 M66 30 L68 14" stroke="#1E1B18" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="66" r="34" fill="#FDE047" stroke="#1E1B18" stroke-width="4"/><circle cx="46" cy="56" r="8" fill="#fff" stroke="#1E1B18" stroke-width="2.5"/><circle cx="74" cy="56" r="8" fill="#fff" stroke="#1E1B18" stroke-width="2.5"/><circle cx="46" cy="56" r="2.5" fill="#1E1B18"/><circle cx="74" cy="56" r="2.5" fill="#1E1B18"/><ellipse cx="60" cy="76" rx="18" ry="10" fill="#FEF3C7" stroke="#1E1B18" stroke-width="3"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.24)"/><circle cx="60" cy="66" r="34" fill="#0284C7" stroke="#0C4A6E" stroke-width="4"/><circle cx="60" cy="40" r="6" fill="#EF4444"/><circle cx="46" cy="58" r="5" fill="#FEF08A"/><circle cx="74" cy="58" r="5" fill="#FEF08A"/><ellipse cx="60" cy="76" rx="18" ry="9" fill="#FEF08A"/></svg>`
+    },
+    {
+      id: 'togepi', group: 'normal',
+      stages: ['토게피', '토게키스', '거다이맥스 토게키스'],
+      color: '#FFFFFF', accent: '#E11D48',
+      baseSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="52" r="26" fill="#FEF3C7" stroke="#451A03" stroke-width="3.5"/><path d="M28 66 L40 54 L52 66 L60 54 L68 66 L80 54 L92 66 Q90 100 60 100 Q30 100 28 66 Z" fill="#FFFFFF" stroke="#451A03" stroke-width="3.5"/><polygon points="46,78 52,88 40,88" fill="#EF4444"/><polygon points="74,78 80,88 68,88" fill="#3B82F6"/><circle cx="48" cy="48" r="3.5" fill="#1E1B18"/><circle cx="72" cy="48" r="3.5" fill="#1E1B18"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.4)"/><path d="M8 58 Q34 22 60 50 Q86 22 112 58 Q86 92 60 76 Q34 92 8 58 Z" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3.5"/><circle cx="48" cy="54" r="4" fill="#1E1B18"/><circle cx="72" cy="54" r="4" fill="#1E1B18"/><polygon points="40,66 46,76 34,76" fill="#EF4444"/><polygon points="80,66 86,76 74,76" fill="#3B82F6"/></svg>`
+    },
+    {
+      id: 'riolu', group: 'normal',
+      stages: ['리오르', '파동 리오르', '거다이맥스 리오르'],
+      color: '#60A5FA', accent: '#1E3A8A',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M34 46 L26 20 L48 36 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="3.5"/><path d="M86 46 L94 20 L72 36 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="3.5"/><circle cx="60" cy="66" r="30" fill="#60A5FA" stroke="#0F172A" stroke-width="4"/><rect x="38" y="54" width="44" height="14" rx="7" fill="#0F172A"/><circle cx="48" cy="61" r="4" fill="#EF4444"/><circle cx="72" cy="61" r="4" fill="#EF4444"/><rect x="44" y="78" width="32" height="10" rx="5" fill="#FDE047"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(59,130,246,0.26)"/><circle cx="60" cy="66" r="32" fill="#2563EB" stroke="#38BDF8" stroke-width="4"/><circle cx="48" cy="60" r="5" fill="#FEF08A"/><circle cx="72" cy="60" r="5" fill="#FEF08A"/></svg>`
+    },
+    {
+      id: 'metagross', group: 'normal',
+      stages: ['메타그로스', '메가메타그로스', '거다이맥스 메타그로스'],
+      color: '#38BDF8', accent: '#0F172A',
+      baseSvg: `<svg viewBox="0 0 120 120"><polygon points="60,24 98,62 60,100 22,62" fill="#0284C7" stroke="#0F172A" stroke-width="4"/><path d="M38 40 L82 84 M82 40 L38 84" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/><circle cx="46" cy="58" r="5" fill="#EF4444"/><circle cx="74" cy="58" r="5" fill="#EF4444"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.3)"/><polygon points="60,16 106,62 60,108 14,62" fill="#0369A1" stroke="#FDE047" stroke-width="4"/><path d="M34 36 L86 88 M86 36 L34 88" stroke="#FDE047" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="58" r="6" fill="#EF4444"/><circle cx="76" cy="58" r="6" fill="#EF4444"/></svg>`
+    },
+    {
+      id: 'tyranitar', group: 'normal',
+      stages: ['마기라스', '메가마기라스', '거다이맥스 마기라스'],
+      color: '#4ADE80', accent: '#14532D',
+      baseSvg: `<svg viewBox="0 0 120 120"><path d="M36 36 L28 14 L48 28 L60 12 L72 28 L92 14 L84 36" fill="#22C55E" stroke="#14532D" stroke-width="3.5" stroke-linejoin="round"/><rect x="28" y="36" width="64" height="58" rx="22" fill="#4ADE80" stroke="#14532D" stroke-width="4"/><polygon points="60,64 74,80 60,92 46,80" fill="#1E3A8A" stroke="#14532D" stroke-width="2.5"/><circle cx="46" cy="54" r="5" fill="#1E1B18"/><circle cx="74" cy="54" r="5" fill="#1E1B18"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(74,222,128,0.28)"/><rect x="24" y="32" width="72" height="64" rx="24" fill="#16A34A" stroke="#EF4444" stroke-width="4"/><polygon points="60,62 76,80 60,94 44,80" fill="#EF4444"/><circle cx="46" cy="52" r="5.5" fill="#FDE047"/><circle cx="74" cy="52" r="5.5" fill="#FDE047"/></svg>`
+    }
+  ];
+
+  function getMonSvg(mon, stage) {
+    if (stage >= 2) {
+      if (mon.gmaxSvg) return mon.gmaxSvg;
+      return gmaxAura(mon.evoSvg.replace(/<\/?svg[^>]*>/g, ''));
+    }
+    if (stage === 1) return mon.evoSvg;
+    return mon.baseSvg;
+  }
+
+  const DAYS = [
+    { key: 'mon', label: '월', academy: '15:00 영어', hw: '수학숙제', hwDesc: '월요일 숙제 먼저 클리어!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'tue', label: '화', academy: '15:00 수학', hw: '수학', hwDesc: '화요일 수학 공부 먼저 끝내기!', main: '오투 과학 5-1 개념 보기', solve: '오투 과학 최소 1장 풀기' },
+    { key: 'wed', label: '수', academy: '14:00 야구', hw: '수학', hwDesc: '수요일 수학 공부 먼저 끝내기!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'thu', label: '목', academy: '15:00 수학', hw: '영어', hwDesc: '목요일 영어 공부 먼저 끝내기!', main: '오투 과학 5-1 개념 보기', solve: '오투 과학 최소 1장 풀기' },
+    { key: 'fri', label: '금', academy: '15:00 영어', hw: '국어숙제', hwDesc: '금요일 국어숙제 먼저 끝내기!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'sat', label: '토', academy: '10:00 국어', hw: '영어', hwDesc: '토요일 영어 공부 먼저 끝내기!', main: '자유 독서 20분', solve: '관심 있는 책 1챕터 읽기' },
+    { key: 'sun', label: '일', academy: '못한거 보충·휴식', hw: '못한거 + 수학숙제', hwDesc: '이번 주 못한 거 정리 & 수학숙제', main: '좋아하는 놀이 하기', solve: '큐브나 보드게임 즐기기' }
+  ];
+
+  function getTodayIdx() {
+    const d = new Date().getDay();
+    return d === 0 ? 6 : d - 1;
+  }
+  function getDateKeyForDay(dayIdx) {
+    const now = new Date();
+    const diff = dayIdx - getTodayIdx();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    return `${target.getFullYear()}-${String(target.getMonth()+1).padStart(2,'0')}-${String(target.getDate()).padStart(2,'0')}`;
+  }
+
+  let selectedDayIdx = getTodayIdx();
+  let dexFilter = 'all';
+  let soundOn = localStorage.getItem('jws_sound') !== '0';
+  let showAllMissions = false;
+
+  // rewardType: 'legend' (숙제/공부 -> 전설 포켓몬 마스터볼) or 'normal' (놀이/게임/휴식 -> 일반 포켓몬 몬스터볼)
+  function getMissions(dayIdx) {
+    const d = DAYS[dayIdx];
+    const brush = { id: 'brush', time: '오전', title: '스스로 양치하기', desc: '잔소리 없이 치카치카 클리어!', rewardType: 'normal', xp: 15 };
+    const med = { id: 'med', time: '오전', title: '스스로 약먹기', desc: '아침에 물이랑 꼴깍! 멋지다!', rewardType: 'normal', xp: 15 };
+    const calc = { id: 'calc', time: '10:00', title: '올인원 연산 풀기', desc: '매일 오전 10시 두뇌 워밍업! 전설 찬스!', rewardType: 'legend', xp: 30 };
+    const book = { id: 'book', time: '목욕 전', title: '책 한 권 읽기', desc: '좋아하는 책 편하게 한 권! 전설 찬스!', rewardType: 'legend', xp: 30 };
+    const bath = { id: 'bath', time: '21:00', title: '스스로 목욕하기', desc: '저녁 9시 혼자서 뽀득뽀득! 전설 찬스!', rewardType: 'legend', xp: 30 };
+
+    if (dayIdx === 5 || dayIdx === 6) {
+      return [
+        brush,
+        med,
+        calc,
+        { id: 'hw1', time: '11:00', title: '숙제 1 · ' + d.hw, desc: '주말 숙제 먼저 시작해 보자!', rewardType: 'legend', xp: 35 },
+        { id: 'hw2', time: '숙제 1 다음', title: '숙제 2 · 마무리', desc: '끝내면 자유시간·게임 오픈!', rewardType: 'legend', xp: 35 },
+        { id: 'game', time: '숙제 끝난 뒤', title: '자유시간 · 게임!', desc: '숙제 올클리어 보상! 신나게 놀기', rewardType: 'normal', xp: 20 },
+        book,
+        bath
+      ];
+    }
+
+    const extraStudy = (dayIdx === 1 || dayIdx === 3)
+      ? { id: 'sub', time: '13:30 ~ 13:45', title: '오투 과학 5-1 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 }
+      : { id: 'sub', time: '13:30 ~ 13:45', title: '어휘가 문해력이다 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 };
+
+    const items = [brush, med, calc];
+    if (dayIdx === 0 || dayIdx === 1) {
+      items.push({ id: 'winter', time: '10:45 ~ 11:00 · EBS PLUS2', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.04~02.02 (15분)', rewardType: 'normal', xp: 20 });
+    }
+    if (dayIdx === 3) {
+      items.push({ id: 'winter', time: '11:00 ~ 11:30 · EBS 2TV', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.07~02.04 (30분)', rewardType: 'normal', xp: 25 });
+    }
+    const hw1Time = dayIdx === 3 ? '11:30 ~ 11:50' : '11:00 ~ 11:20';
+    items.push({ id: 'hw1', time: hw1Time, title: '숙제 1 · ' + d.hw, desc: '딱 20분만! 끝나면 푹 쉬기', rewardType: 'legend', xp: 35 });
+    items.push(extraStudy);
+    items.push({ id: 'hw2', time: '19:30 ~ 19:50', title: '숙제 2 · 마무리', desc: '학원 다녀와 저녁 먹고 20분 컷!', rewardType: 'legend', xp: 35 });
+    items.push(book);
+    items.push(bath);
+    return items;
+  }
+
+  // Storage helpers (one key per datum!)
+  const isDone = (dk, mid) => localStorage.getItem(`jws_done_${dk}_${mid}`) === '1';
+  const getXP = () => parseInt(localStorage.getItem('jws_xp') || '0', 10) || 0;
+  const getCount = (id) => parseInt(localStorage.getItem(`jws_cnt_${id}`) || '0', 10) || 0;
+  const getStage = (id) => parseInt(localStorage.getItem(`jws_stg_${id}`) || '0', 10) || 0; // 0=base, 1=evo, 2=gmax
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  function rollbackMission(dk, m) {
+    localStorage.removeItem(`jws_done_${dk}_${m.id}`);
+    localStorage.setItem('jws_xp', String(Math.max(0, getXP() - m.xp)));
+    const pickKey = `jws_pick_${dk}_${m.id}`;
+    const pickedId = localStorage.getItem(pickKey);
+    if (pickedId) {
+      const nextCnt = Math.max(0, getCount(pickedId) - 1);
+      if (nextCnt === 0) {
+        localStorage.removeItem(`jws_cnt_${pickedId}`);
+        localStorage.removeItem(`jws_stg_${pickedId}`);
+      } else {
+        localStorage.setItem(`jws_cnt_${pickedId}`, String(nextCnt));
+        const curStg = getStage(pickedId);
+        if (curStg >= 2 && nextCnt < 4) localStorage.setItem(`jws_stg_${pickedId}`, nextCnt >= 2 ? '1' : '0');
+        else if (curStg === 1 && nextCnt < 2) localStorage.removeItem(`jws_stg_${pickedId}`);
+      }
+      localStorage.removeItem(pickKey);
+      const mon = POKEMON.find(p => p.id === pickedId);
+      showToast(`취소 완료! ${mon ? mon.stages[0] + ' ' : ''}사탕도 되돌렸어요`);
+    } else {
+      showToast('미션 체크를 취소했어요');
+    }
+  }
+
+
+  // Sound FX
+  function playChime(mode) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = mode === 'gmax'
+        ? [261.6, 329.6, 392.0, 523.25, 659.25, 783.99, 1046.5]
+        : mode === 'legend'
+          ? [440, 554.37, 659.25, 880, 1108.7]
+          : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = mode === 'gmax' ? 'sawtooth' : (i === notes.length - 1 ? 'triangle' : 'sine');
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.075);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.075);
+        gain.gain.exponentialRampToValueAtTime(mode === 'gmax' ? 0.11 : 0.15, ctx.currentTime + i * 0.075 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.075 + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.075);
+        osc.stop(ctx.currentTime + i * 0.075 + 0.36);
+      });
+    } catch (e) {}
+  }
+
+  // Confetti
+  const canvas = document.getElementById('fx-canvas');
+  const ctx2d = canvas.getContext('2d');
+  let particles = [];
+  let rafId = null;
+  function resizeCanvas() {
+    canvas.width = window.innerWidth * window.devicePixelRatio;
+    canvas.height = window.innerHeight * window.devicePixelRatio;
+    ctx2d.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  function burstConfetti(cx, cy, count, palette) {
+    const colors = palette || ['#FF4B3A', '#FFD43B', '#7C3AED', '#2F7DFF', '#16B368', '#FB7185'];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const speed = 5 + Math.random() * 10;
+      particles.push({
+        x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
+        size: 6 + Math.random() * 8, color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 16, alpha: 1
+      });
+    }
+    if (!rafId) tickFX();
+  }
+  function tickFX() {
+    ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.985; p.rot += p.vrot; p.alpha -= 0.014; });
+    particles = particles.filter(p => p.alpha > 0.02);
+    particles.forEach(p => {
+      ctx2d.save(); ctx2d.globalAlpha = p.alpha; ctx2d.translate(p.x, p.y);
+      ctx2d.rotate((p.rot * Math.PI) / 180); ctx2d.fillStyle = p.color;
+      ctx2d.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+      ctx2d.restore();
+    });
+    if (particles.length > 0) rafId = requestAnimationFrame(tickFX);
+    else { rafId = null; ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+  }
+
+  // Dramatic Overlay
+  const overlay = document.getElementById('overlay');
+  const popStage = document.getElementById('pop-stage');
+  const ballHolder = document.getElementById('ball-holder');
+  const pokePop = document.getElementById('poke-pop');
+  const popBadgeWrap = document.getElementById('pop-badge-wrap');
+  const popTitle = document.getElementById('pop-title');
+  const popMsg = document.getElementById('pop-msg');
+
+  function showPop(mon, stage, mode, title, msg) {
+    popStage.className = 'pop-stage' + (mode === 'gmax' ? ' gmax-mode' : mode === 'legend' ? ' legend-mode' : '');
+    overlay.classList.add('show');
+    ballHolder.style.display = 'block';
+    ballHolder.innerHTML = (mon.group === 'legend' ? BALL_MASTER : BALL_NORMAL);
+    pokePop.style.display = 'none';
+    pokePop.innerHTML = getMonSvg(mon, stage);
+    const badgeText = stage >= 2 ? '🔥 거다이맥스!' : (mon.group === 'legend' ? '🟣 전설 포켓몬' : '🔴 일반 포켓몬');
+    const badgeStyle = stage >= 2 ? 'background:#E11D48;color:#fff;' : (mon.group === 'legend' ? 'background:#7C3AED;color:#fff;' : 'background:#FF4B3A;color:#fff;');
+    popBadgeWrap.innerHTML = `<span class="dex-stage" style="${badgeStyle}">${badgeText}</span>`;
+    popTitle.textContent = title;
+    popMsg.textContent = msg;
+
+    setTimeout(() => {
+      ballHolder.style.display = 'none';
+      pokePop.style.display = 'block';
+      const cols = mode === 'gmax' ? ['#E11D48','#FB7185','#FDE047','#A855F7'] : (mode === 'legend' ? ['#7C3AED','#A78BFA','#38BDF8','#FDE047'] : null);
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, mode === 'gmax' ? 95 : 55, cols);
+      playChime(mode);
+    }, 480);
+  }
+  document.getElementById('pop-close').addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+  function render() {
+    const xp = getXP();
+    const lv = Math.floor(xp / 100) + 1;
+    const lvNames = ['트레이너', '체육관 도전자', '에이스', '챔피언', '전설 헌터', '거다이맥스 마스터'];
+    document.getElementById('lv-text').textContent = `Lv.${lv} ${lvNames[Math.min(lv - 1, lvNames.length - 1)]}`;
+    document.getElementById('xp-text').textContent = `${xp} XP`;
+    document.getElementById('xp-fill').style.width = `${xp % 100}%`;
+    document.getElementById('next-lv-text').textContent = `다음 레벨까지 ${100 - (xp % 100)} XP`;
+
+    const unlocked = POKEMON.filter(p => getCount(p.id) > 0).length;
+    const gmaxCount = POKEMON.filter(p => getStage(p.id) >= 2).length;
+    document.getElementById('dex-progress').textContent = `포켓몬 도감 ${unlocked} / ${POKEMON.length} · 거다이맥스 ${gmaxCount}`;
+    document.getElementById('dex-badge').textContent = `${unlocked} / ${POKEMON.length}`;
+    document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+
+    // Days
+    const daysRow = document.getElementById('days-row');
+    daysRow.innerHTML = '';
+    DAYS.forEach((d, idx) => {
+      const dk = getDateKeyForDay(idx);
+      const anyDone = getMissions(idx).some(m => isDone(dk, m.id));
+      const b = document.createElement('button');
+      b.className = `day-btn${idx === selectedDayIdx ? ' active' : ''}${anyDone ? ' has-done' : ''}`;
+      b.innerHTML = `<span>${d.label}</span><span class="dot"></span>`;
+      b.addEventListener('click', () => { selectedDayIdx = idx; render(); });
+      daysRow.appendChild(b);
+    });
+
+    // Missions
+    const dk = getDateKeyForDay(selectedDayIdx);
+    const dayObj = DAYS[selectedDayIdx];
+    const missions = getMissions(selectedDayIdx);
+    const doneNum = missions.filter(m => isDone(dk, m.id)).length;
+    document.getElementById('done-count').textContent = `${doneNum}/${missions.length}`;
+    document.getElementById('day-heading').textContent = `${dayObj.label}요일 미션`;
+    document.getElementById('academy-chip').textContent = dayObj.academy;
+    document.getElementById('today-label').textContent = selectedDayIdx === getTodayIdx()
+      ? `${dk} · 숙제는 전설 포켓몬! 놀이는 일반 포켓몬!`
+      : `${dk} (${dayObj.label}) 미리 보기`;
+
+    const list = document.getElementById('missions-list');
+    list.innerHTML = '';
+    missions.forEach(m => {
+      const done = isDone(dk, m.id);
+      const isLeg = m.rewardType === 'legend';
+      const btn = document.createElement('button');
+      btn.className = `mission${isLeg ? ' legend-task' : ''}${done ? ' done' : ''}`;
+      btn.innerHTML = `
+        <div class="mission-check">${done ? '✓' : ''}</div>
+        <div class="mission-body">
+          <div class="mission-meta">
+            <span class="mission-time">${m.time}</span>
+            <span class="ball-tag ${isLeg ? 'tag-master' : 'tag-normal'}">${isLeg ? '🟣 전설 뽑기' : '🔴 일반 뽑기'}</span>
+          </div>
+          <div class="mission-title">${m.title}</div>
+          <div class="mission-desc">${m.desc}</div>
+        </div>
+        <div class="mission-ball">${isLeg ? MINI_MASTER : MINI_NORMAL}</div>
+      `;
+      btn.addEventListener('click', () => {
+        if (!done) {
+          localStorage.setItem(`jws_done_${dk}_${m.id}`, '1');
+          localStorage.setItem('jws_xp', String(getXP() + m.xp));
+          const pool = POKEMON.filter(p => p.group === m.rewardType);
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          const newCnt = getCount(pick.id) + 1;
+          localStorage.setItem(`jws_cnt_${pick.id}`, String(newCnt));
+          localStorage.setItem(`jws_pick_${dk}_${m.id}`, pick.id);
+          const stg = getStage(pick.id);
+          const canEvo = (stg === 0 && newCnt >= 2) || (stg === 1 && newCnt >= 4);
+          render();
+          showPop(
+            pick, stg,
+            stg >= 2 ? 'gmax' : (isLeg ? 'legend' : 'normal'),
+            `${pick.stages[stg]} 등장!`,
+            canEvo ? `🎉 사탕 ${newCnt}개! 도감에서 진화할 수 있어!` : `사탕 ${newCnt}개 획득! (+${m.xp} XP)`
+          );
+          if (getMissions(selectedDayIdx).every(item => isDone(dk, item.id))) {
+            setTimeout(() => burstConfetti(window.innerWidth/2, window.innerHeight*0.28, 90), 950);
+          }
+        } else {
+          rollbackMission(dk, m);
+          render();
+        }
+      });
+      list.appendChild(btn);
+    });
+    document.getElementById('clear-banner').classList.toggle('show', doneNum === missions.length && missions.length > 0);
+    // Focus Card (ADHD-friendly: ONLY 1 big mission card visible by default!)
+    const focusSlot = document.getElementById('focus-slot');
+    const toggleBtn = document.getElementById('toggle-all-btn');
+    const nextMission = missions.find(item => !isDone(dk, item.id));
+    if (nextMission) {
+      const isLeg = nextMission.rewardType === 'legend';
+      focusSlot.innerHTML = `
+        <button type="button" class="focus-card${isLeg ? ' legend-focus' : ''}" id="focus-action-btn">
+          <div class="focus-eyebrow">
+            <span>${nextMission.time}</span>
+            <span class="focus-now-pill">${isLeg ? '🟣 지금 할 미션 · 전설!' : '🔴 지금 할 미션 · 일반'}</span>
+          </div>
+          <div class="focus-main">
+            <div class="focus-ball">${isLeg ? MINI_MASTER : MINI_NORMAL}</div>
+            <div>
+              <div class="focus-title">${nextMission.title}</div>
+              <div class="focus-desc">${nextMission.desc}</div>
+            </div>
+          </div>
+          <div class="focus-cta">완료하고 포켓몬 뽑기! (+${nextMission.xp} XP)</div>
+        </button>
+      `;
+      document.getElementById('focus-action-btn').addEventListener('click', () => {
+        localStorage.setItem(`jws_done_${dk}_${nextMission.id}`, '1');
+        localStorage.setItem('jws_xp', String(getXP() + nextMission.xp));
+        const pool = POKEMON.filter(p => p.group === nextMission.rewardType);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const newCnt = getCount(pick.id) + 1;
+        localStorage.setItem(`jws_cnt_${pick.id}`, String(newCnt));
+        localStorage.setItem(`jws_pick_${dk}_${nextMission.id}`, pick.id);
+        const stg = getStage(pick.id);
+        const canEvo = (stg === 0 && newCnt >= 2) || (stg === 1 && newCnt >= 4);
+        render();
+        showPop(
+          pick, stg,
+          stg >= 2 ? 'gmax' : (isLeg ? 'legend' : 'normal'),
+          `${pick.stages[stg]} 등장!`,
+          canEvo ? `🎉 사탕 ${newCnt}개! 도감에서 진화할 수 있어!` : `사탕 ${newCnt}개 획득! (+${nextMission.xp} XP)`
+        );
+        if (getMissions(selectedDayIdx).every(item => isDone(dk, item.id))) {
+          setTimeout(() => burstConfetti(window.innerWidth/2, window.innerHeight*0.28, 90), 950);
+        }
+      });
+    } else {
+      focusSlot.innerHTML = '';
+    }
+    toggleBtn.textContent = showAllMissions
+      ? `전체 미션 접기 (${doneNum}/${missions.length}) ▲`
+      : `전체 미션 보기 (${doneNum}/${missions.length}) ▼`;
+    list.classList.toggle('collapsed', !showAllMissions);
+
+
+    // Dex Grid
+    const grid = document.getElementById('dex-grid');
+    grid.innerHTML = '';
+    const filtered = POKEMON.filter(p => dexFilter === 'all' || p.group === dexFilter);
+    filtered.forEach(p => {
+      const cnt = getCount(p.id);
+      const stg = getStage(p.id);
+      const unlocked = cnt > 0;
+      const canEvo1 = stg === 0 && cnt >= 2;
+      const canGmax = stg === 1 && cnt >= 4;
+      const slot = document.createElement('div');
+      slot.className = `dex-slot${unlocked ? ' unlocked' : ' locked'}${p.group === 'legend' ? ' is-legend' : ''}${stg >= 2 ? ' is-gmax' : ''}`;
+      const stgLabel = stg >= 2 ? '거다이맥스' : (stg === 1 ? '진화 완료' : '기본');
+      const stgCls = stg >= 2 ? 'st-gmax' : (stg === 1 ? 'st-evo' : 'st-base');
+      const needTxt = stg === 0 ? `사탕 ${cnt}/2 (진화)` : (stg === 1 ? `사탕 ${cnt}/4 (거다이맥스)` : `최강 거다이맥스!`);
+      slot.innerHTML = `
+        <span class="dex-badge-type">${p.group === 'legend' ? '전설' : '일반'}</span>
+        ${unlocked ? `<span class="dex-badge-cnt">×${cnt}</span>` : ''}
+        <div class="dex-art">${getMonSvg(p, stg)}</div>
+        <span class="dex-stage ${stgCls}">${unlocked ? stgLabel : '미발견'}</span>
+        <div class="dex-name">${unlocked ? p.stages[stg] : '???'}</div>
+        <div class="dex-candy">${unlocked ? needTxt : (p.group === 'legend' ? '숙제하면 등장!' : '놀이하면 등장!')}</div>
+      `;
+      slot.querySelector('.dex-art').addEventListener('click', () => {
+        if (unlocked) showPop(p, stg, stg >= 2 ? 'gmax' : (p.group === 'legend' ? 'legend' : 'normal'), p.stages[stg], `총 ${cnt}번 만났어요!`);
+      });
+      if (canEvo1 || canGmax) {
+        const eb = document.createElement('button');
+        eb.className = 'evolve-btn';
+        eb.textContent = canGmax ? '🔥 거다이맥스 진화!' : '✨ 진화하기!';
+        eb.addEventListener('click', () => {
+          const nextStg = stg + 1;
+          localStorage.setItem(`jws_stg_${p.id}`, String(nextStg));
+          render();
+          showPop(
+            p, nextStg,
+            nextStg >= 2 ? 'gmax' : 'legend',
+            nextStg >= 2 ? `🔥 거다이맥스!!` : `✨ 진화 성공!!`,
+            `${p.stages[stg]} → ${p.stages[nextStg]}!`
+          );
+        });
+        slot.appendChild(eb);
+      }
+      grid.appendChild(slot);
+    });
+  }
+
+  // Save Status helper
+  function updateSaveLabel() {
+    const el = document.getElementById('save-status-text');
+    if (!el) return;
+    const ts = localStorage.getItem('jws_last_save');
+    el.textContent = ts ? `마지막 저장: ${ts}` : '체크할 때마다 자동 저장돼요';
+  }
+  const origRenderForSave = render;
+  // Save button click handler
+  document.getElementById('save-now-btn').addEventListener('click', () => {
+    const now = new Date();
+    const stamp = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    try {
+      localStorage.setItem('jws_last_save', stamp);
+      // Mirror snapshot key so nothing gets dropped
+      const snap = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('jws_') && k !== 'jws_snapshot_backup') snap[k] = localStorage.getItem(k);
+      }
+      localStorage.setItem('jws_snapshot_backup', JSON.stringify(snap));
+      updateSaveLabel();
+      playChime('normal');
+      showToast(`💾 저장 완료! (${stamp})`);
+    } catch (e) {
+      showToast('저장에 실패했어요. 도감 백업을 써 주세요!');
+    }
+  });
+
+  // Tabs & Filters (3 tabs: Today / Dex / Battle)
+  function switchTab(name) {
+    ['today', 'dex', 'battle'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('active', t === name);
+      document.getElementById(`view-${t}`).classList.toggle('hidden', t !== name);
+    });
+    if (name === 'battle') renderBattleTab();
+  }
+  document.getElementById('tab-today').addEventListener('click', () => switchTab('today'));
+  document.getElementById('tab-dex').addEventListener('click', () => switchTab('dex'));
+  document.getElementById('tab-battle').addEventListener('click', () => switchTab('battle'));
+  document.getElementById('go-today-hw-btn').addEventListener('click', () => { selectedDayIdx = getTodayIdx(); render(); switchTab('today'); });
+
+  document.querySelectorAll('.flt-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.flt-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      dexFilter = b.dataset.flt;
+      render();
+    });
+  });
+  document.getElementById('toggle-all-btn').addEventListener('click', () => {
+    showAllMissions = !showAllMissions;
+    render();
+  });
+  document.getElementById('sound-btn').addEventListener('click', () => {
+    soundOn = !soundOn;
+    localStorage.setItem('jws_sound', soundOn ? '1' : '0');
+    render();
+    if (soundOn) playChime('normal');
+  });
+
+  // Clock Segmented Switch (20분 타이머 vs 아이폰 스톱워치)
+  document.getElementById('mode-timer-btn').addEventListener('click', () => {
+    document.getElementById('mode-timer-btn').classList.add('active');
+    document.getElementById('mode-sw-btn').classList.remove('active');
+    document.getElementById('panel-timer').classList.remove('hidden');
+    document.getElementById('panel-sw').classList.add('hidden');
+    document.getElementById('timer-status').textContent = '20분 타이머';
+  });
+  document.getElementById('mode-sw-btn').addEventListener('click', () => {
+    document.getElementById('mode-sw-btn').classList.add('active');
+    document.getElementById('mode-timer-btn').classList.remove('active');
+    document.getElementById('panel-sw').classList.remove('hidden');
+    document.getElementById('panel-timer').classList.add('hidden');
+    document.getElementById('timer-status').textContent = '스톱워치';
+  });
+
+  // 20-min Timer (ONLY 20분!)
+  const TIMER_TOTAL = 20 * 60;
+  let remainSec = TIMER_TOTAL, timerId = null;
+  function drawTimer() {
+    document.getElementById('timer-digits').textContent = `${String(Math.floor(remainSec/60)).padStart(2,'0')}:${String(remainSec%60).padStart(2,'0')}`;
+    document.getElementById('timer-bar-fill').style.width = `${(remainSec/TIMER_TOTAL)*100}%`;
+  }
+  function setTimerBtnState(running) {
+    const btn = document.getElementById('timer-toggle');
+    const wrap = document.getElementById('timer-toggle-wrap');
+    btn.textContent = running ? '일시정지' : (remainSec < TIMER_TOTAL && remainSec > 0 ? '재개' : '시작');
+    btn.className = `ios-circle ${running ? 'orange' : 'green'}`;
+    wrap.className = `ios-circle-wrap ${running ? 'orange' : 'green'}`;
+  }
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    setTimerBtnState(false);
+    document.getElementById('timer-sub').textContent = remainSec === 0 ? '🎉 20분 완료!' : '일시정지됨';
+  }
+  document.getElementById('timer-toggle').addEventListener('click', () => {
+    if (timerId) stopTimer();
+    else {
+      if (remainSec <= 0) remainSec = TIMER_TOTAL;
+      document.getElementById('timer-sub').textContent = '집중 중! 화이팅!';
+      setTimerBtnState(true);
+      timerId = setInterval(() => {
+        remainSec = Math.max(0, remainSec - 1); drawTimer();
+        if (remainSec === 0) {
+          stopTimer();
+          const pool = POKEMON.filter(p => p.group === 'legend');
+          const bonus = pool[Math.floor(Math.random() * pool.length)];
+          const nc = getCount(bonus.id) + 1;
+          localStorage.setItem(`jws_cnt_${bonus.id}`, String(nc));
+          localStorage.setItem('jws_xp', String(getXP() + 20));
+          render();
+          showPop(bonus, getStage(bonus.id), 'legend', `${bonus.stages[getStage(bonus.id)]} 등장!`, '⏰ 20분 집중 성공! 전설 사탕 획득 (+20 XP)');
+        }
+      }, 1000);
+    }
+  });
+  document.getElementById('timer-reset').addEventListener('click', () => {
+    stopTimer();
+    remainSec = TIMER_TOTAL;
+    document.getElementById('timer-sub').textContent = '20분 집중 완료 시 전설 사탕 보상!';
+    drawTimer();
+    setTimerBtnState(false);
+  });
+
+  // iPhone Style Stopwatch
+  let swRunning = false, swElapsed = 0, swStart = 0, swTimer = null, swLaps = [];
+  function fmtSW(ms) {
+    const cs = Math.floor(ms / 10) % 100;
+    const sec = Math.floor(ms / 1000) % 60;
+    const min = Math.floor(ms / 60000);
+    return `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+  }
+  function drawLaps() {
+    const box = document.getElementById('sw-laps');
+    if (swLaps.length === 0) { box.innerHTML = ''; return; }
+    let best = Infinity, worst = -1;
+    if (swLaps.length >= 2) {
+      swLaps.forEach(l => { if (l.delta < best) best = l.delta; if (l.delta > worst) worst = l.delta; });
+    }
+    box.innerHTML = swLaps.slice().reverse().map(l => {
+      const cls = swLaps.length >= 2 ? (l.delta === best ? 'best' : (l.delta === worst ? 'worst' : '')) : '';
+      return `<div class="ios-lap-row ${cls}"><span>랩 ${l.num}</span><span>${fmtSW(l.delta)}</span></div>`;
+    }).join('');
+  }
+  document.getElementById('sw-toggle').addEventListener('click', () => {
+    const btn = document.getElementById('sw-toggle');
+    const wrap = document.getElementById('sw-toggle-wrap');
+    const lrBtn = document.getElementById('sw-lap-reset');
+    if (swRunning) {
+      swElapsed += Date.now() - swStart;
+      swRunning = false;
+      clearInterval(swTimer); swTimer = null;
+      btn.textContent = '시작'; btn.className = 'ios-circle green'; wrap.className = 'ios-circle-wrap green';
+      lrBtn.textContent = '재설정';
+    } else {
+      swStart = Date.now();
+      swRunning = true;
+      btn.textContent = '중단'; btn.className = 'ios-circle red'; wrap.className = 'ios-circle-wrap red';
+      lrBtn.textContent = '랩';
+      swTimer = setInterval(() => {
+        document.getElementById('sw-digits').textContent = fmtSW(swElapsed + (Date.now() - swStart));
+      }, 33);
+    }
+  });
+  document.getElementById('sw-lap-reset').addEventListener('click', () => {
+    if (swRunning) {
+      const total = swElapsed + (Date.now() - swStart);
+      const prev = swLaps.length > 0 ? swLaps[swLaps.length - 1].total : 0;
+      swLaps.push({ num: swLaps.length + 1, total, delta: total - prev });
+      drawLaps();
+    } else {
+      swElapsed = 0; swLaps = [];
+      document.getElementById('sw-digits').textContent = '00:00.00';
+      drawLaps();
+    }
+  });
+
+  // BATTLE MINI-GAME (Unlocks ONLY when today's hw1 AND hw2 are done!)
+  let battleState = {
+    playerId: null, playerHp: 100, playerMax: 100,
+    enemyMon: null, enemyStage: 0, enemyHp: 100, enemyMax: 100,
+    spcCd: 0, over: false
+  };
+  const getBattleWins = () => parseInt(localStorage.getItem('jws_battle_wins') || '0', 10) || 0;
+
+  function renderBattleTab() {
+    document.getElementById('battle-wins-pill').textContent = `승리 ${getBattleWins()}회`;
+    const todayDk = getDateKeyForDay(getTodayIdx());
+    const hw1Done = isDone(todayDk, 'hw1');
+    const hw2Done = isDone(todayDk, 'hw2');
+    const unlocked = hw1Done && hw2Done;
+
+    document.getElementById('battle-lock-box').classList.toggle('hidden', unlocked);
+    document.getElementById('battle-play-box').classList.toggle('hidden', !unlocked);
+
+    if (!unlocked) {
+      document.getElementById('lock-checks').innerHTML = `
+        <div class="lock-row ${hw1Done ? 'ok' : ''}"><span>숙제 1</span><span>${hw1Done ? '✅ 완료' : '⬜ 미완료'}</span></div>
+        <div class="lock-row ${hw2Done ? 'ok' : ''}"><span>숙제 2</span><span>${hw2Done ? '✅ 완료' : '⬜ 미완료'}</span></div>
+      `;
+      return;
+    }
+
+    const owned = POKEMON.filter(p => getCount(p.id) > 0);
+    if (owned.length === 0) {
+      document.getElementById('battle-picker').innerHTML = `<div style="font-size:13px;color:var(--quiet);padding:8px;">아직 모은 포켓몬이 없어요! 미션을 완료해 포켓몬을 먼저 모아 주세요.</div>`;
+      return;
+    }
+    if (!battleState.playerId || !owned.some(p => p.id === battleState.playerId)) {
+      battleState.playerId = owned[0].id;
+    }
+
+    const picker = document.getElementById('battle-picker');
+    picker.innerHTML = '';
+    owned.forEach(p => {
+      const stg = getStage(p.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `pick-chip${p.id === battleState.playerId ? ' active' : ''}`;
+      b.innerHTML = `${getMonSvg(p, stg)}<span>${p.stages[stg]}</span>`;
+      b.addEventListener('click', () => {
+        battleState.playerId = p.id;
+        startBattle();
+      });
+      picker.appendChild(b);
+    });
+
+    if (!battleState.enemyMon) startBattle();
+    else drawArena();
+  }
+
+  function startBattle() {
+    const player = POKEMON.find(p => p.id === battleState.playerId);
+    if (!player) return;
+    const pStg = getStage(player.id);
+    const maxP = 90 + pStg * 35 + (player.group === 'legend' ? 25 : 0);
+
+    const rivalPool = POKEMON.filter(p => p.id !== player.id);
+    const enemy = rivalPool[Math.floor(Math.random() * rivalPool.length)];
+    const eStg = Math.min(2, pStg === 2 ? (Math.random() < 0.5 ? 2 : 1) : (Math.random() < 0.35 ? 1 : 0));
+    const maxE = 80 + eStg * 32 + (enemy.group === 'legend' ? 18 : 0);
+
+    battleState = {
+      playerId: player.id, playerHp: maxP, playerMax: maxP,
+      enemyMon: enemy, enemyStage: eStg, enemyHp: maxE, enemyMax: maxE,
+      spcCd: 0, over: false
+    };
+    document.getElementById('battle-log').textContent = `야생 ${enemy.stages[eStg]}이(가) 나타났다! 기술을 골라 주세요!`;
+    drawArena();
+    // Refresh active chip highlight
+    document.querySelectorAll('.pick-chip').forEach((ch, i) => {
+      const owned = POKEMON.filter(p => getCount(p.id) > 0);
+      ch.classList.toggle('active', owned[i] && owned[i].id === battleState.playerId);
+    });
+  }
+
+  function drawArena() {
+    const p = POKEMON.find(x => x.id === battleState.playerId);
+    const e = battleState.enemyMon;
+    if (!p || !e) return;
+    const pStg = getStage(p.id);
+
+    document.getElementById('player-name').textContent = p.stages[pStg];
+    document.getElementById('player-hp-text').textContent = `${battleState.playerHp}/${battleState.playerMax}`;
+    const pPct = Math.max(0, Math.round((battleState.playerHp / battleState.playerMax) * 100));
+    const pFill = document.getElementById('player-hp-fill');
+    pFill.style.width = `${pPct}%`; pFill.classList.toggle('low', pPct <= 30);
+    document.getElementById('player-sprite').innerHTML = getMonSvg(p, pStg);
+
+    document.getElementById('enemy-name').textContent = e.stages[battleState.enemyStage];
+    document.getElementById('enemy-hp-text').textContent = `${battleState.enemyHp}/${battleState.enemyMax}`;
+    const ePct = Math.max(0, Math.round((battleState.enemyHp / battleState.enemyMax) * 100));
+    const eFill = document.getElementById('enemy-hp-fill');
+    eFill.style.width = `${ePct}%`; eFill.classList.toggle('low', ePct <= 30);
+    document.getElementById('enemy-sprite').innerHTML = getMonSvg(e, battleState.enemyStage);
+
+    document.getElementById('mv-atk').disabled = battleState.over;
+    document.getElementById('mv-def').disabled = battleState.over;
+    document.getElementById('mv-spc').disabled = battleState.over || battleState.spcCd > 0;
+    document.getElementById('spc-cd').textContent = battleState.spcCd > 0 ? `${battleState.spcCd}턴 후 충전` : '강력! (준비됨)';
+  }
+
+  function pulseSprite(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hit-shake');
+    void el.offsetWidth;
+    el.classList.add('hit-shake');
+  }
+
+  function playerTurn(move) {
+    if (battleState.over || !battleState.enemyMon) return;
+    const p = POKEMON.find(x => x.id === battleState.playerId);
+    const e = battleState.enemyMon;
+    const pStg = getStage(p.id);
+    const baseBonus = pStg * 8 + (p.group === 'legend' ? 6 : 0);
+    let msg = '';
+    let shield = false;
+
+    if (move === 'atk') {
+      const dmg = 18 + baseBonus + Math.floor(Math.random() * 12);
+      battleState.enemyHp = Math.max(0, battleState.enemyHp - dmg);
+      pulseSprite('enemy-sprite');
+      msg = `${p.stages[pStg]}의 일반 공격! ${dmg} 데미지!`;
+      if (battleState.spcCd > 0) battleState.spcCd--;
+    } else if (move === 'spc') {
+      const dmg = 34 + baseBonus + Math.floor(Math.random() * 16);
+      battleState.enemyHp = Math.max(0, battleState.enemyHp - dmg);
+      battleState.spcCd = 2;
+      pulseSprite('enemy-sprite');
+      msg = `🔥 필살기 작렬! ${dmg} 슈퍼 데미지!`;
+    } else {
+      const heal = 18 + pStg * 6;
+      battleState.playerHp = Math.min(battleState.playerMax, battleState.playerHp + heal);
+      shield = true;
+      msg = `🛡️ 방어 태세! HP +${heal} 회복!`;
+      if (battleState.spcCd > 0) battleState.spcCd--;
+    }
+
+    if (battleState.enemyHp <= 0) {
+      battleState.over = true;
+      const wins = getBattleWins() + 1;
+      localStorage.setItem('jws_battle_wins', String(wins));
+      localStorage.setItem('jws_xp', String(getXP() + 20));
+      document.getElementById('battle-wins-pill').textContent = `승리 ${wins}회`;
+      document.getElementById('battle-log').textContent = `🎉 승리! ${e.stages[battleState.enemyStage]}을(를) 이겼어요! (+20 XP)`;
+      drawArena();
+      render();
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 85);
+      playChime('gmax');
+      return;
+    }
+
+    // Enemy counterattack
+    const eBase = 12 + battleState.enemyStage * 6 + (e.group === 'legend' ? 4 : 0);
+    let eDmg = eBase + Math.floor(Math.random() * 10);
+    if (shield) eDmg = Math.max(3, Math.round(eDmg * 0.35));
+    battleState.playerHp = Math.max(0, battleState.playerHp - eDmg);
+    pulseSprite('player-sprite');
+    playChime('normal');
+
+    if (battleState.playerHp <= 0) {
+      battleState.over = true;
+      document.getElementById('battle-log').textContent = `${msg} / 아쉽지만 패배… 다시 도전해 보자!`;
+    } else {
+      document.getElementById('battle-log').textContent = `${msg} / 상대 반격 -${eDmg}`;
+    }
+    drawArena();
+  }
+
+  document.getElementById('mv-atk').addEventListener('click', () => playerTurn('atk'));
+  document.getElementById('mv-spc').addEventListener('click', () => playerTurn('spc'));
+  document.getElementById('mv-def').addEventListener('click', () => playerTurn('def'));
+  document.getElementById('battle-restart-btn').addEventListener('click', startBattle);
+
+  // Backup & Restore helpers
+  function collectBackup() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('jws_')) data[k] = localStorage.getItem(k);
+    }
+    return JSON.stringify(data);
+  }
+  function applyBackupText(raw) {
+    try {
+      const parsed = JSON.parse((raw || '').trim());
+      if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+      const keys = Object.keys(parsed).filter(k => k.startsWith('jws_'));
+      if (keys.length === 0) { showToast('복원할 기록이 없어요'); return; }
+      const oldKeys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('jws_')) oldKeys.push(k);
+      }
+      oldKeys.forEach(k => localStorage.removeItem(k));
+      keys.forEach(k => localStorage.setItem(k, String(parsed[k])));
+      render();
+      updateSaveLabel();
+      showToast(`복원 완료! (${keys.length}개 기록)`);
+      document.getElementById('bk-restore-panel').classList.remove('open');
+      document.getElementById('bk-textarea').value = '';
+    } catch (e) {
+      showToast('백업 코드를 다시 확인해 주세요');
+    }
+  }
+  document.getElementById('bk-copy-btn').addEventListener('click', () => {
+    const text = collectBackup();
+    const panel = document.getElementById('bk-restore-panel');
+    const ta = document.getElementById('bk-textarea');
+    panel.classList.add('open');
+    ta.value = text;
+    ta.focus();
+    ta.select();
+    showToast('위 코드를 길게 눌러 복사하세요!');
+  });
+  document.getElementById('bk-dl-btn').addEventListener('click', () => {
+    const text = collectBackup();
+    const d = new Date();
+    const fname = `jeongbin-pokemon-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    showToast('백업 파일 저장 완료!');
+  });
+  document.getElementById('bk-open-restore').addEventListener('click', () => {
+    document.getElementById('bk-restore-panel').classList.toggle('open');
+  });
+  document.getElementById('bk-apply-btn').addEventListener('click', () => {
+    applyBackupText(document.getElementById('bk-textarea').value);
+  });
+  document.getElementById('bk-file-input').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => applyBackupText(String(reader.result || ''));
+    reader.readAsText(f);
+    e.target.value = '';
+  });
+
+  render(); drawTimer(); updateSaveLabel();
+})();
+</script>
+</body>
+</html>
