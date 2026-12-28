@@ -1923,10 +1923,19 @@
         if (nextFoe === -1) {
           battleOver = true;
           setNum('jbd_battle_wins', getNum('jbd_battle_wins') + 1);
-          setNum('jbd_xp', getNum('jbd_xp') + 25);
-          setNum('jbd_coin', getNum('jbd_coin') + 20);
-          burstFireworks(95);
-          document.getElementById('b-log').textContent = `🏆 3:3 완전 승리! +25 XP · +20🪙 획득!`;
+          const dk = getDateKeyForDay(getTodayIdx());
+          const coinKey = `jbd_battle_coin_${dk}`;
+          const firstWinToday = localStorage.getItem(coinKey) !== '1';
+          if (firstWinToday) {
+            localStorage.setItem(coinKey, '1');
+            setNum('jbd_xp', getNum('jbd_xp') + 25);
+            setNum('jbd_coin', getNum('jbd_coin') + 20);
+            burstFireworks(95);
+            document.getElementById('b-log').textContent = `🏆 오늘 첫 3:3 완전 승리! +25 XP · +20🪙 획득!`;
+          } else {
+            burstFireworks(60);
+            document.getElementById('b-log').textContent = `🏆 3:3 승리! (오늘 배틀 코인 보상 완료 · 자유 대결)`;
+          }
           document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
           drawBattle();
           renderHero();
