@@ -680,7 +680,7 @@
         </a>
         <a class="link-tile" href="https://primary.ebs.co.kr/course/primary/index" target="_blank" rel="noopener">
           <strong>EBS 겨울방학생활 4학년</strong>
-          <span>월·화 10:45 PLUS2 / 목 11:00 2TV</span>
+          <span>1/4(월)~2/2 월·화 10:45 / 1/7(목)~2/4 목 11:00</span>
         </a>
       </div>
     </div>
@@ -1289,14 +1289,17 @@
       ? { id: 'sub', time: '13:30 ~ 13:45', title: '오투 과학 5-1 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 }
       : { id: 'sub', time: '13:30 ~ 13:45', title: '어휘가 문해력이다 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 };
 
+    const dk = getDateKeyForDay(dayIdx);
     const items = [brush, med, calc];
-    if (dayIdx === 0 || dayIdx === 1) {
+    let hasThuEbs = false;
+    if ((dayIdx === 0 || dayIdx === 1) && dk >= '2027-01-04' && dk <= '2027-02-02') {
       items.push({ id: 'winter', time: '10:45 ~ 11:00 · EBS PLUS2', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.04~02.02 (15분)', rewardType: 'normal', xp: 20 });
     }
-    if (dayIdx === 3) {
+    if (dayIdx === 3 && dk >= '2027-01-07' && dk <= '2027-02-04') {
+      hasThuEbs = true;
       items.push({ id: 'winter', time: '11:00 ~ 11:30 · EBS 2TV', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.07~02.04 (30분)', rewardType: 'normal', xp: 25 });
     }
-    const hw1Time = dayIdx === 3 ? '11:30 ~ 11:50' : '11:00 ~ 11:20';
+    const hw1Time = hasThuEbs ? '11:30 ~ 11:50' : '11:00 ~ 11:20';
     items.push({ id: 'hw1', time: hw1Time, title: '숙제 1 · ' + d.hw, desc: '딱 20분만! 끝나면 푹 쉬기', rewardType: 'legend', xp: 35 });
     items.push(extraStudy);
     items.push({ id: 'hw2', time: '19:30 ~ 19:50', title: '숙제 2 · 마무리', desc: '학원 다녀와 저녁 먹고 20분 컷!', rewardType: 'legend', xp: 35 });
