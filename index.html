@@ -1745,7 +1745,7 @@
 
   // === Battle (Pokemon GO 3v3 Party + CP + Shields + Charged Move!) ===
   let myParty = [], foeParty = [], myActive = 0, foeActive = 0;
-  let myShields = 2, foeShields = 2, spGauge = 0, battleBusy = false;
+  let myShields = 2, foeShields = 2, spGauge = 0, battleBusy = false, battleOver = false;
 
   function calcCP(mon, stg, bonusAtk = 0) {
     return (mon.group === 'legend' ? 2400 : 1300) + stg * 750 + getCnt(mon.id) * 95 + bonusAtk * 35;
@@ -1806,7 +1806,7 @@
       const m = POKEMON[Math.floor(Math.random() * POKEMON.length)];
       foeParty.push({ mon: m, stg: 0, maxHp: 95, hp: 95, cp: calcCP(m, 0, 0) - 200 });
     }
-    myActive = 0; foeActive = 0; myShields = 2; foeShields = 2; spGauge = 0; battleBusy = false;
+    myActive = 0; foeActive = 0; myShields = 2; foeShields = 2; spGauge = 0; battleBusy = false; battleOver = false;
     document.getElementById('pgo-picker').classList.add('hidden');
     document.getElementById('pgo-arena-wrap').classList.remove('hidden');
     const go = document.getElementById('pgo-go-banner');
@@ -1840,9 +1840,11 @@
     renderDots('b-foe-dots', foeParty, foeShields);
 
     const spBtn = document.getElementById('mv-sp');
-    spBtn.classList.toggle('ready', spGauge >= 100);
+    spBtn.classList.toggle('ready', !battleOver && spGauge >= 100);
     document.getElementById('sp-gauge-txt').textContent = `${Math.min(100, spGauge)}%`;
-    document.getElementById('mv-def').disabled = myShields <= 0;
+    document.getElementById('mv-atk').disabled = battleOver;
+    spBtn.disabled = battleOver;
+    document.getElementById('mv-def').disabled = battleOver || myShields <= 0;
 
     const swCol = document.getElementById('pgo-switch-col');
     swCol.innerHTML = '';
@@ -1850,7 +1852,7 @@
       if (idx === myActive) return;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pgo-sw-btn';
-      b.disabled = p.hp <= 0 || battleBusy;
+      b.disabled = p.hp <= 0 || battleBusy || battleOver;
       b.textContent = `${p.mon.stages[p.stg].slice(0,4)} · ${p.hp > 0 ? '교체' : '기절'}`;
       b.onclick = () => { myActive = idx; showToast(`${p.mon.stages[p.stg]} 출동!`); drawBattle(); };
       swCol.appendChild(b);
@@ -1873,9 +1875,9 @@
   }
 
   function turn(kind) {
-    if (battleBusy) return;
+    if (battleBusy || battleOver) return;
     const my = myParty[myActive], foe = foeParty[foeActive];
-    if (!my || !foe || my.hp <= 0) return;
+    if (!my || !foe || my.hp <= 0 || foe.hp <= 0) return;
     if (kind === 'sp' && spGauge < 100) return showToast('일반 공격으로 필살기 게이지를 100% 채워 주세요!');
     if (kind === 'def' && myShields <= 0) return;
     battleBusy = true;
@@ -1919,12 +1921,14 @@
       if (foe.hp <= 0) {
         const nextFoe = foeParty.findIndex(p => p.hp > 0);
         if (nextFoe === -1) {
+          battleOver = true;
           setNum('jbd_battle_wins', getNum('jbd_battle_wins') + 1);
           setNum('jbd_xp', getNum('jbd_xp') + 25);
           setNum('jbd_coin', getNum('jbd_coin') + 20);
           burstFireworks(95);
           document.getElementById('b-log').textContent = `🏆 3:3 완전 승리! +25 XP · +20🪙 획득!`;
           document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
+          drawBattle();
           renderHero();
           battleBusy = false;
           return;
@@ -1952,6 +1956,7 @@
         if (my.hp <= 0) {
           const nextMy = myParty.findIndex(p => p.hp > 0);
           if (nextMy === -1) {
+            battleOver = true;
             document.getElementById('b-log').textContent = '아쉽다! 다시 도전해 보세요!';
           } else {
             myActive = nextMy;
