@@ -2054,46 +2054,44 @@
     const tIdx = getTodayIdx();
     const tDk = getDateKeyForDay(tIdx);
 
-    // Streak (consecutive days up to today with >=1 mission done)
+    // Streak (consecutive days up to today with ALL missions done)
     let streak = 0;
     for (let back = 0; back < 365; back++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
       const dk = fmtDk(d);
-      if (dayHasAnyDone(dk, getDayIdxFromDate(d))) streak++;
+      if (dayIsAllDone(dk, getDayIdxFromDate(d))) streak++;
       else break;
     }
     document.getElementById('stamp-streak').textContent = `🔥 ${streak}일 연속`;
 
-    // Weekly 7 stamp circles
+    // Weekly 7 stamp circles (stamped ONLY when ALL missions for that day are done!)
     const row = document.getElementById('stamp-week-row');
     row.innerHTML = '';
     let wkAll = 0;
     for (let i = 0; i < 7; i++) {
       const wdk = getDateKeyForDay(i);
-      const any = dayHasAnyDone(wdk, i);
       const all = dayIsAllDone(wdk, i);
       if (all) wkAll++;
       const slot = document.createElement('div');
       slot.className = 'stamp-slot';
       slot.innerHTML = `
         <span class="stamp-day-lbl">${DAYS[i].label}</span>
-        <div class="stamp-circle ${any ? 'stamped' : ''}">${all ? MINI_STAMP_SVG : (any ? '⚡' : '')}</div>`;
+        <div class="stamp-circle ${all ? 'stamped' : ''}">${all ? MINI_STAMP_SVG : ''}</div>`;
       row.appendChild(slot);
     }
 
-    // Monthly counts
+    // Monthly counts (all-clear only!)
     const year = now.getFullYear(), month = now.getMonth();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    let mStamped = 0, mAll = 0;
+    let mAll = 0;
     for (let day = 1; day <= daysInMonth; day++) {
       const d = new Date(year, month, day);
       const dk = fmtDk(d);
       const di = getDayIdxFromDate(d);
-      if (dayHasAnyDone(dk, di)) mStamped++;
       if (dayIsAllDone(dk, di)) mAll++;
     }
-    const todayStamped = dayHasAnyDone(tDk, tIdx);
-    document.getElementById('stamp-month-meta').textContent = `이번 달 ${mStamped}개${todayStamped ? ' · 오늘 ✓' : ''}`;
+    const todayStamped = dayIsAllDone(tDk, tIdx);
+    document.getElementById('stamp-month-meta').textContent = `이번 달 ${mAll}개${todayStamped ? ' · 오늘 ✓' : ''}`;
 
     const wkSpan = document.getElementById('goal-week-txt');
     wkSpan.classList.toggle('done', wkAll === 7);
@@ -2118,18 +2116,16 @@
     for (let e = 0; e < leadEmpty; e++) {
       grid.innerHTML += `<div class="cal-cell empty"></div>`;
     }
-    let mStamped = 0, mAll = 0;
+    let mAll = 0;
     for (let day = 1; day <= daysInMonth; day++) {
       const d = new Date(year, month, day);
       const dk = fmtDk(d);
       const di = getDayIdxFromDate(d);
-      const any = dayHasAnyDone(dk, di);
       const all = dayIsAllDone(dk, di);
-      if (any) mStamped++;
       if (all) mAll++;
-      grid.innerHTML += `<div class="cal-cell ${any ? 'stamped' : ''} ${dk === tDk ? 'today' : ''}"><span>${day}</span><span class="c-dot">${all ? '⭐' : (any ? '🔴' : '')}</span></div>`;
+      grid.innerHTML += `<div class="cal-cell ${all ? 'stamped' : ''} ${dk === tDk ? 'today' : ''}"><span>${day}</span><span class="c-dot">${all ? '⭐' : ''}</span></div>`;
     }
-    document.getElementById('cal-modal-summary').textContent = `도장 ${mStamped}일 · 올클리어 ${mAll} / ${daysInMonth}일 (🔴 일부 완료 · ⭐ 올클리어)`;
+    document.getElementById('cal-modal-summary').textContent = `올클리어 도장 ${mAll} / ${daysInMonth}일 (하루 미션 전부 완료 시 ⭐ 도장!)`;
     document.getElementById('cal-modal-bg').classList.remove('hidden');
   }
   document.getElementById('open-stamp-cal-btn').onclick = openStampCalendar;
