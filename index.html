@@ -674,10 +674,6 @@
           <strong>덩이랑 쾡이랑 한국사</strong>
           <span>EBS 1TV 저녁 6:40</span>
         </a>
-        <a class="link-tile" href="https://primary.ebs.co.kr/course/view?courseId=100007215&left=grade" target="_blank" rel="noopener">
-          <strong>어휘가 문해력이다 5-1</strong>
-          <span>손은지 쌤 · 20강 무료</span>
-        </a>
         <a class="link-tile" href="https://primary.ebs.co.kr/course/primary/index" target="_blank" rel="noopener">
           <strong>EBS 겨울방학생활 4학년</strong>
           <span>1/4(월)~2/2 월·화 10:45 / 1/7(목)~2/4 목 11:00</span>
@@ -1238,11 +1234,11 @@
   }
 
   const DAYS = [
-    { key: 'mon', label: '월', academy: '15:00 영어', hw: '수학숙제', hwDesc: '월요일 숙제 먼저 클리어!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'mon', label: '월', academy: '15:00 영어', hw: '수학숙제', hwDesc: '월요일 숙제 먼저 클리어!', main: '빠작 비문학독해 4단계', solve: '빠작 비문학독해 1지문 풀기' },
     { key: 'tue', label: '화', academy: '15:00 수학', hw: '수학', hwDesc: '화요일 수학 공부 먼저 끝내기!', main: '오투 과학 5-1 개념 보기', solve: '오투 과학 최소 1장 풀기' },
-    { key: 'wed', label: '수', academy: '14:00 야구', hw: '수학', hwDesc: '수요일 수학 공부 먼저 끝내기!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'wed', label: '수', academy: '14:00 야구', hw: '수학', hwDesc: '수요일 수학 공부 먼저 끝내기!', main: '빠작 비문학독해 4단계', solve: '빠작 비문학독해 1지문 풀기' },
     { key: 'thu', label: '목', academy: '15:00 수학', hw: '영어', hwDesc: '목요일 영어 공부 먼저 끝내기!', main: '오투 과학 5-1 개념 보기', solve: '오투 과학 최소 1장 풀기' },
-    { key: 'fri', label: '금', academy: '15:00 영어', hw: '국어숙제', hwDesc: '금요일 국어숙제 먼저 끝내기!', main: '어휘가 문해력이다 (EBS 손은지 쌤)', solve: '어휘 문제 최소 1장 풀기' },
+    { key: 'fri', label: '금', academy: '15:00 영어', hw: '국어숙제', hwDesc: '금요일 국어숙제 먼저 끝내기!', main: '빠작 비문학독해 4단계', solve: '빠작 비문학독해 1지문 풀기' },
     { key: 'sat', label: '토', academy: '10:00 국어', hw: '영어', hwDesc: '토요일 영어 공부 먼저 끝내기!', main: '자유 독서 20분', solve: '관심 있는 책 1챕터 읽기' },
     { key: 'sun', label: '일', academy: '못한거 보충·휴식', hw: '못한거 + 수학숙제', hwDesc: '이번 주 못한 거 정리 & 수학숙제', main: '좋아하는 놀이 하기', solve: '큐브나 보드게임 즐기기' }
   ];
@@ -1287,7 +1283,7 @@
 
     const extraStudy = (dayIdx === 1 || dayIdx === 3)
       ? { id: 'sub', time: '13:30 ~ 13:45', title: '오투 과학 5-1 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 }
-      : { id: 'sub', time: '13:30 ~ 13:45', title: '어휘가 문해력이다 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 };
+      : { id: 'sub', time: '13:30 ~ 13:45', title: '빠작 비문학독해 4단계 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1지문!', rewardType: 'legend', xp: 30 };
 
     const dk = getDateKeyForDay(dayIdx);
     const items = [brush, med, calc];
