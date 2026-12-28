@@ -3,788 +3,693 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>정빈이 겨울방학 공부 루틴</title>
+<title>정빈이 포켓몬 대시보드</title>
 <style>
   :root {
-    --bg: #FFF9ED;
-    --bg-accent: #FFEED2;
+    --bg: #EBF7F2;
     --card: #FFFFFF;
-    --fill: #F4F1EA;
-    --text: #1B1E28;
-    --quiet: #646B7A;
-    --line: rgba(27,30,40,0.08);
-    --primary: #FF4B3A;
-    --master: #7C3AED;
-    --master-soft: rgba(124,58,237,0.12);
-    --gmax: #E11D48;
-    --blue: #2F7DFF;
-    --blue-soft: rgba(47,125,255,0.12);
-    --green: #16B368;
-    --green-soft: rgba(22,179,104,0.14);
-    --gold: #FFB703;
-    --gold-soft: rgba(255,183,3,0.18);
-    --shadow: 0 6px 20px rgba(27,30,40,0.07);
+    --ink: #1F3330;
+    --sub: #5E7671;
+    --border: #D2E9DF;
+    --mint: #24CCAA;
+    --mint-deep: #149E88;
+    --mint-soft: #E3F9F2;
+    --coral: #F24E5B;
+    --coral-soft: #FFF0F2;
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --purple: #7C3AED;
+    --purple-soft: #F3E8FF;
+    --red: #EF4444;
+    --red-soft: #FEE2E2;
+    --blue: #2563EB;
+    --blue-soft: #DBEAFE;
     --radius: 22px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0F1424;
-      --bg-accent: #1B2340;
-      --card: #1A2236;
-      --fill: rgba(255,255,255,0.08);
-      --text: #F5F7FC;
-      --quiet: #A5B0C7;
-      --line: rgba(255,255,255,0.1);
-      --primary: #FF5D4D;
-      --master: #A78BFA;
-      --master-soft: rgba(167,139,250,0.18);
-      --gmax: #FB7185;
-      --blue: #5C9DFF;
-      --blue-soft: rgba(92,157,255,0.18);
-      --green: #2DD484;
-      --green-soft: rgba(45,212,132,0.18);
-      --gold: #FFC933;
-      --gold-soft: rgba(255,201,51,0.2);
-      --shadow: 0 8px 24px rgba(0,0,0,0.34);
-    }
+    --shadow: 0 8px 24px rgba(20, 100, 88, 0.08);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    font-family: Pretendard, system-ui, -apple-system, sans-serif;
-    font-variant-numeric: tabular-nums;
-    word-break: keep-all;
-    overflow-x: hidden;
+    margin: 0; padding: 0; color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(160deg, #DDF5EB 0%, #F7FCF9 38%, #FFF5F6 100%);
+    background-attachment: fixed;
   }
-  body {
-    min-height: 100vh;
-    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
-    background-image:
-      radial-gradient(circle at 12% 4%, var(--bg-accent) 0%, transparent 40%),
-      radial-gradient(circle at 92% 10%, var(--master-soft) 0%, transparent 38%);
-  }
-  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-  .title-font { font-family: Jua, Pretendard, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+  body { min-height: 100vh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .title-font { font-family: Jua, Pretendard, sans-serif; font-weight: 400; letter-spacing: 0.2px; }
 
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px 0; }
-  .brand h1 { margin: 0; font-size: 23px; line-height: 1.2; }
-  .brand p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
-  .icon-btn {
-    width: 44px; height: 44px; border-radius: 14px; border: none;
-    background: var(--card); color: var(--text); box-shadow: var(--shadow);
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 18px; flex-shrink: 0;
-  }
-  .icon-btn:active { transform: scale(0.92); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 14px 16px 24px; }
 
-  /* Hero */
+  .draft-banner {
+    background: #1F3330; color: #FFF; border-radius: 14px;
+    padding: 8px 14px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .draft-badge { background: var(--coral); color: #FFF; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 800; }
+
+  /* Hero HUD — Pokemon GO Trainer Profile vibe (Valor Coral + Mint Teal!) */
   .hero {
-    background: linear-gradient(135deg, #1E1B4B 0%, #3B1F74 52%, #7F1D1D 100%);
-    color: #fff; border-radius: var(--radius); padding: 18px;
-    box-shadow: 0 12px 28px rgba(30,27,75,0.28);
-    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #FFF5F6 0%, #FFFFFF 48%, #E6FAF3 100%);
+    color: var(--ink); border-radius: 24px; padding: 16px 18px 15px;
+    box-shadow: 0 10px 26px rgba(242, 78, 91, 0.12);
+    border: 2px solid #FECDD3;
+    border-left: 7px solid var(--coral);
+    border-right: 7px solid var(--mint);
+    margin-bottom: 13px;
   }
-  .hero::after {
-    content: ""; position: absolute; right: -26px; top: -26px;
-    width: 140px; height: 140px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(251,113,133,0.4), transparent 70%);
-    pointer-events: none;
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 22px; color: #B91C1C; }
+  .hero-sub { font-size: 12px; color: var(--sub); margin-top: 3px; font-weight: 600; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  @media (max-width: 520px) { .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stat-pill {
+    background: #FFFFFF; border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 8px 10px;
   }
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
-  .lv-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
-    font-size: 14px; font-weight: 700;
-  }
-  .hero-stats { display: flex; align-items: baseline; gap: 6px; }
-  .hero-big { font-size: 32px; line-height: 1; font-weight: 800; }
-  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.8); }
-  .xp-track { margin-top: 14px; height: 12px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; position: relative; z-index: 1; }
-  .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FFD43B, #FF5D4D, #E879F9); border-radius: 999px; transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .hero-foot { margin-top: 8px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
+  .stat-pill .lbl { font-size: 10.5px; color: var(--sub); font-weight: 700; }
+  .stat-pill .val { font-size: 17px; font-weight: 900; margin-top: 1px; color: var(--ink); }
+  .stat-pill:first-child .val { color: var(--coral); }
+  .xp-wrap { margin-top: 11px; }
+  .xp-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--sub); font-weight: 700; margin-bottom: 5px; }
+  .xp-track { height: 10px; background: #F1F5F9; border-radius: 99px; overflow: hidden; border: 1px solid #E2E8F0; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, var(--coral), #FB7185, var(--mint)); border-radius: 99px; transition: width 0.35s ease; }
 
   /* Tabs */
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--fill); padding: 5px; border-radius: 16px; }
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    z-index: 50;
+  }
   .tab-btn {
-    border: none; background: transparent; color: var(--quiet);
-    font-family: Jua, Pretendard, sans-serif; font-size: 16px;
-    padding: 11px 10px; border-radius: 12px; cursor: pointer; min-height: 44px;
+    border: 0; background: transparent; color: var(--sub);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 7px 2px; border-radius: 14px; cursor: pointer;
+    font-size: 11px; font-weight: 700; min-height: 48px;
   }
-  .tab-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .tab-btn .ico { font-size: 18px; line-height: 1.1; }
+  .tab-btn.active { background: var(--mint-soft); color: #166534; }
 
-  /* Days */
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
-  .day-btn {
-    border: none; background: var(--card); color: var(--quiet);
-    border-radius: 14px; padding: 10px 4px; min-height: 54px; cursor: pointer;
-    box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    font-size: 14px; font-weight: 700;
-  }
-  .day-btn.active { background: var(--master); color: #fff; }
-  .day-btn .dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
-  .day-btn.has-done .dot { background: var(--green); }
-  .day-btn.active.has-done .dot { background: #FFD43B; }
-
-  /* Card */
-  .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-  .section-head h2 { margin: 0; font-size: 19px; }
-  .pill-info { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
-
-  /* Missions */
-  .missions { display: flex; flex-direction: column; gap: 10px; }
-  .mission {
-    width: 100%; text-align: left; border: 2px solid var(--line);
-    background: var(--card); color: var(--text); border-radius: 18px;
-    padding: 13px; min-height: 78px; display: flex; align-items: center; gap: 12px;
-    cursor: pointer; position: relative; overflow: hidden;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
-  }
-  .mission:active { transform: scale(0.97); }
-  .mission.legend-task { border-color: rgba(124,58,237,0.28); }
-  .mission.done { border-color: var(--green); background: var(--green-soft); }
-  .mission-check {
-    width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--quiet);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    font-size: 18px; font-weight: 900; color: transparent; background: var(--card);
-  }
-  .mission.done .mission-check { background: var(--green); border-color: var(--green); color: #fff; }
-  .mission-body { flex: 1; min-width: 0; }
-  .mission-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
-  .mission-time { font-size: 12px; font-weight: 700; color: var(--primary); }
-  .mission.legend-task .mission-time { color: var(--master); }
-  .mission.done .mission-time { color: var(--green); }
-  .ball-tag {
-    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-  }
-  .tag-master { background: var(--master-soft); color: var(--master); }
-  .tag-normal { background: rgba(255,75,58,0.12); color: var(--primary); }
-  .mission-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
-  .mission.done .mission-title { text-decoration: line-through; opacity: 0.78; }
-  .mission-desc { font-size: 13px; color: var(--quiet); margin-top: 2px; line-height: 1.3; }
-  .mission-ball { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-
-  .clear-banner {
-    display: none; margin-top: 12px;
-    background: linear-gradient(135deg, #FFD43B, #FB7185, #A78BFA);
-    color: #1F1235; border-radius: 16px; padding: 14px 16px;
-    text-align: center; font-size: 16px; font-weight: 800;
-  }
-  .clear-banner.show { display: block; }
-
-  /* Dex filter pills */
-  .dex-filters { display: flex; gap: 6px; margin-bottom: 12px; }
-  .flt-btn {
-    border: none; background: var(--fill); color: var(--quiet);
-    font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 999px; cursor: pointer; min-height: 38px;
-  }
-  .flt-btn.active { background: var(--master); color: #fff; }
-
-  /* Dex Grid */
-  .dex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (min-width: 560px) { .dex-grid { grid-template-columns: repeat(3, 1fr); } }
-  .dex-slot {
-    border: 2px solid var(--line); border-radius: 20px; background: var(--card);
-    padding: 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-    position: relative; text-align: center;
-  }
-  .dex-slot.unlocked { border-color: rgba(124,58,237,0.38); }
-  .dex-slot.is-legend.unlocked { background: linear-gradient(180deg, rgba(124,58,237,0.12), var(--card)); border-color: rgba(124,58,237,0.65); }
-  .dex-slot.is-gmax.unlocked {
-    background: linear-gradient(180deg, rgba(225,29,72,0.18), rgba(124,58,237,0.12), var(--card));
-    border-color: #E11D48;
-    box-shadow: 0 0 18px rgba(225,29,72,0.28);
-  }
-  .dex-art { width: 82px; height: 82px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .dex-art svg { width: 80px; height: 80px; }
-  .dex-slot.locked .dex-art svg { filter: brightness(0.14) opacity(0.22); }
-  @media (prefers-color-scheme: dark) {
-    .dex-slot.locked .dex-art svg { filter: brightness(0.14) opacity(0.22); }
-  }
-  .dex-stage {
-    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-  }
-  .st-base { background: var(--fill); color: var(--quiet); }
-  .st-evo { background: var(--blue-soft); color: var(--blue); }
-  .st-gmax { background: #E11D48; color: #fff; }
-  .dex-name { font-size: 15px; font-weight: 800; line-height: 1.2; }
-  .dex-candy { font-size: 12px; color: var(--quiet); }
-  .evolve-btn {
-    margin-top: 4px; width: 100%; border: none; border-radius: 12px;
-    padding: 8px 10px; min-height: 38px;
-    background: linear-gradient(90deg, #7C3AED, #E11D48);
-    color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 14px;
-    cursor: pointer;
-    animation: pulseGlow 1.6s ease-in-out infinite;
-  }
-  @keyframes pulseGlow {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.03); }
-  }
-  .dex-badge-type {
-    position: absolute; top: 8px; left: 8px;
-    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
-    background: var(--master); color: #fff;
-  }
-  .dex-badge-cnt {
-    position: absolute; top: 8px; right: 8px;
-    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-    background: var(--primary); color: #fff;
-  }
-
-  /* Timer */
-  .timer-digits { font-family: "JetBrains Mono", Pretendard, monospace; font-size: 38px; font-weight: 800; line-height: 1; }
-  .timer-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .preset-btn { border: none; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 999px; cursor: pointer; min-height: 40px; }
-  .preset-btn.active { background: var(--blue); color: #fff; }
-  .timer-bar { height: 8px; border-radius: 999px; background: var(--fill); margin-top: 12px; overflow: hidden; }
-  .timer-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.4s linear; }
-  .timer-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .btn-main { flex: 1; border: none; border-radius: 14px; min-height: 48px; background: var(--primary); color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 18px; cursor: pointer; }
-  .btn-sub { border: none; border-radius: 14px; min-height: 48px; padding: 0 18px; background: var(--fill); color: var(--text); font-weight: 700; font-size: 15px; cursor: pointer; }
-
-  /* Quick links */
-  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .link-tile { text-decoration: none; background: var(--fill); color: var(--text); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 3px; min-height: 60px; justify-content: center; }
-  .link-tile strong { font-size: 14px; }
-  .link-tile span { font-size: 12px; color: var(--quiet); }
-
-  /* Dramatic Pop-Out Overlay */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(12, 10, 28, 0.8);
-    backdrop-filter: blur(7px); display: none; align-items: center; justify-content: center;
-    z-index: 999; padding: 18px;
-  }
-  .overlay.show { display: flex; }
-  .pop-stage {
-    background: var(--card); border-radius: 30px; padding: 26px 20px 22px;
-    width: 100%; max-width: 350px; text-align: center; position: relative;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.52); overflow: hidden;
-  }
-  .pop-stage.gmax-mode {
-    background: linear-gradient(180deg, #3B0726 0%, #1E1B4B 100%);
-    color: #fff;
-    animation: gmaxShake 0.45s ease-in-out;
-  }
-  .pop-stage.legend-mode {
-    background: linear-gradient(180deg, #2E1065 0%, #172554 100%);
-    color: #fff;
-  }
-  @keyframes gmaxShake {
-    0%, 100% { transform: translate(0,0); }
-    20% { transform: translate(-8px, 4px); }
-    40% { transform: translate(8px, -4px); }
-    60% { transform: translate(-6px, -3px); }
-    80% { transform: translate(6px, 3px); }
-  }
-  .sunburst {
-    position: absolute; left: 50%; top: 42%; width: 380px; height: 380px;
-    margin-left: -190px; margin-top: -190px;
-    background: repeating-conic-gradient(from 0deg, rgba(255,212,59,0.28) 0deg 14deg, transparent 14deg 28deg);
-    border-radius: 50%; animation: spinSlow 8s linear infinite; pointer-events: none;
-  }
-  .pop-stage.gmax-mode .sunburst {
-    background: repeating-conic-gradient(from 0deg, rgba(251,113,133,0.42) 0deg 15deg, transparent 15deg 30deg);
-  }
-  @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-  .capsule-wrap { position: relative; height: 186px; display: flex; align-items: center; justify-content: center; z-index: 2; }
-  .ball-anim { width: 112px; height: 112px; animation: ballWobble 0.56s ease-in-out; }
-  @keyframes ballWobble {
-    0% { transform: scale(0.45) rotate(0deg); }
-    25% { transform: scale(1.12) rotate(-20deg); }
-    50% { transform: scale(1.06) rotate(20deg); }
-    75% { transform: scale(1.18) rotate(-14deg); }
-    100% { transform: scale(1.45) rotate(0deg); opacity: 0; }
-  }
-  .poke-pop {
-    width: 170px; height: 170px; display: none;
-    animation: pokeJump 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    filter: drop-shadow(0 14px 24px rgba(0,0,0,0.32));
-  }
-  .pop-stage.gmax-mode .poke-pop { width: 190px; height: 190px; }
-  @keyframes pokeJump {
-    0% { transform: scale(0.1) translateY(40px); opacity: 0; }
-    60% { transform: scale(1.22) translateY(-12px); opacity: 1; }
-    100% { transform: scale(1) translateY(0); opacity: 1; }
-  }
-  .pop-title { margin: 4px 0 4px; font-size: 27px; position: relative; z-index: 2; }
-  .pop-msg { margin: 0 0 14px; font-size: 14px; opacity: 0.88; position: relative; z-index: 2; }
-  .pop-close {
-    width: 100%; border: none; border-radius: 16px; min-height: 50px;
-    background: var(--primary); color: #fff;
-    font-family: Jua, Pretendard, sans-serif; font-size: 19px;
-    cursor: pointer; position: relative; z-index: 2;
-  }
-  .pop-stage.legend-mode .pop-close { background: linear-gradient(90deg, #7C3AED, #2563EB); }
-  .pop-stage.gmax-mode .pop-close { background: linear-gradient(90deg, #E11D48, #F59E0B); }
   .hidden { display: none !important; }
-  #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1200; }
 
-  .art-frame {
-    position: relative; width: 100%; height: 100%;
-    border-radius: 18px; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    background: #FFFFFF; border: 2px solid rgba(168,85,247,0.35); box-shadow: 0 4px 12px rgba(168,85,247,0.12);
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
   }
-  .art-frame.normal-bg { background: #FFFFFF; border: 1.5px solid rgba(0,0,0,0.06); }
-  .art-frame img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .sec-head h2 { margin: 0; font-size: 18px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
+    background: var(--mint-soft); color: #166534;
   }
-  .dex-slot.locked .art-frame img { filter: brightness(0.08) opacity(0.35); }
-  @media (prefers-color-scheme: dark) {
-    .dex-slot.locked .art-frame img { filter: brightness(0) invert(1) opacity(0.22); }
-  }
-  .art-frame.evo-frame {
-    box-shadow: 0 0 0 3px #FACC15, 0 0 18px rgba(250,204,21,0.65);
-  }
-  .art-frame.evo-frame img { transform: scale(1.07); }
-  .art-frame.gmax-frame {
-    box-shadow: 0 0 0 3.5px #E11D48, 0 0 26px rgba(225,29,72,0.85), 0 0 42px rgba(251,113,133,0.55);
-  }
-  .art-frame.gmax-frame img { transform: scale(1.13); filter: saturate(1.22) contrast(1.08); }
-  .gmax-clouds {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 2;
-  }
-  .dex-art { width: 92px; height: 92px; border-radius: 18px; }
-  .poke-pop { width: 196px; height: 196px; border-radius: 26px; overflow: hidden; }
-  .pop-stage.gmax-mode .poke-pop { width: 214px; height: 214px; }
+  .chip.gold { background: var(--gold-soft); color: #92400E; }
+  .chip.purple { background: var(--purple-soft); color: #6B21A8; }
+  .chip.blue { background: var(--blue-soft); color: #1E40AF; }
+  .chip.red { background: var(--red-soft); color: #991B1B; }
 
+  /* Day switcher */
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .day-btn {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 14px; padding: 9px 2px; font-weight: 700; font-size: 13px;
+    cursor: pointer; min-height: 44px;
+  }
+  .day-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .day-btn.today { box-shadow: inset 0 -3px 0 var(--mint); }
 
-  .focus-card {
-    background: var(--card); border-radius: 24px; padding: 20px;
-    border: 2.5px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px;
-    cursor: pointer; width: 100%; text-align: left;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  /* Bonus bar */
+  .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .bonus-grid { grid-template-columns: 1fr; } }
+  .bonus-card {
+    background: #F8FBF9; border: 1px solid var(--border); border-radius: 16px;
+    padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .focus-card:active { transform: scale(0.985); }
-  .focus-card.legend-focus {
-    border-color: rgba(124,58,237,0.45);
-    background: linear-gradient(155deg, rgba(124,58,237,0.09), var(--card) 55%);
-  }
-  .focus-eyebrow {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 13px; font-weight: 800; color: var(--sub);
-  }
-  .focus-now-pill {
-    background: var(--blue); color: #fff; font-size: 12px; font-weight: 800;
-    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
-  }
-  .focus-card.legend-focus .focus-now-pill { background: var(--purple); }
-  .focus-main { display: flex; align-items: center; gap: 14px; }
-  .focus-ball { width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .focus-ball svg { width: 48px; height: 48px; }
-  .focus-title { font-size: 21px; font-weight: 900; line-height: 1.25; }
-  .focus-desc { font-size: 14px; color: var(--sub); margin-top: 3px; }
-  .focus-cta {
-    width: 100%; text-align: center; padding: 13px; border-radius: 14px;
-    background: var(--blue); color: #fff; font-weight: 800; font-size: 15px;
-  }
-  .focus-card.legend-focus .focus-cta { background: var(--purple); }
-  .toggle-all-btn {
-    width: 100%; padding: 11px 14px; border-radius: 14px;
-    background: transparent; border: 1.5px dashed var(--border);
-    color: var(--sub); font-size: 13px; font-weight: 800; cursor: pointer;
-    margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .missions.collapsed { display: none; }
+  .bonus-card.done { background: var(--gold-soft); border-color: #FCD34D; }
+  .bonus-card .b-title { font-size: 13px; font-weight: 800; }
+  .bonus-card .b-sub { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
 
+  /* Focus mission */
+  .focus-box {
+    background: linear-gradient(135deg, #F0FDF4, #ECFDF5);
+    border: 2px solid #86EFAC; border-radius: 20px; padding: 16px; margin-bottom: 12px;
+  }
+  .focus-tag { font-size: 11.5px; font-weight: 800; color: #166534; margin-bottom: 6px; }
+  .focus-title { font-size: 20px; margin: 0 0 4px; }
+  .focus-desc { font-size: 13px; color: var(--sub); margin: 0 0 12px; }
+  .btn-main {
+    width: 100%; border: 0; border-radius: 16px; padding: 14px 16px;
+    background: var(--mint); color: #fff; font-size: 15.5px; font-weight: 800;
+    cursor: pointer; min-height: 48px; box-shadow: 0 6px 16px rgba(43,174,125,0.28);
+  }
+  .btn-main.legend { background: linear-gradient(90deg, #7C3AED, #9333EA); box-shadow: 0 6px 16px rgba(124,58,237,0.28); }
+  .btn-main.dark { background: #16231D; box-shadow: none; }
+  .btn-main.gold { background: linear-gradient(90deg, #F59E0B, #EA580C); box-shadow: 0 6px 16px rgba(245,158,11,0.28); }
+  .btn-ghost {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 13px;
+    cursor: pointer; min-height: 44px;
+  }
 
-  .backup-box {
-    margin-top: 16px; background: var(--card); border-radius: 18px;
-    border: 1.5px solid var(--border); padding: 14px;
-    display: flex; flex-direction: column; gap: 10px;
+  .mission-list { display: flex; flex-direction: column; gap: 8px; }
+  .mission-item {
+    border: 1.5px solid var(--border); background: #fff; border-radius: 16px;
+    padding: 12px 13px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    min-height: 58px;
   }
-  .backup-title { font-size: 14px; font-weight: 800; }
-  .backup-desc { font-size: 12px; color: var(--sub); line-height: 1.45; }
-  .backup-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .bk-btn {
-    padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
-    background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 800;
-    cursor: pointer; text-align: center;
+  .mission-item.done { background: #F1F5F3; opacity: 0.78; }
+  .check-dot {
+    width: 28px; height: 28px; border-radius: 99px; border: 2px solid #94A3B8;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px;
+    background: #fff;
   }
-  .bk-btn.primary { background: var(--blue); color: #fff; border-color: transparent; }
-  .bk-textarea {
-    width: 100%; min-height: 54px; border-radius: 10px; border: 1.5px solid var(--border);
-    background: var(--bg); color: var(--ink); padding: 8px 10px; font-size: 11px;
-    font-family: monospace; resize: vertical;
-  }
-  .bk-restore-panel { display: none; flex-direction: column; gap: 8px; }
-  .bk-restore-panel.open { display: flex; }
-  .toast {
-    position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
-    transform: translateX(-50%) translateY(20px); background: rgba(24,18,43,0.92);
-    color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 999;
-    white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .mission-item.done .check-dot { background: var(--mint); border-color: var(--mint); color: #fff; }
+  .m-body { flex: 1; min-width: 0; }
+  .m-time { font-size: 11px; font-weight: 700; color: var(--sub); }
+  .m-title { font-size: 14.5px; font-weight: 800; margin: 1px 0; }
+  .mission-item.done .m-title { text-decoration: line-through; color: var(--sub); }
+  .m-desc { font-size: 12px; color: var(--sub); }
+  .m-reward { text-align: right; flex-shrink: 0; font-size: 11.5px; font-weight: 800; }
 
-
-  :root {
-    --sub: var(--quiet);
-    --border: var(--line);
-    --ink: var(--text);
-    --purple: var(--master);
+  /* Clock (iOS style) */
+  .clock-card { background: #0B0B0F; color: #fff; border-radius: 22px; padding: 16px; }
+  .clock-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #1C1C22; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+  .clock-seg button {
+    border: 0; background: transparent; color: #A1A1AA; font-weight: 700;
+    padding: 8px; border-radius: 9px; cursor: pointer; font-size: 13px; min-height: 40px;
   }
-  .tabs { grid-template-columns: repeat(3, 1fr); }
-  .tab-btn { font-size: 14px; padding: 11px 6px; white-space: nowrap; }
-
-  /* Explicit Save Button Bar */
-  .save-bar {
-    margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 12px 14px; border-radius: 16px;
-    background: var(--fill); border: 1.5px solid var(--line);
-  }
-  .save-meta { font-size: 12px; color: var(--quiet); line-height: 1.35; }
-  .save-meta strong { display: block; color: var(--text); font-size: 13px; }
-  .save-btn {
-    border: none; border-radius: 14px; padding: 12px 16px; min-height: 46px;
-    background: linear-gradient(90deg, #16B368, #0D9488); color: #fff;
-    font-family: Jua, Pretendard, sans-serif; font-size: 16px; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(22,179,104,0.3); white-space: nowrap; flex-shrink: 0;
-  }
-  .save-btn:active { transform: scale(0.95); }
-
-  /* iOS Clock Style Timer & Stopwatch */
-  .clock-seg {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    background: var(--fill); padding: 4px; border-radius: 12px; margin-bottom: 12px;
-  }
-  .clock-seg-btn {
-    border: none; background: transparent; color: var(--quiet);
-    font-size: 14px; font-weight: 800; padding: 9px 8px; border-radius: 9px; cursor: pointer; min-height: 38px;
-  }
-  .clock-seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-  .ios-clock-face {
-    background: #0A0A0D; color: #FFFFFF; border-radius: 22px; padding: 20px 16px 16px;
-    text-align: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-  }
-  .ios-digits {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "JetBrains Mono", monospace;
-    font-size: 52px; font-weight: 200; letter-spacing: -0.02em; line-height: 1.08;
-    font-variant-numeric: tabular-nums;
-  }
-  .ios-sub { font-size: 12px; color: rgba(255,255,255,0.62); margin-top: 4px; }
-  .ios-btn-row {
-    display: flex; align-items: center; justify-content: space-between;
-    max-width: 280px; margin: 18px auto 0;
-  }
-  .ios-circle-wrap {
-    width: 78px; height: 78px; border-radius: 50%; padding: 3px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .ios-circle-wrap.gray { border: 2px solid #3A3A3C; }
-  .ios-circle-wrap.green { border: 2px solid #0E3D22; }
-  .ios-circle-wrap.red { border: 2px solid #4A1414; }
-  .ios-circle-wrap.orange { border: 2px solid #5B3309; }
+  .clock-seg button.active { background: #2C2C35; color: #fff; }
+  .clock-face { text-align: center; font-variant-numeric: tabular-nums; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 46px; font-weight: 700; letter-spacing: 1px; margin: 10px 0 16px; }
+  .clock-btns { display: flex; justify-content: center; gap: 18px; }
   .ios-circle {
-    width: 100%; height: 100%; border-radius: 50%; border: none;
-    font-size: 16px; font-weight: 600; cursor: pointer;
+    width: 72px; height: 72px; border-radius: 99px; border: 0;
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
     display: flex; align-items: center; justify-content: center;
   }
-  .ios-circle.gray { background: #333336; color: #FFFFFF; }
-  .ios-circle.green { background: #0C3A20; color: #30D158; }
-  .ios-circle.red { background: #3D1212; color: #FF453A; }
-  .ios-circle.orange { background: #3B2308; color: #FF9F0A; }
-  .ios-circle:active { opacity: 0.72; transform: scale(0.95); }
-  .ios-laps {
-    margin-top: 14px; max-height: 150px; overflow-y: auto;
-    border-top: 1px solid rgba(255,255,255,0.12); text-align: left;
-  }
-  .ios-lap-row {
-    display: flex; justify-content: space-between; padding: 9px 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-  .ios-lap-row.best { color: #30D158; }
-  .ios-lap-row.worst { color: #FF453A; }
+  .ios-gray { background: #333338; }
+  .ios-green { background: rgba(48,209,88,0.22); color: #30D158; }
+  .ios-red { background: rgba(255,69,58,0.22); color: #FF453A; }
+  .ios-orange { background: rgba(255,159,10,0.22); color: #FF9F0A; }
+  .lap-list { max-height: 120px; overflow-y: auto; margin-top: 12px; border-top: 1px solid #27272A; }
+  .lap-row { display: flex; justify-content: space-between; padding: 6px 4px; font-size: 12.5px; border-bottom: 1px solid #1C1C22; font-variant-numeric: tabular-nums; }
 
-  /* Battle Tab */
-  .battle-lock {
-    text-align: center; padding: 26px 16px;
-    background: linear-gradient(160deg, rgba(124,58,237,0.1), var(--card));
-    border-radius: 20px; border: 2px dashed rgba(124,58,237,0.38);
+  /* Shop */
+  .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 680px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .shop-item {
+    border: 1.5px solid var(--border); background: #fff; border-radius: 18px;
+    padding: 13px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
   }
-  .battle-lock-icon { font-size: 46px; margin-bottom: 8px; }
-  .lock-checks { display: flex; flex-direction: column; gap: 8px; max-width: 280px; margin: 14px auto 16px; text-align: left; }
-  .lock-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--card); border: 1.5px solid var(--line);
-    padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 700;
+  .shop-item .art { width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; font-size: 42px; }
+  .shop-item .art svg { width: 64px; height: 64px; }
+  .shop-item .s-name { font-size: 14px; font-weight: 800; }
+  .shop-item .s-desc { font-size: 11.5px; color: var(--sub); min-height: 28px; }
+  .buy-btn {
+    width: 100%; border: 0; border-radius: 12px; padding: 9px 10px;
+    background: var(--gold-soft); color: #92400E; font-weight: 800; font-size: 13px;
+    cursor: pointer; min-height: 44px;
   }
-  .lock-row.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
-  .battle-picker {
-    display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px;
-    -webkit-overflow-scrolling: touch;
+  .buy-btn.owned { background: var(--mint-soft); color: #166534; }
+  .buy-btn:disabled { opacity: 0.55; }
+
+  /* Village */
+  .village-wrap {
+    position: relative; width: 100%; height: 420px; border-radius: 22px;
+    overflow: hidden; border: 2px solid #86EFAC; touch-action: none; user-select: none;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0 18px, transparent 19px),
+      radial-gradient(circle at 80% 18%, rgba(255,255,255,0.5) 0 22px, transparent 23px),
+      linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 26%, #86EFAC 26%, #4ADE80 100%);
   }
-  .pick-chip {
-    min-width: 78px; flex-shrink: 0; border: 2px solid var(--line);
-    background: var(--card); color: var(--text); border-radius: 16px;
-    padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    cursor: pointer; font-size: 11px; font-weight: 800;
+  .village-path {
+    position: absolute; left: 8%; right: 8%; top: 56%; height: 46px;
+    background: #FDE68A; border-radius: 99px; opacity: 0.72; border: 2px dashed #F59E0B;
   }
-  .pick-chip svg { width: 46px; height: 46px; }
-  .pick-chip.active { border-color: var(--master); background: var(--master-soft); }
-  .arena {
-    background: linear-gradient(180deg, #1E1B4B 0%, #312E81 55%, #064E3B 100%);
-    color: #fff; border-radius: 22px; padding: 16px 14px; margin-top: 10px;
-    box-shadow: 0 12px 28px rgba(30,27,75,0.3);
+  .v-entity {
+    position: absolute; transform: translate(-50%, -50%);
+    cursor: grab; touch-action: none; display: flex; flex-direction: column; align-items: center;
+    transition: left 1.1s ease-in-out, top 1.1s ease-in-out;
   }
-  .fighter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .fighter-hud { flex: 1; background: rgba(0,0,0,0.36); border-radius: 14px; padding: 8px 10px; }
-  .fighter-name { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 5px; }
-  .hp-track { height: 10px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
-  .hp-fill { height: 100%; background: linear-gradient(90deg, #22C55E, #A3E635); border-radius: 999px; transition: width 0.3s ease; }
-  .hp-fill.low { background: linear-gradient(90deg, #EF4444, #F97316); }
-  .fighter-sprite { width: 102px; height: 102px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .fighter-sprite svg { width: 100px; height: 100px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45)); }
-  .hit-shake { animation: hitShake 0.32s ease; }
+  .v-entity.dragging { transition: none; cursor: grabbing; z-index: 40; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.22)); transform: translate(-50%, -58%) scale(1.12); }
+  .v-entity svg { width: 58px; height: 58px; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.16)); }
+  .v-entity .prop-ico { font-size: 42px; line-height: 1; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15)); }
+  .v-name {
+    background: rgba(255,255,255,0.88); color: #16231D; font-size: 10px; font-weight: 800;
+    padding: 1px 6px; border-radius: 99px; margin-top: 2px; white-space: nowrap; pointer-events: none;
+  }
+
+  /* Timetable */
+  .tt-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 680px) { .tt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tt-day { border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; background: #fff; }
+  .tt-day.today { border-color: var(--mint); background: #F0FDF4; }
+  .tt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .tt-head strong { font-size: 15px; }
+  .tt-row { display: flex; gap: 8px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px dashed #E5ECE8; }
+  .tt-row:last-child { border-bottom: 0; }
+  .tt-time { width: 92px; flex-shrink: 0; font-weight: 700; color: var(--sub); }
+
+  /* Dex */
+  .dex-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { .dex-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dex-card {
+    border: 1.5px solid #E2F1EA; border-radius: 16px; padding: 10px 6px 9px; text-align: center; background: #fff;
+  }
+  .dex-card.locked { opacity: 0.4; filter: grayscale(1); }
+  .dex-card.legend { border-color: #E9D5FF; background: #FAF5FF; }
+  .dex-card svg { width: 62px; height: 62px; }
+  .dex-cp { font-size: 11.5px; font-weight: 900; color: #2B3E3B; letter-spacing: 0.2px; }
+  .dex-hp-line { height: 4px; width: 62%; background: #24CCAA; border-radius: 99px; margin: 4px auto 3px; }
+  .dex-card.locked .dex-hp-line { background: #CBD5E1; }
+  .dex-name { font-size: 12.5px; font-weight: 800; margin-top: 1px; }
+  .dex-meta { font-size: 10.5px; color: var(--sub); }
+
+  /* Battle */
+  .battle-arena {
+    background: linear-gradient(180deg, #EDE9FE 0%, #DCFCE7 65%, #86EFAC 100%);
+    border-radius: 20px; padding: 16px; border: 2px solid #C4B5FD;
+  }
+  .fighters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; margin-bottom: 12px; }
+  /* Battle — Pokemon GO 3v3 style! */
+  .pgo-party-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+  .pgo-slot {
+    border: 2px solid var(--border); background: #fff; border-radius: 16px;
+    padding: 8px 6px; text-align: center; cursor: pointer;
+  }
+  .pgo-slot.active { border-color: #2BAE7D; background: #F0FDF4; }
+  .pgo-slot svg { width: 54px; height: 54px; }
+  .pgo-slot .cp { font-size: 11px; font-weight: 800; color: #166534; }
+  .pgo-slot .nm { font-size: 11.5px; font-weight: 800; }
+
+  .battle-arena {
+    position: relative;
+    background: linear-gradient(180deg, #60A5FA 0%, #93C5FD 34%, #E0F2FE 56%, #DCFCE7 56%, #4ADE80 100%);
+    border-radius: 22px; padding: 14px 12px 12px; border: 2px solid #93C5FD; overflow: hidden;
+  }
+  .pgo-hud { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .pgo-hud-box {
+    background: rgba(255,255,255,0.88); border-radius: 12px; padding: 6px 9px;
+    font-size: 11.5px; font-weight: 800;
+  }
+  .pgo-hud-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .pgo-dots { display: flex; gap: 4px; align-items: center; margin-top: 4px; font-size: 11px; }
+  .pgo-ball-dot { width: 10px; height: 10px; border-radius: 99px; background: #EF4444; border: 1.5px solid #16231D; display: inline-block; }
+  .pgo-ball-dot.off { background: #CBD5E1; border-color: #64748B; }
+  .pgo-shield-dot { font-size: 11px; }
+  .pgo-shield-dot.off { opacity: 0.25; filter: grayscale(1); }
+
+  .fighters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; margin: 12px 0; min-height: 118px; }
+  .fighter { text-align: center; position: relative; }
+  .fighter svg { width: 92px; height: 92px; transition: transform 0.2s ease, filter 0.2s ease; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.18)); }
+  .hp-bar { height: 9px; background: rgba(0,0,0,0.18); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .hp-fill { height: 100%; background: #10B981; transition: width 0.25s ease; }
+
+  .pgo-go-banner {
+    position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) scale(0.4);
+    font-size: 56px; font-weight: 900; color: #FFF; letter-spacing: 2px;
+    text-shadow: -3px -3px 0 #1E293B, 3px -3px 0 #1E293B, -3px 3px 0 #1E293B, 3px 3px 0 #1E293B, 0 8px 20px rgba(0,0,0,0.35);
+    pointer-events: none; opacity: 0; z-index: 30;
+  }
+  @keyframes goPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+    28% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    72% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+  }
+  .pgo-go-banner.show { animation: goPop 0.9s ease forwards; }
+
+  .pgo-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .pgo-switch-col { display: flex; flex-direction: column; gap: 6px; min-width: 96px; }
+  .pgo-sw-btn {
+    border: 1.5px solid #CBD5E1; background: rgba(255,255,255,0.92);
+    border-radius: 12px; padding: 5px 8px; font-size: 11px; font-weight: 800;
+    cursor: pointer; text-align: left;
+  }
+  .pgo-sw-btn:disabled { opacity: 0.4; }
+  .pgo-charge-btn {
+    width: 78px; height: 78px; border-radius: 99px; border: 3px solid #FFF;
+    background: linear-gradient(135deg, #64748B, #475569); color: #fff;
+    font-size: 12px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .pgo-charge-btn.ready {
+    background: linear-gradient(135deg, #7C3AED, #EC4899);
+    animation: shieldPop 1.1s infinite;
+  }
+  .battle-moves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+  /* Battle animations */
+  @keyframes lungeRight { 0% { transform: translateX(0); } 40% { transform: translateX(36px) scale(1.12); } 100% { transform: translateX(0); } }
+  @keyframes lungeLeft { 0% { transform: translateX(0); } 40% { transform: translateX(-36px) scale(1.12); } 100% { transform: translateX(0); } }
   @keyframes hitShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    50% { transform: translateX(10px); }
-    75% { transform: translateX(-6px); }
+    0%,100% { transform: translateX(0); filter: none; }
+    20% { transform: translateX(-10px); filter: brightness(1.8) saturate(2) drop-shadow(0 0 10px #EF4444); }
+    45% { transform: translateX(10px); filter: brightness(1.6) drop-shadow(0 0 10px #EF4444); }
+    70% { transform: translateX(-6px); filter: brightness(1.3); }
   }
-  .battle-log {
-    background: rgba(0,0,0,0.42); border-radius: 14px; padding: 11px 12px;
-    font-size: 13px; line-height: 1.45; min-height: 48px; margin: 12px 0;
-    color: #FEF08A; font-weight: 700; text-align: center;
+  @keyframes shieldPop {
+    0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.85); }
+    60% { box-shadow: 0 0 0 16px rgba(56,189,248,0.15); }
+    100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); }
   }
-  .battle-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .move-btn {
-    border: none; border-radius: 14px; padding: 12px 6px; min-height: 52px;
-    font-family: Jua, Pretendard, sans-serif; font-size: 14px; color: #fff;
-    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  @keyframes dmgFloat {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    30% { transform: translate(-50%, -22px) scale(1.25); }
+    100% { opacity: 0; transform: translate(-50%, -52px) scale(1); }
   }
-  .move-btn span { font-family: Pretendard, sans-serif; font-size: 11px; opacity: 0.85; font-weight: 700; }
-  .move-btn.atk { background: linear-gradient(180deg, #2563EB, #1D4ED8); }
-  .move-btn.spc { background: linear-gradient(180deg, #E11D48, #BE123C); }
-  .move-btn.def { background: linear-gradient(180deg, #0D9488, #0F766E); }
-  .move-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-  .win-pill {
-    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    background: var(--gold-soft); color: #B45309;
+  .anim-lunge-r svg { animation: lungeRight 0.36s ease; }
+  .anim-lunge-l svg { animation: lungeLeft 0.36s ease; }
+  .anim-hit svg { animation: hitShake 0.42s ease; }
+  .anim-shield svg { animation: shieldPop 0.55s ease; border-radius: 99px; }
+  .dmg-pop {
+    position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+    font-size: 22px; font-weight: 900; pointer-events: none; z-index: 20;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.28); animation: dmgFloat 0.85s ease forwards;
+    white-space: nowrap;
   }
+  .dmg-pop.hit { color: #DC2626; }
+  .dmg-pop.sp { color: #7C3AED; font-size: 26px; }
+  .dmg-pop.heal { color: #16A34A; }
 
+  /* Modal & Fireworks */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+    display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .modal {
+    background: #fff; border-radius: 24px; padding: 22px 20px; width: 100%; max-width: 340px;
+    text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal svg { width: 120px; height: 120px; margin: 6px auto; }
+  #fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: #16231D; color: #fff; padding: 10px 16px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 130; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Stamp Board — Compact slim bar! */
+  .stamp-card {
+    background: #FFFDF5;
+    border: 1.5px solid #FDE047; border-radius: 16px; padding: 11px 13px;
+    box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .stamp-compact-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stamp-compact-left { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; }
+  .streak-pill {
+    background: #FFF; border: 1px solid #FDBA74; color: #C2410C;
+    border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 800;
+  }
+  .stamp-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0 8px; }
+  .stamp-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .stamp-day-lbl { font-size: 10px; font-weight: 700; color: var(--sub); }
+  .stamp-circle {
+    width: 28px; height: 28px; border-radius: 99px; font-size: 13px;
+    border: 1.5px dashed #D6C79C; background: rgba(255,255,255,0.8);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stamp-circle.stamped {
+    border: 1.5px solid #2BAE7D; background: #FFF;
+  }
+  .stamp-circle svg { width: 22px; height: 22px; }
+  .stamp-cal-btn {
+    border: 1px solid #FCD34D; background: #FFF;
+    color: var(--ink); border-radius: 10px; padding: 5px 10px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; min-height: 32px;
+  }
+  .stamp-mini-goals { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: #6B5C2E; }
+  .stamp-mini-goals span { background: #FEF9C3; padding: 3px 8px; border-radius: 99px; }
+  .stamp-mini-goals span.done { background: #DCFCE7; color: #166534; }
+
+  /* Monthly Stamp Calendar Modal */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin: 10px 0 12px; }
+  .cal-hdr { font-size: 11px; font-weight: 800; color: var(--sub); text-align: center; padding: 3px 0; }
+  .cal-cell {
+    aspect-ratio: 1 / 1; border-radius: 10px; background: #F3F4F6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--sub); position: relative;
+  }
+  .cal-cell.empty { background: transparent; }
+  .cal-cell.stamped { background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E; }
+  .cal-cell.today { box-shadow: inset 0 0 0 2px var(--mint); }
+  .cal-cell .c-dot { font-size: 13px; line-height: 1; margin-top: 1px; }
 </style>
 </head>
 <body>
 <canvas id="fx-canvas"></canvas>
+<div id="toast" class="toast"></div>
 
 <div class="wrap">
-  <div class="topbar">
-    <div class="brand">
-      <h1 class="title-font">⚡ 정빈이 포켓몬 공부 루틴</h1>
-      <p id="today-label">숙제는 전설 포켓몬! 놀이는 일반 포켓몬!</p>
-    </div>
-    <button class="icon-btn" id="sound-btn" aria-label="효과음">🔊</button>
-  </div>
-
+  <!-- HERO -->
   <div class="hero">
     <div class="hero-top">
-      <div class="lv-badge">
-        <span id="lv-text">Lv.1 트레이너</span>
-        <span>·</span>
-        <span id="xp-text">0 XP</span>
+      <div>
+        <h1 class="title-font">⚡ 정빈이 포켓몬 대시보드</h1>
+        <div class="hero-sub">매일 자정 체크박스만 리셋 · 코인 · 레벨 · 포켓몬 · 마을은 계속 유지!</div>
       </div>
-      <div class="hero-stats">
-        <span class="hero-big title-font" id="done-count">0/5</span>
-        <span class="hero-sub">완료</span>
-      </div>
+      <span class="chip gold" id="hero-today-chip">오늘</span>
     </div>
-    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
-    <div class="hero-foot">
-      <span id="dex-progress">포켓몬 도감 0 / 44 · 거다이맥스 0</span>
-      <span id="next-lv-text">다음 레벨까지 100 XP</span>
+    <div class="stats-row">
+      <div class="stat-pill"><div class="lbl">레벨</div><div class="val" id="st-lv">Lv.1</div></div>
+      <div class="stat-pill"><div class="lbl">보유 코인</div><div class="val" id="st-coin">🪙 50</div></div>
+      <div class="stat-pill"><div class="lbl">오늘 완료</div><div class="val" id="st-today">0 / 0</div></div>
+      <div class="stat-pill"><div class="lbl">모은 포켓몬</div><div class="val" id="st-dex">1 / 44</div></div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-meta"><span id="xp-label">경험치 0 XP</span><span id="xp-next">다음 레벨까지 100 XP</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-today">오늘 미션</button>
-    <button class="tab-btn" id="tab-dex">포켓몬 도감</button>
-    <button class="tab-btn" id="tab-battle">⚔️ 배틀 게임</button>
-  </div>
+  <!-- TAB 1: QUEST -->
+  <section id="view-quest">
+    <div class="days" id="day-bar"></div>
 
-  <!-- TODAY -->
-  <div id="view-today">
-    <div class="days" id="days-row"></div>
+    <!-- MAIN HERO: Focus mission FIRST! -->
+    <div id="focus-slot"></div>
+
     <div class="card">
-      <div class="section-head">
-        <h2 class="title-font" id="day-heading">오늘 미션</h2>
-        <span class="pill-info" id="academy-chip">학원 일정</span>
+      <div class="sec-head">
+        <h2 class="title-font" id="mission-heading">오늘의 퀘스트</h2>
+        <button class="btn-ghost" id="toggle-all-btn" type="button">전체 미션 보기 ▼</button>
       </div>
-      <div id="focus-slot"></div>
-      <button type="button" class="toggle-all-btn" id="toggle-all-btn">전체 미션 보기 ▼</button>
-      <div class="missions collapsed" id="missions-list"></div>
-      <div class="clear-banner title-font" id="clear-banner">👑 오늘 미션 올클리어! 거다이맥스 파워 폭발! 👑</div>
-      <div class="save-bar">
-        <div class="save-meta">
-          <strong>💾 오늘 기록 안전 저장</strong>
-          <span id="save-status-text">체크할 때마다 자동 저장돼요</span>
-        </div>
-        <button type="button" class="save-btn" id="save-now-btn">저장하기</button>
+      <div class="mission-list hidden" id="mission-list"></div>
+      <div style="margin-top:10px;">
+        <button class="btn-main dark" id="save-btn" type="button">💾 오늘 기록 저장하기</button>
       </div>
     </div>
 
-    <div class="card" style="margin-top:14px;">
-      <div class="section-head" style="margin-bottom:10px;">
-        <h2 class="title-font">⏱ 공부 시계</h2>
-        <span class="pill-info" id="timer-status">20분 타이머</span>
+    <!-- Compact Stamp Board BELOW mission -->
+    <div class="stamp-card">
+      <div class="stamp-compact-top">
+        <div class="stamp-compact-left">
+          <span>🐾 도장판</span>
+          <span class="streak-pill" id="stamp-streak">🔥 0일</span>
+          <span id="stamp-month-meta" style="font-size:11.5px; color:var(--sub); font-weight:700;">이번 달 0개</span>
+        </div>
+        <button type="button" class="stamp-cal-btn" id="open-stamp-cal-btn">📅 달력 보기</button>
       </div>
+      <div class="stamp-row" id="stamp-week-row"></div>
+      <div class="stamp-mini-goals">
+        <span id="goal-week-txt">💰 주간 0/7 → 용돈 적립</span>
+        <span id="goal-month-txt">🎁 월간 0/31 → 원하는 거 1개</span>
+        <span id="daily-bonus-sub">하루 올클리어 +50🪙</span>
+      </div>
+      <div id="goal-week-box" class="hidden"></div>
+      <div id="goal-month-box" class="hidden"></div>
+      <div id="daily-bonus-card" class="hidden"></div>
+      <div id="weekly-bonus-card" class="hidden"></div>
+      <div id="weekly-bonus-sub" class="hidden"></div>
+    </div>
+
+    <!-- iOS Style Clock -->
+    <div class="clock-card">
       <div class="clock-seg">
-        <button type="button" class="clock-seg-btn active" id="mode-timer-btn">20분 타이머</button>
-        <button type="button" class="clock-seg-btn" id="mode-sw-btn">스톱워치</button>
+        <button type="button" id="seg-timer" class="active">20분 타이머</button>
+        <button type="button" id="seg-sw">스톱워치</button>
       </div>
-      <!-- 20-min Timer Panel -->
       <div id="panel-timer">
-        <div class="ios-clock-face">
-          <div class="ios-digits" id="timer-digits">20:00</div>
-          <div class="ios-sub" id="timer-sub">20분 집중 완료 시 전설 사탕 보상!</div>
-          <div class="timer-bar" style="background:rgba(255,255,255,0.16);margin-top:14px;"><div class="timer-bar-fill" id="timer-bar-fill"></div></div>
-          <div class="ios-btn-row">
-            <div class="ios-circle-wrap gray"><button type="button" class="ios-circle gray" id="timer-reset">취소</button></div>
-            <div class="ios-circle-wrap green" id="timer-toggle-wrap"><button type="button" class="ios-circle green" id="timer-toggle">시작</button></div>
-          </div>
+        <div class="clock-face" id="timer-disp">20:00</div>
+        <div class="clock-btns">
+          <button type="button" class="ios-circle ios-gray" id="timer-reset">재설정</button>
+          <button type="button" class="ios-circle ios-green" id="timer-start">시작</button>
         </div>
       </div>
-      <!-- iPhone Stopwatch Panel -->
       <div id="panel-sw" class="hidden">
-        <div class="ios-clock-face">
-          <div class="ios-digits" id="sw-digits">00:00.00</div>
-          <div class="ios-sub">공부한 시간을 재 보세요</div>
-          <div class="ios-btn-row">
-            <div class="ios-circle-wrap gray"><button type="button" class="ios-circle gray" id="sw-lap-reset">재설정</button></div>
-            <div class="ios-circle-wrap green" id="sw-toggle-wrap"><button type="button" class="ios-circle green" id="sw-toggle">시작</button></div>
-          </div>
-          <div class="ios-laps" id="sw-laps"></div>
+        <div class="clock-face" id="sw-disp">00:00.00</div>
+        <div class="clock-btns">
+          <button type="button" class="ios-circle ios-gray" id="sw-lap">랩</button>
+          <button type="button" class="ios-circle ios-green" id="sw-start">시작</button>
         </div>
+        <div class="lap-list" id="lap-list"></div>
       </div>
     </div>
-<div class="card" style="margin-top:14px;">
-      <div class="section-head" style="margin-bottom:10px;">
-        <h2 class="title-font">📺 바로 보기 · EBS</h2>
-      </div>
-      <div class="links">
-        <a class="link-tile" href="https://home.ebs.co.kr/dqhistory/main" target="_blank" rel="noopener">
-          <strong>덩이랑 쾡이랑 한국사</strong>
-          <span>EBS 1TV 저녁 6:40</span>
-        </a>
-        <a class="link-tile" href="https://primary.ebs.co.kr/course/primary/index" target="_blank" rel="noopener">
-          <strong>EBS 겨울방학생활 4학년</strong>
-          <span>1/4(월)~2/2 월·화 10:45 / 1/7(목)~2/4 목 11:00</span>
-        </a>
-      </div>
-    </div>
-  </div>
+  </section>
 
-  <!-- DEX -->
-  <div id="view-dex" class="hidden">
+  <!-- TAB 2: SHOP -->
+  <section id="view-shop" class="hidden">
     <div class="card">
-      <div class="section-head">
-        <h2 class="title-font">🟣 포켓몬 도감 · 진화 · 거다이맥스</h2>
-        <span class="pill-info" id="dex-badge">0 / 44</span>
+      <div class="sec-head">
+        <h2 class="title-font">🛍️ 포켓몬 & 마을 상점</h2>
+        <span class="chip gold" id="shop-coin">🪙 50</span>
       </div>
-      <div class="dex-filters">
-        <button class="flt-btn active" data-flt="all">전체</button>
-        <button class="flt-btn" data-flt="legend">🟣 전설 (숙제)</button>
-        <button class="flt-btn" data-flt="normal">🔴 일반 (놀이)</button>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--sub);">퀘스트로 모은 코인으로 새 포켓몬과 마을 꾸미기 소품을 데려와 보세요! 사면 폭죽이 팡 터져요 🎆</p>
+      <div class="sec-head" style="margin-top:6px;"><h2 class="title-font" style="font-size:16px;">⚡ 포켓몬 데려오기</h2></div>
+      <div class="shop-grid" id="shop-poke-grid"></div>
+      <div class="sec-head" style="margin-top:18px;"><h2 class="title-font" style="font-size:16px;">⚔️ 배틀 무기 · 장비 (사면 배틀이 세져요!)</h2></div>
+      <div class="shop-grid" id="shop-prop-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: VILLAGE -->
+  <section id="view-village" class="hidden">
+    <div class="card">
+      <div class="sec-head">
+        <h2 class="title-font">🏡 정빈이 포켓몬 마을</h2>
+        <span class="chip" id="village-count">포켓몬 1 · 소품 0</span>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
+        <span style="font-size:12px; color:var(--sub); flex:1;">손가락으로 포켓몬과 소품을 <strong>드래그해서</strong> 원하는 자리로 옮겨 보세요!</span>
+        <button class="btn-ghost" type="button" id="toggle-roam-btn">산책 ON</button>
+        <button class="btn-ghost" type="button" id="reset-pos-btn">자리 정돈</button>
+      </div>
+      <div class="village-wrap" id="village-canvas">
+        <div class="village-path"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TIMETABLE -->
+  <section id="view-timetable" class="hidden">
+    <div class="card">
+      <div class="sec-head">
+        <h2 class="title-font">📅 주간 학원 · 공부 시간표</h2>
+        <span class="chip blue">겨울방학 확정본</span>
+      </div>
+      <div class="tt-grid" id="tt-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DEX -->
+  <section id="view-dex" class="hidden">
+    <div class="card">
+      <div class="sec-head">
+        <h2 class="title-font">🟣 포켓몬 도감 (45종)</h2>
+        <span class="chip purple" id="dex-badge">1 / 45</span>
+      </div>
+      <div class="dex-filters" id="dex-filters">
+        <button type="button" class="btn-ghost" data-f="all">전체</button>
+        <button type="button" class="btn-ghost" data-f="owned">모은 것</button>
+        <button type="button" class="btn-ghost" data-f="legend">전설 (20)</button>
+        <button type="button" class="btn-ghost" data-f="normal">일반 (25)</button>
       </div>
       <div class="dex-grid" id="dex-grid"></div>
-    <div class="backup-box">
-      <div class="backup-title">💾 도감 백업 · 복원</div>
-      <div class="backup-desc">새 파일로 바꿀 때 기록이 날아가지 않게 미리 저장해 두세요!</div>
-      <div class="backup-btns">
-        <button type="button" class="bk-btn primary" id="bk-copy-btn">백업 코드 복사</button>
-        <button type="button" class="bk-btn" id="bk-dl-btn">백업 파일 저장</button>
-        <button type="button" class="bk-btn" id="bk-open-restore">코드로 복원</button>
-        <label class="bk-btn" style="display:flex;align-items:center;justify-content:center;">
-          파일로 복원<input type="file" id="bk-file-input" accept=".json,application/json,text/plain" style="display:none;">
-        </label>
-      </div>
-      <div class="bk-restore-panel" id="bk-restore-panel">
-        <textarea class="bk-textarea" id="bk-textarea" placeholder="복사해 둔 백업 코드를 여기에 붙여 넣으세요"></textarea>
-        <button type="button" class="bk-btn primary" id="bk-apply-btn">이 코드로 도감 복원하기</button>
-      </div>
     </div>
+  </section>
 
-    </div>
-  </div>
-</div>
-
-  <!-- BATTLE -->
-  <div id="view-battle" class="hidden">
+  <!-- TAB 6: BATTLE -->
+  <section id="view-battle" class="hidden">
     <div class="card">
-      <div class="section-head">
-        <h2 class="title-font">⚔️ 포켓몬 배틀 미니게임</h2>
-        <span class="win-pill" id="battle-wins-pill">승리 0회</span>
+      <div class="sec-head">
+        <h2 class="title-font">⚔️ 포켓몬 배틀 게임</h2>
+        <span class="chip purple" id="battle-wins-chip">승리 0회</span>
       </div>
-      <div id="battle-lock-box" class="battle-lock">
-        <div class="battle-lock-icon">🔒</div>
-        <h3 class="title-font" style="margin:0 0 6px;font-size:21px;">오늘 숙제 1·2를 모두 끝내면 열려요!</h3>
-        <p style="margin:0;font-size:13px;color:var(--quiet);">숙제를 다 하면 내가 모은 포켓몬으로 대결할 수 있어요!</p>
-        <div class="lock-checks" id="lock-checks"></div>
-        <button type="button" class="btn-main" id="go-today-hw-btn" style="max-width:240px;margin:0 auto;">오늘 숙제 하러 가기</button>
+      <div id="battle-lock" class="hidden" style="text-align:center; padding:22px 10px;">
+        <div style="font-size:42px; margin-bottom:8px;">🔒</div>
+        <h3 class="title-font" style="margin:0 0 6px; font-size:20px;">오늘 숙제 1 · 숙제 2를 끝내면 열려요!</h3>
+        <p id="battle-lock-status" style="font-size:13px; color:var(--sub); margin:0 0 14px;"></p>
+        <button type="button" class="btn-main" id="go-quest-btn">🎯 퀘스트 하러 가기</button>
       </div>
-      <div id="battle-play-box" class="hidden">
-        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">내 포켓몬 고르기 (모은 포켓몬)</div>
-        <div class="battle-picker" id="battle-picker"></div>
-        <div class="arena">
-          <div class="fighter-row">
-            <div class="fighter-hud">
-              <div class="fighter-name"><span id="enemy-name">야생 상대</span><span id="enemy-hp-text">100/100</span></div>
-              <div class="hp-track"><div class="hp-fill" id="enemy-hp-fill" style="width:100%;"></div></div>
+      <div id="battle-open" class="hidden">
+        <!-- Step 1: Pokemon GO 3-mon party picker -->
+        <div id="pgo-picker">
+          <div style="text-align:center; font-weight:800; font-size:13.5px; margin-bottom:4px;">🏆 배틀 파티 3마리 선택 (CP 자동 계산)</div>
+          <div class="pgo-party-grid" id="pgo-party-grid"></div>
+          <button type="button" class="btn-main" id="pgo-start-btn">GO! 배틀 시작</button>
+        </div>
+
+        <!-- Step 2: Live 3v3 Arena -->
+        <div id="pgo-arena-wrap" class="hidden">
+          <div class="battle-arena">
+            <div class="pgo-go-banner" id="pgo-go-banner">GO!</div>
+            <div class="pgo-hud">
+              <div class="pgo-hud-box">
+                <div class="pgo-hud-top"><span id="b-my-name">피카츄</span><span id="b-my-cp" style="color:#166534;">CP 1000</span></div>
+                <div class="hp-bar"><div class="hp-fill" id="b-my-hp"></div></div>
+                <div class="pgo-dots" id="b-my-dots"></div>
+              </div>
+              <div class="pgo-hud-box">
+                <div class="pgo-hud-top"><span id="b-foe-name">야생</span><span id="b-foe-cp" style="color:#991B1B;">CP 1000</span></div>
+                <div class="hp-bar"><div class="hp-fill" id="b-foe-hp" style="background:#EF4444;"></div></div>
+                <div class="pgo-dots" id="b-foe-dots"></div>
+              </div>
             </div>
-            <div class="fighter-sprite" id="enemy-sprite"></div>
-          </div>
-          <div class="battle-log" id="battle-log">포켓몬을 고르고 배틀을 시작하세요!</div>
-          <div class="fighter-row">
-            <div class="fighter-sprite" id="player-sprite"></div>
-            <div class="fighter-hud">
-              <div class="fighter-name"><span id="player-name">내 포켓몬</span><span id="player-hp-text">100/100</span></div>
-              <div class="hp-track"><div class="hp-fill" id="player-hp-fill" style="width:100%;"></div></div>
+            <div class="fighters">
+              <div class="fighter"><div id="b-my-svg"></div><div style="font-size:11px; font-weight:800;" id="b-my-hp-txt">100 / 100</div></div>
+              <div class="fighter"><div id="b-foe-svg"></div><div style="font-size:11px; font-weight:800;" id="b-foe-hp-txt">100 / 100</div></div>
+            </div>
+            <div id="b-log" style="background:rgba(255,255,255,0.9); border-radius:12px; padding:8px 10px; font-size:12px; font-weight:800; text-align:center; min-height:36px;">기술을 눌러 배틀하세요!</div>
+            <div class="pgo-controls">
+              <div style="flex:1;">
+                <div class="battle-moves">
+                  <button type="button" class="btn-main" id="mv-atk" style="padding:11px 6px; font-size:13px;">⚡ 일반 공격</button>
+                  <button type="button" class="btn-main dark" id="mv-def" style="padding:11px 6px; font-size:13px;">🛡️ 실드 방어</button>
+                </div>
+              </div>
+              <button type="button" class="pgo-charge-btn" id="mv-sp">필살기<br><span id="sp-gauge-txt">0%</span></button>
+              <div class="pgo-switch-col" id="pgo-switch-col"></div>
             </div>
           </div>
-          <div class="battle-moves" style="margin-top:14px;">
-            <button type="button" class="move-btn atk" id="mv-atk">⚡ 일반 공격<span>안정 데미지</span></button>
-            <button type="button" class="move-btn spc" id="mv-spc">🔥 필살기<span id="spc-cd">강력! (준비됨)</span></button>
-            <button type="button" class="move-btn def" id="mv-def">🛡️ 방어<span>막기 + 회복</span></button>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button type="button" class="btn-ghost" id="b-back-party" style="flex:1;">파티 다시 고르기</button>
+            <button type="button" class="btn-ghost" id="b-new-btn" style="flex:1;">새 상대 만나기</button>
           </div>
-          <button type="button" class="btn-sub" id="battle-restart-btn" style="width:100%;margin-top:10px;background:rgba(255,255,255,0.16);color:#fff;">🔄 새 상대와 배틀하기</button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+</div>
 
-<!-- Overlay -->
-<div class="overlay" id="overlay" role="dialog" aria-modal="true">
-  <div class="pop-stage" id="pop-stage">
-    <div class="sunburst"></div>
-    <div class="capsule-wrap">
-      <div id="ball-holder"></div>
-      <div class="poke-pop" id="poke-pop"></div>
-    </div>
-    <div id="pop-badge-wrap" style="position:relative;z-index:2;margin-bottom:4px;"></div>
-    <h3 class="pop-title title-font" id="pop-title">뮤츠 등장!</h3>
-    <p class="pop-msg" id="pop-msg">사탕 획득!</p>
-    <button class="pop-close" id="pop-close">야호! 계속하기</button>
+  <!-- Bottom nav -->
+<nav class="tabs">
+  <button type="button" class="tab-btn active" data-tab="quest"><span class="ico">🎯</span><span>퀘스트</span></button>
+  <button type="button" class="tab-btn" data-tab="shop"><span class="ico">🛍️</span><span>상점</span></button>
+  <button type="button" class="tab-btn" data-tab="village"><span class="ico">🏡</span><span>마을</span></button>
+  <button type="button" class="tab-btn" data-tab="timetable"><span class="ico">📅</span><span>시간표</span></button>
+  <button type="button" class="tab-btn" data-tab="dex"><span class="ico">🟣</span><span>도감</span></button>
+  <button type="button" class="tab-btn" data-tab="battle"><span class="ico">⚔️</span><span>배틀</span></button>
+</nav>
+
+<!-- Monthly Stamp Calendar Modal -->
+<div id="cal-modal-bg" class="modal-bg hidden">
+  <div class="modal" style="max-width:380px;">
+    <div class="chip gold" style="margin-bottom:6px;">월간 도장판</div>
+    <h3 id="cal-modal-title" class="title-font" style="margin:0; font-size:20px;"></h3>
+    <div id="cal-grid" class="cal-grid"></div>
+    <p id="cal-modal-summary" style="font-size:12.5px; color:var(--sub); margin:0 0 12px;"></p>
+    <button type="button" class="btn-main dark" id="cal-modal-close">닫기</button>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-<script>
-(function(){
-  // Helper: Pokeball / Masterball SVGs
-  const BALL_MASTER = `<svg class="ball-anim" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="6"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#7C3AED" stroke="#18122B" stroke-width="6"/><ellipse cx="26" cy="36" rx="10" ry="7" transform="rotate(-35 26 36)" fill="#EC4899"/><ellipse cx="94" cy="36" rx="10" ry="7" transform="rotate(35 94 36)" fill="#EC4899"/><path d="M47 44 L54 28 L60 39 L66 28 L73 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="6"/><circle cx="60" cy="60" r="6" fill="#FFD43B"/></svg>`;
-  const BALL_NORMAL = `<svg class="ball-anim" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="6"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#FF4B3A" stroke="#18122B" stroke-width="6"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="6"/></svg>`;
-  const MINI_MASTER = `<svg width="36" height="36" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="7"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#7C3AED" stroke="#18122B" stroke-width="7"/><circle cx="28" cy="36" r="8" fill="#EC4899"/><circle cx="92" cy="36" r="8" fill="#EC4899"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="7"/></svg>`;
-  const MINI_NORMAL = `<svg width="36" height="36" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#18122B" stroke-width="7"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#FF4B3A" stroke="#18122B" stroke-width="7"/><rect x="8" y="54" width="104" height="12" fill="#18122B"/><circle cx="60" cy="60" r="15" fill="#fff" stroke="#18122B" stroke-width="7"/></svg>`;
+<!-- Reward modal -->
+<div id="modal-bg" class="modal-bg hidden">
+  <div class="modal">
+    <div id="modal-kicker" class="chip gold" style="margin-bottom:6px;">보상 도착!</div>
+    <h3 id="modal-title" class="title-font" style="margin:0; font-size:22px;"></h3>
+    <div id="modal-art"></div>
+    <p id="modal-desc" style="font-size:13px; color:var(--sub); margin:6px 0 14px;"></p>
+    <button type="button" class="btn-main" id="modal-close">좋아요! 🎉</button>
+  </div>
+</div>
 
-  // Dynamax red-pink cloud aura wrapper
+<script>
+(() => {
+  // === Embedded 44 Pokemon artwork (exact same as live v2!) ===
   function gmaxAura(inner) {
     return `<svg viewBox="0 0 140 140">
       <defs>
@@ -1221,6 +1126,13 @@
       color: '#4ADE80', accent: '#14532D',
       baseSvg: `<svg viewBox="0 0 120 120"><path d="M36 36 L28 14 L48 28 L60 12 L72 28 L92 14 L84 36" fill="#22C55E" stroke="#14532D" stroke-width="3.5" stroke-linejoin="round"/><rect x="28" y="36" width="64" height="58" rx="22" fill="#4ADE80" stroke="#14532D" stroke-width="4"/><polygon points="60,64 74,80 60,92 46,80" fill="#1E3A8A" stroke="#14532D" stroke-width="2.5"/><circle cx="46" cy="54" r="5" fill="#1E1B18"/><circle cx="74" cy="54" r="5" fill="#1E1B18"/></svg>`,
       evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(74,222,128,0.28)"/><rect x="24" y="32" width="72" height="64" rx="24" fill="#16A34A" stroke="#EF4444" stroke-width="4"/><polygon points="60,62 76,80 60,94 44,80" fill="#EF4444"/><circle cx="46" cy="52" r="5.5" fill="#FDE047"/><circle cx="74" cy="52" r="5.5" fill="#FDE047"/></svg>`
+    },
+    {
+      id: 'duraludon', group: 'normal',
+      stages: ['두랄루돈', '브리두라스', '거다이맥스 두랄루돈'],
+      color: '#E2E8F0', accent: '#1E3A5F',
+      baseSvg: `<svg viewBox="0 0 120 120"><polygon points="56,14 66,14 70,26 52,26" fill="#DC2626" stroke="#1E3A5F" stroke-width="3"/><polygon points="44,32 76,32 90,94 30,94" fill="#F1F5F9" stroke="#1E3A5F" stroke-width="4" stroke-linejoin="round"/><polygon points="46,28 74,28 78,42 42,42" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3.5" stroke-linejoin="round"/><rect x="44" y="52" width="32" height="6" fill="#CBD5E1"/><rect x="40" y="68" width="40" height="6" fill="#CBD5E1"/><polygon points="30,94 60,78 90,94" fill="#1E3A5F"/><path d="M36 58 L14 66 L18 82 L36 74 Z" fill="#E2E8F0" stroke="#1E3A5F" stroke-width="3.5"/><polygon points="14,66 6,72 16,76" fill="#1E3A5F"/><path d="M84 58 L106 66 L102 82 L84 74 Z" fill="#E2E8F0" stroke="#1E3A5F" stroke-width="3.5"/><polygon points="106,66 114,72 104,76" fill="#1E3A5F"/><ellipse cx="52" cy="36" rx="4" ry="2.5" fill="#FACC15" stroke="#1E3A5F" stroke-width="1.5"/><ellipse cx="68" cy="36" rx="4" ry="2.5" fill="#FACC15" stroke="#1E3A5F" stroke-width="1.5"/></svg>`,
+      evoSvg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(56,189,248,0.22)"/><polygon points="36,36 84,36 96,96 24,96" fill="#CBD5E1" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><path d="M24 58 L8 38 L18 28 L42 46" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/><path d="M96 58 L112 38 L102 28 L78 46" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/><polygon points="48,22 72,22 78,40 42,40" fill="#F8FAFC" stroke="#0F172A" stroke-width="3.5"/><polygon points="56,10 64,10 68,22 52,22" fill="#DC2626" stroke="#0F172A" stroke-width="2.5"/><rect x="38" y="60" width="44" height="8" fill="#0F172A"/><rect x="44" y="62" width="32" height="4" fill="#38BDF8"/><ellipse cx="52" cy="32" rx="4.5" ry="2.5" fill="#FACC15"/><ellipse cx="68" cy="32" rx="4.5" ry="2.5" fill="#FACC15"/></svg>`
     }
   ];
 
@@ -1243,6 +1155,66 @@
     { key: 'sun', label: '일', academy: '못한거 보충·휴식', hw: '못한거 + 수학숙제', hwDesc: '이번 주 못한 거 정리 & 수학숙제', main: '좋아하는 놀이 하기', solve: '큐브나 보드게임 즐기기' }
   ];
 
+  // === Pokemon GO style spotted egg SVGs! ===
+  function eggSvg(spotColor) {
+    return `<svg viewBox="0 0 80 88"><ellipse cx="40" cy="48" rx="28" ry="34" fill="#FFFDF5" stroke="#E5DFC8" stroke-width="2.5"/><circle cx="28" cy="36" r="8" fill="${spotColor}"/><circle cx="52" cy="56" r="10" fill="${spotColor}"/><circle cx="30" cy="64" r="6" fill="${spotColor}"/><circle cx="50" cy="30" r="5" fill="${spotColor}"/><ellipse cx="32" cy="24" rx="6" ry="3" fill="rgba(255,255,255,0.8)" transform="rotate(-25 32 24)"/></svg>`;
+  }
+
+  // === Shop catalog ===
+  const SHOP_POKE = [
+    { id: 'rand_normal', kind: 'rand', group: 'normal', name: '2km 초록 알 (일반)', desc: '일반 24종 중 랜덤 부화!', price: 100, ico: eggSvg('#4ADE80') },
+    { id: 'rand_rare', kind: 'rand', group: 'normal', name: '5km 노랑 알 (인기)', desc: '랜덤 포켓몬 + 사탕 보너스!', price: 160, ico: eggSvg('#F59E0B') },
+    { id: 'rand_legend', kind: 'rand', group: 'legend', name: '10km 보라 알 (전설)', desc: '전설 20종 중 랜덤 부화!', price: 250, ico: eggSvg('#A855F7') },
+    { id: 'pick_duraludon', kind: 'pick', monId: 'duraludon', name: '두랄루돈 확정권', desc: '강철 빌딩 드래곤 두랄루돈 사탕 +1!', price: 240, ico: '🏢' },
+    { id: 'pick_lucario', kind: 'pick', monId: 'lucario', name: '루카리오 확정권', desc: '멋진 루카리오 사탕 +1!', price: 220, ico: '🥊' },
+    { id: 'pick_charizard', kind: 'pick', monId: 'charizard', name: '리자몽 확정권', desc: '날개 달린 리자몽 사탕 +1!', price: 300, ico: '🔥' },
+    { id: 'pick_rayquaza', kind: 'pick', monId: 'rayquaza', name: '레쿠쟈 확정권', desc: '전설 레쿠쟈 사탕 +1!', price: 350, ico: '🐉' },
+    { id: 'pick_mewtwo', kind: 'pick', monId: 'mewtwo', name: '뮤츠 확정권', desc: '전설 뮤츠 사탕 +1!', price: 350, ico: '✨' }
+  ];
+
+  const SHOP_PROPS = [
+    { id: 'thunder_sword', name: '번개 검', desc: '배틀 일반 공격 +4', price: 80, ico: '⚡', atk: 4, sp: 0, def: 0, hp: 0 },
+    { id: 'iron_shield', name: '철벽 방패', desc: '배틀 받는 데미지 -3', price: 100, ico: '🛡️', atk: 0, sp: 0, def: 3, hp: 0 },
+    { id: 'flame_armor', name: '불꽃 갑옷', desc: '배틀 최대 체력 +15', price: 120, ico: '🥋', atk: 0, sp: 0, def: 0, hp: 15 },
+    { id: 'dragon_claw', name: '드래곤 클로', desc: '배틀 필살기 +10', price: 150, ico: '🗡️', atk: 0, sp: 10, def: 0, hp: 0 },
+    { id: 'mega_stone', name: '메가 스톤', desc: '공격 +6 · 방어 +3', price: 180, ico: '💎', atk: 6, sp: 0, def: 3, hp: 0 },
+    { id: 'crown_helm', name: '왕관 헬멧', desc: '배틀 최대 체력 +25', price: 210, ico: '👑', atk: 0, sp: 0, def: 0, hp: 25 },
+    { id: 'excalibur', name: '전설의 검', desc: '필살기 +18 · 공격 +5', price: 260, ico: '⚔️', atk: 5, sp: 18, def: 0, hp: 0 },
+    { id: 'arena', name: '배틀 아레나 기지', desc: '마을 기지 · 전 능력 +5!', price: 300, ico: '🏰', atk: 5, sp: 5, def: 5, hp: 20 }
+  ];
+
+  function getBattleBonus() {
+    const owned = SHOP_PROPS.filter(p => localStorage.getItem(`jbd_prop_${p.id}`) === '1');
+    return owned.reduce((acc, p) => ({
+      atk: acc.atk + (p.atk || 0),
+      sp: acc.sp + (p.sp || 0),
+      def: acc.def + (p.def || 0),
+      hp: acc.hp + (p.hp || 0)
+    }), { atk: 0, sp: 0, def: 0, hp: 0 });
+  }
+
+  // === Storage helpers (brand-new jbd_* namespace so live app never collides!) ===
+  const getNum = (k, def = 0) => {
+    const v = localStorage.getItem(k);
+    return v === null ? def : (Number(v) || 0);
+  };
+  const setNum = (k, v) => localStorage.setItem(k, String(v));
+
+  // Safe one-time migration from v2 (jws_*) keys so existing progress on iPad is 100% preserved!
+  if (localStorage.getItem('jbd_migrated_v3') !== '1') {
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith('jws_cnt_') || k.startsWith('jws_done_') || k.startsWith('jws_pick_') || k === 'jws_xp' || k === 'jws_battle_wins') {
+        const nk = 'jbd_' + k.slice(4);
+        if (localStorage.getItem(nk) === null) {
+          localStorage.setItem(nk, localStorage.getItem(k));
+        }
+      }
+    });
+    // Start coins cleanly at 0 for real use (do not overwrite if already earned)
+    if (localStorage.getItem('jbd_coin') === null) setNum('jbd_coin', 0);
+    localStorage.setItem('jbd_migrated_v3', '1');
+  }
+
   function getTodayIdx() {
     const d = new Date().getDay();
     return d === 0 ? 6 : d - 1;
@@ -1250,812 +1222,930 @@
   function getDateKeyForDay(dayIdx) {
     const now = new Date();
     const diff = dayIdx - getTodayIdx();
-    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
-    return `${target.getFullYear()}-${String(target.getMonth()+1).padStart(2,'0')}-${String(target.getDate()).padStart(2,'0')}`;
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  }
+  function getWeekKey() {
+    const now = new Date();
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - getTodayIdx());
+    return `${mon.getFullYear()}-${String(mon.getMonth()+1).padStart(2,'0')}-${String(mon.getDate()).padStart(2,'0')}`;
+  }
+
+  // Midnight auto-reset check (only checkboxes reset — coins, XP, level, dex, village stay forever!)
+  const todayDk = getDateKeyForDay(getTodayIdx());
+  const lastOpenDk = localStorage.getItem('jbd_last_dk');
+  if (lastOpenDk && lastOpenDk !== todayDk) {
+    localStorage.setItem('jbd_last_dk', todayDk);
+  } else if (!lastOpenDk) {
+    localStorage.setItem('jbd_last_dk', todayDk);
   }
 
   let selectedDayIdx = getTodayIdx();
-  let dexFilter = 'all';
-  let soundOn = localStorage.getItem('jws_sound') !== '0';
   let showAllMissions = false;
+  let dexFilter = 'all';
+  let roamOn = true;
 
-  // rewardType: 'legend' (숙제/공부 -> 전설 포켓몬 마스터볼) or 'normal' (놀이/게임/휴식 -> 일반 포켓몬 몬스터볼)
   function getMissions(dayIdx) {
     const d = DAYS[dayIdx];
-    const brush = { id: 'brush', time: '오전', title: '스스로 양치하기', desc: '잔소리 없이 치카치카 클리어!', rewardType: 'normal', xp: 15 };
-    const med = { id: 'med', time: '오전', title: '스스로 약먹기', desc: '아침에 물이랑 꼴깍! 멋지다!', rewardType: 'normal', xp: 15 };
-    const calc = { id: 'calc', time: '10:00', title: '올인원 연산 풀기', desc: '매일 오전 10시 두뇌 워밍업! 전설 찬스!', rewardType: 'legend', xp: 30 };
-    const book = { id: 'book', time: '목욕 전', title: '책 한 권 읽기', desc: '좋아하는 책 편하게 한 권!', rewardType: 'normal', xp: 20 };
-    const bath = { id: 'bath', time: '21:00', title: '스스로 목욕하기', desc: '저녁 9시 혼자서 뽀득뽀득!', rewardType: 'normal', xp: 20 };
+    const brush = { id: 'brush', time: '오전', title: '스스로 양치하기', desc: '잔소리 없이 치카치카 클리어!', rewardType: 'normal', xp: 15, coin: 10 };
+    const med = { id: 'med', time: '오전', title: '스스로 약먹기', desc: '아침에 물이랑 꼴깍! 멋지다!', rewardType: 'normal', xp: 15, coin: 10 };
+    const calc = { id: 'calc', time: '10:00', title: '올인원 연산 풀기', desc: '매일 오전 10시 두뇌 워밍업! 전설 찬스!', rewardType: 'legend', xp: 30, coin: 20 };
+    const book = { id: 'book', time: '목욕 전', title: '책 한 권 읽기', desc: '좋아하는 책 편하게 한 권!', rewardType: 'normal', xp: 20, coin: 10 };
+    const bath = { id: 'bath', time: '21:00', title: '스스로 목욕하기', desc: '저녁 9시 혼자서 뽀득뽀득!', rewardType: 'normal', xp: 20, coin: 10 };
 
     if (dayIdx === 5 || dayIdx === 6) {
       return [
-        brush,
-        med,
-        calc,
-        { id: 'hw1', time: '11:00', title: '숙제 1 · ' + d.hw, desc: '주말 숙제 먼저 시작해 보자!', rewardType: 'legend', xp: 35 },
-        { id: 'hw2', time: '숙제 1 다음', title: '숙제 2 · 마무리', desc: '끝내면 자유시간·게임 오픈!', rewardType: 'legend', xp: 35 },
-        { id: 'game', time: '숙제 끝난 뒤', title: '자유시간 · 게임!', desc: '숙제 올클리어 보상! 신나게 놀기', rewardType: 'normal', xp: 20 },
-        book,
-        bath
+        brush, med, calc,
+        { id: 'hw1', time: '11:00 ~ 11:20', title: '숙제 1 · ' + d.hw, desc: '주말 숙제 먼저 클리어!', rewardType: 'legend', xp: 35, coin: 20 },
+        { id: 'hw2', time: '숙제 1 다음', title: '숙제 2 · 마무리', desc: '끝내면 자유시간 게임 오픈!', rewardType: 'legend', xp: 35, coin: 20 },
+        { id: 'game', time: '숙제 끝난 뒤', title: '자유시간 · 게임!', desc: '숙제 올클리어 보상!', rewardType: 'normal', xp: 20, coin: 10 },
+        book, bath
       ];
     }
 
     const extraStudy = (dayIdx === 1 || dayIdx === 3)
-      ? { id: 'sub', time: '13:30 ~ 13:45', title: '오투 과학 5-1 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1장!', rewardType: 'legend', xp: 30 }
-      : { id: 'sub', time: '13:30 ~ 13:45', title: '빠작 비문학독해 4단계 (15분)', desc: '점심 먹고 학원 가기 전 가볍게 1지문!', rewardType: 'legend', xp: 30 };
+      ? { id: 'sub', time: '13:30 ~ 13:45', title: '오투 과학 5-1 (15분)', desc: '점심 먹고 학원 가기 전 1장!', rewardType: 'legend', xp: 30, coin: 20 }
+      : { id: 'sub', time: '13:30 ~ 13:45', title: '빠작 비문학독해 4단계 (15분)', desc: '점심 먹고 학원 가기 전 1지문!', rewardType: 'legend', xp: 30, coin: 20 };
 
     const dk = getDateKeyForDay(dayIdx);
     const items = [brush, med, calc];
     let hasThuEbs = false;
     if ((dayIdx === 0 || dayIdx === 1) && dk >= '2027-01-04' && dk <= '2027-02-02') {
-      items.push({ id: 'winter', time: '10:45 ~ 11:00 · EBS PLUS2', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.04~02.02 (15분)', rewardType: 'normal', xp: 20 });
+      items.push({ id: 'winter', time: '10:45 ~ 11:00 · EBS PLUS2', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.04~02.02 (15분)', rewardType: 'normal', xp: 20, coin: 10 });
     }
     if (dayIdx === 3 && dk >= '2027-01-07' && dk <= '2027-02-04') {
       hasThuEbs = true;
-      items.push({ id: 'winter', time: '11:00 ~ 11:30 · EBS 2TV', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.07~02.04 (30분)', rewardType: 'normal', xp: 25 });
+      items.push({ id: 'winter', time: '11:00 ~ 11:30 · EBS 2TV', title: 'EBS 겨울방학생활 4학년', desc: '2027.01.07~02.04 (30분)', rewardType: 'normal', xp: 25, coin: 12 });
     }
-    const hw1Time = hasThuEbs ? '11:30 ~ 11:50' : '11:00 ~ 11:20';
-    items.push({ id: 'hw1', time: hw1Time, title: '숙제 1 · ' + d.hw, desc: '딱 20분만! 끝나면 푹 쉬기', rewardType: 'legend', xp: 35 });
+    items.push({ id: 'hw1', time: hasThuEbs ? '11:30 ~ 11:50' : '11:00 ~ 11:20', title: '숙제 1 · ' + d.hw, desc: '딱 20분만! 끝나면 푹 쉬기', rewardType: 'legend', xp: 35, coin: 20 });
     items.push(extraStudy);
-    items.push({ id: 'hw2', time: '19:30 ~ 19:50', title: '숙제 2 · 마무리', desc: '학원 다녀와 저녁 먹고 20분 컷!', rewardType: 'legend', xp: 35 });
-    items.push(book);
-    items.push(bath);
+    items.push({ id: 'hw2', time: '19:30 ~ 19:50', title: '숙제 2 · 마무리', desc: '학원 다녀와 저녁 먹고 20분 컷!', rewardType: 'legend', xp: 35, coin: 20 });
+    items.push(book, bath);
     return items;
   }
 
-  // Storage helpers (one key per datum!)
-  const isDone = (dk, mid) => localStorage.getItem(`jws_done_${dk}_${mid}`) === '1';
-  const getXP = () => parseInt(localStorage.getItem('jws_xp') || '0', 10) || 0;
-  const getCount = (id) => parseInt(localStorage.getItem(`jws_cnt_${id}`) || '0', 10) || 0;
-  const getStage = (id) => parseInt(localStorage.getItem(`jws_stg_${id}`) || '0', 10) || 0; // 0=base, 1=evo, 2=gmax
+  const isDone = (dk, mid) => localStorage.getItem(`jbd_done_${dk}_${mid}`) === '1';
+  const getCnt = (id) => getNum(`jbd_cnt_${id}`, 0);
+  const getStage = (cnt) => cnt >= 4 ? 2 : (cnt >= 2 ? 1 : 0);
+  const getOwnedMons = () => POKEMON.filter(m => getCnt(m.id) > 0);
+  const getOwnedProps = () => SHOP_PROPS.filter(p => localStorage.getItem(`jbd_prop_${p.id}`) === '1');
+
+  // Toast
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
-    if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
+    clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
-  function rollbackMission(dk, m) {
-    localStorage.removeItem(`jws_done_${dk}_${m.id}`);
-    localStorage.setItem('jws_xp', String(Math.max(0, getXP() - m.xp)));
-    const pickKey = `jws_pick_${dk}_${m.id}`;
-    const pickedId = localStorage.getItem(pickKey);
-    if (pickedId) {
-      const nextCnt = Math.max(0, getCount(pickedId) - 1);
-      if (nextCnt === 0) {
-        localStorage.removeItem(`jws_cnt_${pickedId}`);
-        localStorage.removeItem(`jws_stg_${pickedId}`);
-      } else {
-        localStorage.setItem(`jws_cnt_${pickedId}`, String(nextCnt));
-        const curStg = getStage(pickedId);
-        if (curStg >= 2 && nextCnt < 4) localStorage.setItem(`jws_stg_${pickedId}`, nextCnt >= 2 ? '1' : '0');
-        else if (curStg === 1 && nextCnt < 2) localStorage.removeItem(`jws_stg_${pickedId}`);
-      }
-      localStorage.removeItem(pickKey);
-      const mon = POKEMON.find(p => p.id === pickedId);
-      showToast(`취소 완료! ${mon ? mon.stages[0] + ' ' : ''}사탕도 되돌렸어요`);
-    } else {
-      showToast('미션 체크를 취소했어요');
-    }
-  }
 
-
-  // Sound FX
-  function playChime(mode) {
-    if (!soundOn) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const notes = mode === 'gmax'
-        ? [261.6, 329.6, 392.0, 523.25, 659.25, 783.99, 1046.5]
-        : mode === 'legend'
-          ? [440, 554.37, 659.25, 880, 1108.7]
-          : [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = mode === 'gmax' ? 'sawtooth' : (i === notes.length - 1 ? 'triangle' : 'sine');
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.075);
-        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.075);
-        gain.gain.exponentialRampToValueAtTime(mode === 'gmax' ? 0.11 : 0.15, ctx.currentTime + i * 0.075 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.075 + 0.34);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.075);
-        osc.stop(ctx.currentTime + i * 0.075 + 0.36);
-      });
-    } catch (e) {}
-  }
-
-  // Confetti
-  const canvas = document.getElementById('fx-canvas');
-  const ctx2d = canvas.getContext('2d');
+  // Fireworks!
+  const fx = document.getElementById('fx-canvas');
+  const fctx = fx.getContext('2d');
   let particles = [];
-  let rafId = null;
-  function resizeCanvas() {
-    canvas.width = window.innerWidth * window.devicePixelRatio;
-    canvas.height = window.innerHeight * window.devicePixelRatio;
-    ctx2d.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-  function burstConfetti(cx, cy, count, palette) {
-    const colors = palette || ['#FF4B3A', '#FFD43B', '#7C3AED', '#2F7DFF', '#16B368', '#FB7185'];
+  let fxRaf = null;
+  function resizeFx() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+  function burstFireworks(count = 65) {
+    const colors = ['#FDE047','#FB7185','#34D399','#60A5FA','#C084FC','#FB923C'];
+    const cx = window.innerWidth / 2, cy = window.innerHeight * 0.38;
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const speed = 5 + Math.random() * 10;
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 6.5;
       particles.push({
-        x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
-        size: 6 + Math.random() * 8, color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 16, alpha: 1
+        x: cx + (Math.random()-0.5)*80, y: cy + (Math.random()-0.5)*40,
+        vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd - 2.2,
+        life: 55 + Math.random()*30, r: 3 + Math.random()*4,
+        c: colors[i % colors.length]
       });
     }
-    if (!rafId) tickFX();
+    if (!fxRaf) fxTick();
   }
-  function tickFX() {
-    ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.985; p.rot += p.vrot; p.alpha -= 0.014; });
-    particles = particles.filter(p => p.alpha > 0.02);
-    particles.forEach(p => {
-      ctx2d.save(); ctx2d.globalAlpha = p.alpha; ctx2d.translate(p.x, p.y);
-      ctx2d.rotate((p.rot * Math.PI) / 180); ctx2d.fillStyle = p.color;
-      ctx2d.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-      ctx2d.restore();
-    });
-    if (particles.length > 0) rafId = requestAnimationFrame(tickFX);
-    else { rafId = null; ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight); }
-  }
-
-  // Dramatic Overlay
-  const overlay = document.getElementById('overlay');
-  const popStage = document.getElementById('pop-stage');
-  const ballHolder = document.getElementById('ball-holder');
-  const pokePop = document.getElementById('poke-pop');
-  const popBadgeWrap = document.getElementById('pop-badge-wrap');
-  const popTitle = document.getElementById('pop-title');
-  const popMsg = document.getElementById('pop-msg');
-
-  function showPop(mon, stage, mode, title, msg) {
-    popStage.className = 'pop-stage' + (mode === 'gmax' ? ' gmax-mode' : mode === 'legend' ? ' legend-mode' : '');
-    overlay.classList.add('show');
-    ballHolder.style.display = 'block';
-    ballHolder.innerHTML = (mon.group === 'legend' ? BALL_MASTER : BALL_NORMAL);
-    pokePop.style.display = 'none';
-    pokePop.innerHTML = getMonSvg(mon, stage);
-    const badgeText = stage >= 2 ? '🔥 거다이맥스!' : (mon.group === 'legend' ? '🟣 전설 포켓몬' : '🔴 일반 포켓몬');
-    const badgeStyle = stage >= 2 ? 'background:#E11D48;color:#fff;' : (mon.group === 'legend' ? 'background:#7C3AED;color:#fff;' : 'background:#FF4B3A;color:#fff;');
-    popBadgeWrap.innerHTML = `<span class="dex-stage" style="${badgeStyle}">${badgeText}</span>`;
-    popTitle.textContent = title;
-    popMsg.textContent = msg;
-
-    setTimeout(() => {
-      ballHolder.style.display = 'none';
-      pokePop.style.display = 'block';
-      const cols = mode === 'gmax' ? ['#E11D48','#FB7185','#FDE047','#A855F7'] : (mode === 'legend' ? ['#7C3AED','#A78BFA','#38BDF8','#FDE047'] : null);
-      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, mode === 'gmax' ? 95 : 55, cols);
-      playChime(mode);
-    }, 480);
-  }
-  document.getElementById('pop-close').addEventListener('click', () => overlay.classList.remove('show'));
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
-
-  function render() {
-    const xp = getXP();
-    const lv = Math.floor(xp / 100) + 1;
-    const lvNames = ['트레이너', '체육관 도전자', '에이스', '챔피언', '전설 헌터', '거다이맥스 마스터'];
-    document.getElementById('lv-text').textContent = `Lv.${lv} ${lvNames[Math.min(lv - 1, lvNames.length - 1)]}`;
-    document.getElementById('xp-text').textContent = `${xp} XP`;
-    document.getElementById('xp-fill').style.width = `${xp % 100}%`;
-    document.getElementById('next-lv-text').textContent = `다음 레벨까지 ${100 - (xp % 100)} XP`;
-
-    const unlocked = POKEMON.filter(p => getCount(p.id) > 0).length;
-    const gmaxCount = POKEMON.filter(p => getStage(p.id) >= 2).length;
-    document.getElementById('dex-progress').textContent = `포켓몬 도감 ${unlocked} / ${POKEMON.length} · 거다이맥스 ${gmaxCount}`;
-    document.getElementById('dex-badge').textContent = `${unlocked} / ${POKEMON.length}`;
-    document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
-
-    // Days
-    const daysRow = document.getElementById('days-row');
-    daysRow.innerHTML = '';
-    DAYS.forEach((d, idx) => {
-      const dk = getDateKeyForDay(idx);
-      const anyDone = getMissions(idx).some(m => isDone(dk, m.id));
-      const b = document.createElement('button');
-      b.className = `day-btn${idx === selectedDayIdx ? ' active' : ''}${anyDone ? ' has-done' : ''}`;
-      b.innerHTML = `<span>${d.label}</span><span class="dot"></span>`;
-      b.addEventListener('click', () => { selectedDayIdx = idx; render(); });
-      daysRow.appendChild(b);
-    });
-
-    // Missions
-    const dk = getDateKeyForDay(selectedDayIdx);
-    const dayObj = DAYS[selectedDayIdx];
-    const missions = getMissions(selectedDayIdx);
-    const doneNum = missions.filter(m => isDone(dk, m.id)).length;
-    document.getElementById('done-count').textContent = `${doneNum}/${missions.length}`;
-    document.getElementById('day-heading').textContent = `${dayObj.label}요일 미션`;
-    document.getElementById('academy-chip').textContent = dayObj.academy;
-    document.getElementById('today-label').textContent = selectedDayIdx === getTodayIdx()
-      ? `${dk} · 숙제는 전설 포켓몬! 놀이는 일반 포켓몬!`
-      : `${dk} (${dayObj.label}) 미리 보기`;
-
-    const list = document.getElementById('missions-list');
-    list.innerHTML = '';
-    missions.forEach(m => {
-      const done = isDone(dk, m.id);
-      const isLeg = m.rewardType === 'legend';
-      const btn = document.createElement('button');
-      btn.className = `mission${isLeg ? ' legend-task' : ''}${done ? ' done' : ''}`;
-      btn.innerHTML = `
-        <div class="mission-check">${done ? '✓' : ''}</div>
-        <div class="mission-body">
-          <div class="mission-meta">
-            <span class="mission-time">${m.time}</span>
-            <span class="ball-tag ${isLeg ? 'tag-master' : 'tag-normal'}">${isLeg ? '🟣 전설 뽑기' : '🔴 일반 뽑기'}</span>
-          </div>
-          <div class="mission-title">${m.title}</div>
-          <div class="mission-desc">${m.desc}</div>
-        </div>
-        <div class="mission-ball">${isLeg ? MINI_MASTER : MINI_NORMAL}</div>
-      `;
-      btn.addEventListener('click', () => {
-        if (!done) {
-          localStorage.setItem(`jws_done_${dk}_${m.id}`, '1');
-          localStorage.setItem('jws_xp', String(getXP() + m.xp));
-          const pool = POKEMON.filter(p => p.group === m.rewardType);
-          const pick = pool[Math.floor(Math.random() * pool.length)];
-          const newCnt = getCount(pick.id) + 1;
-          localStorage.setItem(`jws_cnt_${pick.id}`, String(newCnt));
-          localStorage.setItem(`jws_pick_${dk}_${m.id}`, pick.id);
-          const stg = getStage(pick.id);
-          const canEvo = (stg === 0 && newCnt >= 2) || (stg === 1 && newCnt >= 4);
-          render();
-          showPop(
-            pick, stg,
-            stg >= 2 ? 'gmax' : (isLeg ? 'legend' : 'normal'),
-            `${pick.stages[stg]} 등장!`,
-            canEvo ? `🎉 사탕 ${newCnt}개! 도감에서 진화할 수 있어!` : `사탕 ${newCnt}개 획득! (+${m.xp} XP)`
-          );
-          if (getMissions(selectedDayIdx).every(item => isDone(dk, item.id))) {
-            setTimeout(() => burstConfetti(window.innerWidth/2, window.innerHeight*0.28, 90), 950);
-          }
-        } else {
-          rollbackMission(dk, m);
-          render();
-        }
-      });
-      list.appendChild(btn);
-    });
-    document.getElementById('clear-banner').classList.toggle('show', doneNum === missions.length && missions.length > 0);
-    // Focus Card (ADHD-friendly: ONLY 1 big mission card visible by default!)
-    const focusSlot = document.getElementById('focus-slot');
-    const toggleBtn = document.getElementById('toggle-all-btn');
-    const nextMission = missions.find(item => !isDone(dk, item.id));
-    if (nextMission) {
-      const isLeg = nextMission.rewardType === 'legend';
-      focusSlot.innerHTML = `
-        <button type="button" class="focus-card${isLeg ? ' legend-focus' : ''}" id="focus-action-btn">
-          <div class="focus-eyebrow">
-            <span>${nextMission.time}</span>
-            <span class="focus-now-pill">${isLeg ? '🟣 지금 할 미션 · 전설!' : '🔴 지금 할 미션 · 일반'}</span>
-          </div>
-          <div class="focus-main">
-            <div class="focus-ball">${isLeg ? MINI_MASTER : MINI_NORMAL}</div>
-            <div>
-              <div class="focus-title">${nextMission.title}</div>
-              <div class="focus-desc">${nextMission.desc}</div>
-            </div>
-          </div>
-          <div class="focus-cta">완료하고 포켓몬 뽑기! (+${nextMission.xp} XP)</div>
-        </button>
-      `;
-      document.getElementById('focus-action-btn').addEventListener('click', () => {
-        localStorage.setItem(`jws_done_${dk}_${nextMission.id}`, '1');
-        localStorage.setItem('jws_xp', String(getXP() + nextMission.xp));
-        const pool = POKEMON.filter(p => p.group === nextMission.rewardType);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        const newCnt = getCount(pick.id) + 1;
-        localStorage.setItem(`jws_cnt_${pick.id}`, String(newCnt));
-        localStorage.setItem(`jws_pick_${dk}_${nextMission.id}`, pick.id);
-        const stg = getStage(pick.id);
-        const canEvo = (stg === 0 && newCnt >= 2) || (stg === 1 && newCnt >= 4);
-        render();
-        showPop(
-          pick, stg,
-          stg >= 2 ? 'gmax' : (isLeg ? 'legend' : 'normal'),
-          `${pick.stages[stg]} 등장!`,
-          canEvo ? `🎉 사탕 ${newCnt}개! 도감에서 진화할 수 있어!` : `사탕 ${newCnt}개 획득! (+${nextMission.xp} XP)`
-        );
-        if (getMissions(selectedDayIdx).every(item => isDone(dk, item.id))) {
-          setTimeout(() => burstConfetti(window.innerWidth/2, window.innerHeight*0.28, 90), 950);
-        }
-      });
-    } else {
-      focusSlot.innerHTML = '';
+  function fxTick() {
+    fctx.clearRect(0, 0, fx.width, fx.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
+      fctx.globalAlpha = Math.max(0, p.life / 80);
+      fctx.fillStyle = p.c;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI*2); fctx.fill();
     }
-    toggleBtn.textContent = showAllMissions
-      ? `전체 미션 접기 (${doneNum}/${missions.length}) ▲`
-      : `전체 미션 보기 (${doneNum}/${missions.length}) ▼`;
-    list.classList.toggle('collapsed', !showAllMissions);
+    fctx.globalAlpha = 1;
+    if (particles.length) fxRaf = requestAnimationFrame(fxTick);
+    else fxRaf = null;
+  }
 
+  function showModal(kicker, title, htmlArt, desc) {
+    document.getElementById('modal-kicker').textContent = kicker;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-art').innerHTML = htmlArt;
+    document.getElementById('modal-desc').textContent = desc;
+    document.getElementById('modal-bg').classList.remove('hidden');
+  }
+  document.getElementById('modal-close').onclick = () => document.getElementById('modal-bg').classList.add('hidden');
 
-    // Dex Grid
-    const grid = document.getElementById('dex-grid');
-    grid.innerHTML = '';
-    const filtered = POKEMON.filter(p => dexFilter === 'all' || p.group === dexFilter);
-    filtered.forEach(p => {
-      const cnt = getCount(p.id);
-      const stg = getStage(p.id);
-      const unlocked = cnt > 0;
-      const canEvo1 = stg === 0 && cnt >= 2;
-      const canGmax = stg === 1 && cnt >= 4;
-      const slot = document.createElement('div');
-      slot.className = `dex-slot${unlocked ? ' unlocked' : ' locked'}${p.group === 'legend' ? ' is-legend' : ''}${stg >= 2 ? ' is-gmax' : ''}`;
-      const stgLabel = stg >= 2 ? '거다이맥스' : (stg === 1 ? '진화 완료' : '기본');
-      const stgCls = stg >= 2 ? 'st-gmax' : (stg === 1 ? 'st-evo' : 'st-base');
-      const needTxt = stg === 0 ? `사탕 ${cnt}/2 (진화)` : (stg === 1 ? `사탕 ${cnt}/4 (거다이맥스)` : `최강 거다이맥스!`);
-      slot.innerHTML = `
-        <span class="dex-badge-type">${p.group === 'legend' ? '전설' : '일반'}</span>
-        ${unlocked ? `<span class="dex-badge-cnt">×${cnt}</span>` : ''}
-        <div class="dex-art">${getMonSvg(p, stg)}</div>
-        <span class="dex-stage ${stgCls}">${unlocked ? stgLabel : '미발견'}</span>
-        <div class="dex-name">${unlocked ? p.stages[stg] : '???'}</div>
-        <div class="dex-candy">${unlocked ? needTxt : (p.group === 'legend' ? '숙제하면 등장!' : '놀이하면 등장!')}</div>
-      `;
-      slot.querySelector('.dex-art').addEventListener('click', () => {
-        if (unlocked) showPop(p, stg, stg >= 2 ? 'gmax' : (p.group === 'legend' ? 'legend' : 'normal'), p.stages[stg], `총 ${cnt}번 만났어요!`);
-      });
-      if (canEvo1 || canGmax) {
-        const eb = document.createElement('button');
-        eb.className = 'evolve-btn';
-        eb.textContent = canGmax ? '🔥 거다이맥스 진화!' : '✨ 진화하기!';
-        eb.addEventListener('click', () => {
-          const nextStg = stg + 1;
-          localStorage.setItem(`jws_stg_${p.id}`, String(nextStg));
-          render();
-          showPop(
-            p, nextStg,
-            nextStg >= 2 ? 'gmax' : 'legend',
-            nextStg >= 2 ? `🔥 거다이맥스!!` : `✨ 진화 성공!!`,
-            `${p.stages[stg]} → ${p.stages[nextStg]}!`
-          );
-        });
-        slot.appendChild(eb);
+  // Grant Pokemon reward (bonusCandy > 0 for 5km Yellow Egg!)
+  function awardPokemon(group, forcedId = null, bonusCandy = 0) {
+    const pool = forcedId ? POKEMON.filter(m => m.id === forcedId) : POKEMON.filter(m => m.group === group);
+    const mon = pool[Math.floor(Math.random() * pool.length)];
+    const gain = 1 + bonusCandy;
+    const before = getCnt(mon.id);
+    const beforeStg = getStage(before);
+    setNum(`jbd_cnt_${mon.id}`, before + gain);
+    const afterStg = getStage(before + gain);
+    let kicker = group === 'legend' ? '🟣 전설 마스터볼!' : '🔴 몬스터볼!';
+    let note = `${mon.stages[afterStg]} 획득! (사탕 +${gain} → 총 ${before + gain}개)`;
+    if (afterStg > beforeStg) {
+      kicker = afterStg === 2 ? '⚡ 거다이맥스 진화!' : '✨ 진화 성공!';
+      note = `${mon.stages[beforeStg]} → ${mon.stages[afterStg]} 변신! (총 사탕 ${before + gain}개)`;
+    }
+    return { mon, kicker, note, stg: afterStg };
+  }
+
+  // Toggle mission
+  function toggleMission(dayIdx, m) {
+    const dk = getDateKeyForDay(dayIdx);
+    const key = `jbd_done_${dk}_${m.id}`;
+    if (isDone(dk, m.id)) {
+      localStorage.removeItem(key);
+      const picked = localStorage.getItem(`jbd_pick_${dk}_${m.id}`);
+      if (picked) {
+        const cur = getCnt(picked);
+        if (cur > 0) setNum(`jbd_cnt_${picked}`, cur - 1);
+        localStorage.removeItem(`jbd_pick_${dk}_${m.id}`);
       }
-      grid.appendChild(slot);
-    });
-  }
-
-  // Save Status helper
-  function updateSaveLabel() {
-    const el = document.getElementById('save-status-text');
-    if (!el) return;
-    const ts = localStorage.getItem('jws_last_save');
-    el.textContent = ts ? `마지막 저장: ${ts}` : '체크할 때마다 자동 저장돼요';
-  }
-  const origRenderForSave = render;
-  // Save button click handler
-  document.getElementById('save-now-btn').addEventListener('click', () => {
-    const now = new Date();
-    const stamp = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-    try {
-      localStorage.setItem('jws_last_save', stamp);
-      // Mirror snapshot key so nothing gets dropped
-      const snap = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('jws_') && k !== 'jws_snapshot_backup') snap[k] = localStorage.getItem(k);
+      setNum('jbd_xp', Math.max(0, getNum('jbd_xp') - m.xp));
+      setNum('jbd_coin', Math.max(0, getNum('jbd_coin') - m.coin));
+      if (localStorage.getItem(`jbd_daily_bonus_${dk}`) === '1') {
+        localStorage.removeItem(`jbd_daily_bonus_${dk}`);
+        setNum('jbd_coin', Math.max(0, getNum('jbd_coin') - 50));
       }
-      localStorage.setItem('jws_snapshot_backup', JSON.stringify(snap));
-      updateSaveLabel();
-      playChime('normal');
-      showToast(`💾 저장 완료! (${stamp})`);
-    } catch (e) {
-      showToast('저장에 실패했어요. 도감 백업을 써 주세요!');
+      showToast('미션 취소 · 보상도 함께 되돌렸어요');
+      renderAll();
+      return;
     }
-  });
 
-  // Tabs & Filters (3 tabs: Today / Dex / Battle)
-  function switchTab(name) {
-    ['today', 'dex', 'battle'].forEach(t => {
-      document.getElementById(`tab-${t}`).classList.toggle('active', t === name);
-      document.getElementById(`view-${t}`).classList.toggle('hidden', t !== name);
-    });
-    if (name === 'battle') renderBattleTab();
-  }
-  document.getElementById('tab-today').addEventListener('click', () => switchTab('today'));
-  document.getElementById('tab-dex').addEventListener('click', () => switchTab('dex'));
-  document.getElementById('tab-battle').addEventListener('click', () => switchTab('battle'));
-  document.getElementById('go-today-hw-btn').addEventListener('click', () => { selectedDayIdx = getTodayIdx(); render(); switchTab('today'); });
+    localStorage.setItem(key, '1');
+    setNum('jbd_xp', getNum('jbd_xp') + m.xp);
+    setNum('jbd_coin', getNum('jbd_coin') + m.coin);
+    const rw = awardPokemon(m.rewardType);
+    localStorage.setItem(`jbd_pick_${dk}_${m.id}`, rw.mon.id);
+    burstFireworks(70);
 
-  document.querySelectorAll('.flt-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.flt-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      dexFilter = b.dataset.flt;
-      render();
-    });
-  });
-  document.getElementById('toggle-all-btn').addEventListener('click', () => {
-    showAllMissions = !showAllMissions;
-    render();
-  });
-  document.getElementById('sound-btn').addEventListener('click', () => {
-    soundOn = !soundOn;
-    localStorage.setItem('jws_sound', soundOn ? '1' : '0');
-    render();
-    if (soundOn) playChime('normal');
-  });
-
-  // Clock Segmented Switch (20분 타이머 vs 아이폰 스톱워치)
-  document.getElementById('mode-timer-btn').addEventListener('click', () => {
-    document.getElementById('mode-timer-btn').classList.add('active');
-    document.getElementById('mode-sw-btn').classList.remove('active');
-    document.getElementById('panel-timer').classList.remove('hidden');
-    document.getElementById('panel-sw').classList.add('hidden');
-    document.getElementById('timer-status').textContent = '20분 타이머';
-  });
-  document.getElementById('mode-sw-btn').addEventListener('click', () => {
-    document.getElementById('mode-sw-btn').classList.add('active');
-    document.getElementById('mode-timer-btn').classList.remove('active');
-    document.getElementById('panel-sw').classList.remove('hidden');
-    document.getElementById('panel-timer').classList.add('hidden');
-    document.getElementById('timer-status').textContent = '스톱워치';
-  });
-
-  // 20-min Timer (ONLY 20분!)
-  const TIMER_TOTAL = 20 * 60;
-  let remainSec = TIMER_TOTAL, timerId = null;
-  function drawTimer() {
-    document.getElementById('timer-digits').textContent = `${String(Math.floor(remainSec/60)).padStart(2,'0')}:${String(remainSec%60).padStart(2,'0')}`;
-    document.getElementById('timer-bar-fill').style.width = `${(remainSec/TIMER_TOTAL)*100}%`;
-  }
-  function setTimerBtnState(running) {
-    const btn = document.getElementById('timer-toggle');
-    const wrap = document.getElementById('timer-toggle-wrap');
-    btn.textContent = running ? '일시정지' : (remainSec < TIMER_TOTAL && remainSec > 0 ? '재개' : '시작');
-    btn.className = `ios-circle ${running ? 'orange' : 'green'}`;
-    wrap.className = `ios-circle-wrap ${running ? 'orange' : 'green'}`;
-  }
-  function stopTimer() {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    setTimerBtnState(false);
-    document.getElementById('timer-sub').textContent = remainSec === 0 ? '🎉 20분 완료!' : '일시정지됨';
-  }
-  document.getElementById('timer-toggle').addEventListener('click', () => {
-    if (timerId) stopTimer();
-    else {
-      if (remainSec <= 0) remainSec = TIMER_TOTAL;
-      document.getElementById('timer-sub').textContent = '집중 중! 화이팅!';
-      setTimerBtnState(true);
-      timerId = setInterval(() => {
-        remainSec = Math.max(0, remainSec - 1); drawTimer();
-        if (remainSec === 0) {
-          stopTimer();
-          const pool = POKEMON.filter(p => p.group === 'legend');
-          const bonus = pool[Math.floor(Math.random() * pool.length)];
-          const nc = getCount(bonus.id) + 1;
-          localStorage.setItem(`jws_cnt_${bonus.id}`, String(nc));
-          localStorage.setItem('jws_xp', String(getXP() + 20));
-          render();
-          showPop(bonus, getStage(bonus.id), 'legend', `${bonus.stages[getStage(bonus.id)]} 등장!`, '⏰ 20분 집중 성공! 전설 사탕 획득 (+20 XP)');
-        }
-      }, 1000);
+    // Check daily all-clear bonus
+    const list = getMissions(dayIdx);
+    const allDone = list.every(x => isDone(dk, x.id));
+    let extraMsg = '';
+    if (allDone && localStorage.getItem(`jbd_daily_bonus_${dk}`) !== '1') {
+      localStorage.setItem(`jbd_daily_bonus_${dk}`, '1');
+      setNum('jbd_coin', getNum('jbd_coin') + 50);
+      extraMsg = ' · 하루 올클리어 +50🪙!';
     }
-  });
-  document.getElementById('timer-reset').addEventListener('click', () => {
-    stopTimer();
-    remainSec = TIMER_TOTAL;
-    document.getElementById('timer-sub').textContent = '20분 집중 완료 시 전설 사탕 보상!';
-    drawTimer();
-    setTimerBtnState(false);
-  });
 
-  // iPhone Style Stopwatch
-  let swRunning = false, swElapsed = 0, swStart = 0, swTimer = null, swLaps = [];
-  function fmtSW(ms) {
-    const cs = Math.floor(ms / 10) % 100;
-    const sec = Math.floor(ms / 1000) % 60;
-    const min = Math.floor(ms / 60000);
-    return `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
-  }
-  function drawLaps() {
-    const box = document.getElementById('sw-laps');
-    if (swLaps.length === 0) { box.innerHTML = ''; return; }
-    let best = Infinity, worst = -1;
-    if (swLaps.length >= 2) {
-      swLaps.forEach(l => { if (l.delta < best) best = l.delta; if (l.delta > worst) worst = l.delta; });
+    // Check weekly all-clear bonus
+    let wkDone = 0;
+    for (let i = 0; i < 7; i++) {
+      const wdk = getDateKeyForDay(i);
+      const wl = getMissions(i);
+      if (wl.every(x => isDone(wdk, x.id))) wkDone++;
     }
-    box.innerHTML = swLaps.slice().reverse().map(l => {
-      const cls = swLaps.length >= 2 ? (l.delta === best ? 'best' : (l.delta === worst ? 'worst' : '')) : '';
-      return `<div class="ios-lap-row ${cls}"><span>랩 ${l.num}</span><span>${fmtSW(l.delta)}</span></div>`;
-    }).join('');
-  }
-  document.getElementById('sw-toggle').addEventListener('click', () => {
-    const btn = document.getElementById('sw-toggle');
-    const wrap = document.getElementById('sw-toggle-wrap');
-    const lrBtn = document.getElementById('sw-lap-reset');
-    if (swRunning) {
-      swElapsed += Date.now() - swStart;
-      swRunning = false;
-      clearInterval(swTimer); swTimer = null;
-      btn.textContent = '시작'; btn.className = 'ios-circle green'; wrap.className = 'ios-circle-wrap green';
-      lrBtn.textContent = '재설정';
-    } else {
-      swStart = Date.now();
-      swRunning = true;
-      btn.textContent = '중단'; btn.className = 'ios-circle red'; wrap.className = 'ios-circle-wrap red';
-      lrBtn.textContent = '랩';
-      swTimer = setInterval(() => {
-        document.getElementById('sw-digits').textContent = fmtSW(swElapsed + (Date.now() - swStart));
-      }, 33);
+    const wkKey = `jbd_wk_bonus_${getWeekKey()}`;
+    if (wkDone === 7 && localStorage.getItem(wkKey) !== '1') {
+      localStorage.setItem(wkKey, '1');
+      setNum('jbd_coin', getNum('jbd_coin') + 200);
+      extraMsg += ' · 주간 올클리어 +200🪙!!';
     }
-  });
-  document.getElementById('sw-lap-reset').addEventListener('click', () => {
-    if (swRunning) {
-      const total = swElapsed + (Date.now() - swStart);
-      const prev = swLaps.length > 0 ? swLaps[swLaps.length - 1].total : 0;
-      swLaps.push({ num: swLaps.length + 1, total, delta: total - prev });
-      drawLaps();
-    } else {
-      swElapsed = 0; swLaps = [];
-      document.getElementById('sw-digits').textContent = '00:00.00';
-      drawLaps();
-    }
-  });
 
-  // BATTLE MINI-GAME (Unlocks ONLY when today's hw1 AND hw2 are done!)
-  let battleState = {
-    playerId: null, playerHp: 100, playerMax: 100,
-    enemyMon: null, enemyStage: 0, enemyHp: 100, enemyMax: 100,
-    spcCd: 0, over: false
+    showModal(
+      rw.kicker,
+      rw.mon.stages[rw.stg],
+      getMonSvg(rw.mon, rw.stg),
+      `${rw.note} · +${m.xp} XP · +${m.coin}🪙${extraMsg}`
+    );
+    renderAll();
+  }
+
+  // Save button
+  document.getElementById('save-btn').onclick = () => {
+    const t = new Date();
+    const stamp = `${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`;
+    localStorage.setItem('jbd_last_save', stamp);
+    showToast(`💾 오늘 기록 저장 완료! (${stamp})`);
   };
-  const getBattleWins = () => parseInt(localStorage.getItem('jws_battle_wins') || '0', 10) || 0;
 
-  function renderBattleTab() {
-    document.getElementById('battle-wins-pill').textContent = `승리 ${getBattleWins()}회`;
-    const todayDk = getDateKeyForDay(getTodayIdx());
-    const hw1Done = isDone(todayDk, 'hw1');
-    const hw2Done = isDone(todayDk, 'hw2');
-    const unlocked = hw1Done && hw2Done;
+  document.getElementById('toggle-all-btn').onclick = () => {
+    showAllMissions = !showAllMissions;
+    renderQuest();
+  };
 
-    document.getElementById('battle-lock-box').classList.toggle('hidden', unlocked);
-    document.getElementById('battle-play-box').classList.toggle('hidden', !unlocked);
+  // === Render Hero ===
+  function renderHero() {
+    const xp = getNum('jbd_xp');
+    const lv = Math.floor(xp / 100) + 1;
+    const inLv = xp % 100;
+    const coin = getNum('jbd_coin');
+    const owned = getOwnedMons().length;
+    const tIdx = getTodayIdx();
+    const tDk = getDateKeyForDay(tIdx);
+    const tList = getMissions(tIdx);
+    const tDone = tList.filter(x => isDone(tDk, x.id)).length;
 
-    if (!unlocked) {
-      document.getElementById('lock-checks').innerHTML = `
-        <div class="lock-row ${hw1Done ? 'ok' : ''}"><span>숙제 1</span><span>${hw1Done ? '✅ 완료' : '⬜ 미완료'}</span></div>
-        <div class="lock-row ${hw2Done ? 'ok' : ''}"><span>숙제 2</span><span>${hw2Done ? '✅ 완료' : '⬜ 미완료'}</span></div>
-      `;
-      return;
-    }
+    document.getElementById('hero-today-chip').textContent = `${DAYS[tIdx].label}요일 · ${tDk.slice(5)}`;
+    document.getElementById('st-lv').textContent = `Lv.${lv}`;
+    document.getElementById('st-coin').textContent = `🪙 ${coin}`;
+    document.getElementById('st-today').textContent = `${tDone} / ${tList.length}`;
+    document.getElementById('st-dex').textContent = `${owned} / ${POKEMON.length}`;
+    document.getElementById('xp-label').textContent = `경험치 ${xp} XP`;
+    document.getElementById('xp-next').textContent = `다음 레벨까지 ${100 - inLv} XP`;
+    document.getElementById('xp-fill').style.width = `${inLv}%`;
+    document.getElementById('shop-coin').textContent = `🪙 ${coin}`;
+  }
 
-    const owned = POKEMON.filter(p => getCount(p.id) > 0);
-    if (owned.length === 0) {
-      document.getElementById('battle-picker').innerHTML = `<div style="font-size:13px;color:var(--quiet);padding:8px;">아직 모은 포켓몬이 없어요! 미션을 완료해 포켓몬을 먼저 모아 주세요.</div>`;
-      return;
-    }
-    if (!battleState.playerId || !owned.some(p => p.id === battleState.playerId)) {
-      battleState.playerId = owned[0].id;
-    }
-
-    const picker = document.getElementById('battle-picker');
-    picker.innerHTML = '';
-    owned.forEach(p => {
-      const stg = getStage(p.id);
+  // === Render Quest ===
+  function renderQuest() {
+    const bar = document.getElementById('day-bar');
+    const tIdx = getTodayIdx();
+    bar.innerHTML = '';
+    DAYS.forEach((d, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = `pick-chip${p.id === battleState.playerId ? ' active' : ''}`;
-      b.innerHTML = `${getMonSvg(p, stg)}<span>${p.stages[stg]}</span>`;
-      b.addEventListener('click', () => {
-        battleState.playerId = p.id;
-        startBattle();
-      });
-      picker.appendChild(b);
+      b.className = 'day-btn' + (i === selectedDayIdx ? ' active' : '') + (i === tIdx ? ' today' : '');
+      b.textContent = d.label;
+      b.onclick = () => { selectedDayIdx = i; renderQuest(); };
+      bar.appendChild(b);
     });
 
-    if (!battleState.enemyMon) startBattle();
-    else drawArena();
-  }
+    const dk = getDateKeyForDay(selectedDayIdx);
+    const list = getMissions(selectedDayIdx);
+    const doneCnt = list.filter(x => isDone(dk, x.id)).length;
 
-  function startBattle() {
-    const player = POKEMON.find(p => p.id === battleState.playerId);
-    if (!player) return;
-    const pStg = getStage(player.id);
-    const maxP = 90 + pStg * 35 + (player.group === 'legend' ? 25 : 0);
+    // Bonus cards
+    const dailyCard = document.getElementById('daily-bonus-card');
+    const dailyGot = localStorage.getItem(`jbd_daily_bonus_${dk}`) === '1';
+    dailyCard.classList.toggle('done', dailyGot);
+    document.getElementById('daily-bonus-sub').textContent = dailyGot ? '보너스 지급 완료! 최고예요!' : `${doneCnt} / ${list.length} 완료`;
 
-    const rivalPool = POKEMON.filter(p => p.id !== player.id);
-    const enemy = rivalPool[Math.floor(Math.random() * rivalPool.length)];
-    const eStg = Math.min(2, pStg === 2 ? (Math.random() < 0.5 ? 2 : 1) : (Math.random() < 0.35 ? 1 : 0));
-    const maxE = 80 + eStg * 32 + (enemy.group === 'legend' ? 18 : 0);
+    let wkDone = 0;
+    for (let i = 0; i < 7; i++) {
+      const wdk = getDateKeyForDay(i);
+      if (getMissions(i).every(x => isDone(wdk, x.id))) wkDone++;
+    }
+    const wkCard = document.getElementById('weekly-bonus-card');
+    wkCard.classList.toggle('done', wkDone === 7);
+    document.getElementById('weekly-bonus-sub').textContent = `이번 주 7일 중 ${wkDone}일 올클리어`;
 
-    battleState = {
-      playerId: player.id, playerHp: maxP, playerMax: maxP,
-      enemyMon: enemy, enemyStage: eStg, enemyHp: maxE, enemyMax: maxE,
-      spcCd: 0, over: false
-    };
-    document.getElementById('battle-log').textContent = `야생 ${enemy.stages[eStg]}이(가) 나타났다! 기술을 골라 주세요!`;
-    drawArena();
-    // Refresh active chip highlight
-    document.querySelectorAll('.pick-chip').forEach((ch, i) => {
-      const owned = POKEMON.filter(p => getCount(p.id) > 0);
-      ch.classList.toggle('active', owned[i] && owned[i].id === battleState.playerId);
-    });
-  }
-
-  function drawArena() {
-    const p = POKEMON.find(x => x.id === battleState.playerId);
-    const e = battleState.enemyMon;
-    if (!p || !e) return;
-    const pStg = getStage(p.id);
-
-    document.getElementById('player-name').textContent = p.stages[pStg];
-    document.getElementById('player-hp-text').textContent = `${battleState.playerHp}/${battleState.playerMax}`;
-    const pPct = Math.max(0, Math.round((battleState.playerHp / battleState.playerMax) * 100));
-    const pFill = document.getElementById('player-hp-fill');
-    pFill.style.width = `${pPct}%`; pFill.classList.toggle('low', pPct <= 30);
-    document.getElementById('player-sprite').innerHTML = getMonSvg(p, pStg);
-
-    document.getElementById('enemy-name').textContent = e.stages[battleState.enemyStage];
-    document.getElementById('enemy-hp-text').textContent = `${battleState.enemyHp}/${battleState.enemyMax}`;
-    const ePct = Math.max(0, Math.round((battleState.enemyHp / battleState.enemyMax) * 100));
-    const eFill = document.getElementById('enemy-hp-fill');
-    eFill.style.width = `${ePct}%`; eFill.classList.toggle('low', ePct <= 30);
-    document.getElementById('enemy-sprite').innerHTML = getMonSvg(e, battleState.enemyStage);
-
-    document.getElementById('mv-atk').disabled = battleState.over;
-    document.getElementById('mv-def').disabled = battleState.over;
-    document.getElementById('mv-spc').disabled = battleState.over || battleState.spcCd > 0;
-    document.getElementById('spc-cd').textContent = battleState.spcCd > 0 ? `${battleState.spcCd}턴 후 충전` : '강력! (준비됨)';
-  }
-
-  function pulseSprite(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove('hit-shake');
-    void el.offsetWidth;
-    el.classList.add('hit-shake');
-  }
-
-  function playerTurn(move) {
-    if (battleState.over || !battleState.enemyMon) return;
-    const p = POKEMON.find(x => x.id === battleState.playerId);
-    const e = battleState.enemyMon;
-    const pStg = getStage(p.id);
-    const baseBonus = pStg * 8 + (p.group === 'legend' ? 6 : 0);
-    let msg = '';
-    let shield = false;
-
-    if (move === 'atk') {
-      const dmg = 18 + baseBonus + Math.floor(Math.random() * 12);
-      battleState.enemyHp = Math.max(0, battleState.enemyHp - dmg);
-      pulseSprite('enemy-sprite');
-      msg = `${p.stages[pStg]}의 일반 공격! ${dmg} 데미지!`;
-      if (battleState.spcCd > 0) battleState.spcCd--;
-    } else if (move === 'spc') {
-      const dmg = 34 + baseBonus + Math.floor(Math.random() * 16);
-      battleState.enemyHp = Math.max(0, battleState.enemyHp - dmg);
-      battleState.spcCd = 2;
-      pulseSprite('enemy-sprite');
-      msg = `🔥 필살기 작렬! ${dmg} 슈퍼 데미지!`;
+    // Focus card
+    const next = list.find(x => !isDone(dk, x.id));
+    const focusSlot = document.getElementById('focus-slot');
+    if (next) {
+      focusSlot.innerHTML = `
+        <div class="focus-box">
+          <div class="focus-tag">⭐ 지금 할 딱 1가지 · ${next.time}</div>
+          <h3 class="focus-title title-font">${next.title}</h3>
+          <p class="focus-desc">${next.desc} (${next.rewardType === 'legend' ? '🟣 전설 찬스' : '🔴 일반'} · +${next.coin}🪙 · +${next.xp} XP)</p>
+          <button type="button" class="btn-main ${next.rewardType === 'legend' ? 'legend' : ''}" id="focus-do-btn">완료하고 보상 받기!</button>
+        </div>`;
+      document.getElementById('focus-do-btn').onclick = () => toggleMission(selectedDayIdx, next);
     } else {
-      const heal = 18 + pStg * 6;
-      battleState.playerHp = Math.min(battleState.playerMax, battleState.playerHp + heal);
-      shield = true;
-      msg = `🛡️ 방어 태세! HP +${heal} 회복!`;
-      if (battleState.spcCd > 0) battleState.spcCd--;
+      focusSlot.innerHTML = `
+        <div class="focus-box" style="text-align:center;">
+          <div style="font-size:36px;">🎉</div>
+          <h3 class="focus-title title-font">${DAYS[selectedDayIdx].label}요일 퀘스트 올클리어!</h3>
+          <p class="focus-desc">정말 멋져요! 상점이랑 마을에서 모은 코인을 써 보세요.</p>
+        </div>`;
     }
 
-    if (battleState.enemyHp <= 0) {
-      battleState.over = true;
-      const wins = getBattleWins() + 1;
-      localStorage.setItem('jws_battle_wins', String(wins));
-      localStorage.setItem('jws_xp', String(getXP() + 20));
-      document.getElementById('battle-wins-pill').textContent = `승리 ${wins}회`;
-      document.getElementById('battle-log').textContent = `🎉 승리! ${e.stages[battleState.enemyStage]}을(를) 이겼어요! (+20 XP)`;
-      drawArena();
-      render();
-      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 85);
-      playChime('gmax');
+    document.getElementById('mission-heading').textContent = `${DAYS[selectedDayIdx].label}요일 퀘스트 (${doneCnt}/${list.length})`;
+    document.getElementById('toggle-all-btn').textContent = showAllMissions ? '접어두기 ▲' : '전체 미션 보기 ▼';
+    const mListEl = document.getElementById('mission-list');
+    mListEl.classList.toggle('hidden', !showAllMissions);
+    mListEl.innerHTML = '';
+    list.forEach(m => {
+      const done = isDone(dk, m.id);
+      const row = document.createElement('div');
+      row.className = 'mission-item' + (done ? ' done' : '');
+      row.innerHTML = `
+        <div class="check-dot">${done ? '✓' : ''}</div>
+        <div class="m-body">
+          <div class="m-time">${m.time}</div>
+          <div class="m-title">${m.title}</div>
+          <div class="m-desc">${m.desc}</div>
+        </div>
+        <div class="m-reward">
+          <div>${m.rewardType === 'legend' ? '🟣' : '🔴'} +${m.coin}🪙</div>
+          <div style="color:var(--sub); font-size:10.5px;">+${m.xp} XP</div>
+        </div>`;
+      row.onclick = () => toggleMission(selectedDayIdx, m);
+      mListEl.appendChild(row);
+    });
+  }
+
+  // === Render Shop ===
+  function renderShop() {
+    const coin = getNum('jbd_coin');
+    const pGrid = document.getElementById('shop-poke-grid');
+    pGrid.innerHTML = '';
+    SHOP_POKE.forEach(item => {
+      const mon = item.monId ? POKEMON.find(x => x.id === item.monId) : null;
+      const card = document.createElement('div');
+      card.className = 'shop-item';
+      card.innerHTML = `
+        <div class="art">${mon ? mon.baseSvg : item.ico}</div>
+        <div class="s-name">${item.name}</div>
+        <div class="s-desc">${item.desc}</div>
+        <button type="button" class="buy-btn" ${coin < item.price ? 'disabled' : ''}>🪙 ${item.price} 구매</button>`;
+      card.querySelector('button').onclick = () => {
+        if (getNum('jbd_coin') < item.price) return;
+        setNum('jbd_coin', getNum('jbd_coin') - item.price);
+        const rw = awardPokemon(item.group || 'normal', item.monId || null, item.id === 'rand_rare' ? 1 : 0);
+        burstFireworks(95);
+        showModal(rw.kicker, rw.mon.stages[rw.stg], getMonSvg(rw.mon, rw.stg), `${rw.note} 마을에 놀러 왔어요! 🏡`);
+        renderAll();
+      };
+      pGrid.appendChild(card);
+    });
+
+    const prGrid = document.getElementById('shop-prop-grid');
+    prGrid.innerHTML = '';
+    SHOP_PROPS.forEach(prop => {
+      const owned = localStorage.getItem(`jbd_prop_${prop.id}`) === '1';
+      const card = document.createElement('div');
+      card.className = 'shop-item';
+      card.innerHTML = `
+        <div class="art">${prop.ico}</div>
+        <div class="s-name">${prop.name}</div>
+        <div class="s-desc">${prop.desc}</div>
+        <button type="button" class="buy-btn ${owned ? 'owned' : ''}" ${(!owned && coin < prop.price) ? 'disabled' : ''}>${owned ? '보유 중 ✓' : '🪙 ' + prop.price + ' 구매'}</button>`;
+      if (!owned) {
+        card.querySelector('button').onclick = () => {
+          if (getNum('jbd_coin') < prop.price) return;
+          setNum('jbd_coin', getNum('jbd_coin') - prop.price);
+          localStorage.setItem(`jbd_prop_${prop.id}`, '1');
+          burstFireworks(95);
+          showModal('⚔️ 새 장비 장착!', prop.name, `<div style="font-size:68px; margin:12px 0;">${prop.ico}</div>`, `${prop.desc} · 마을에도 전시됐어요!`);
+          renderAll();
+        };
+      }
+      prGrid.appendChild(card);
+    });
+  }
+
+  // === Render Village (walking + drag & drop!) ===
+  let roamTimer = null;
+  function getPos(key, idx, total) {
+    const raw = localStorage.getItem(`jbd_pos_${key}`);
+    if (raw) {
+      const [x, y] = raw.split(',').map(Number);
+      if (isFinite(x) && isFinite(y)) return { x, y };
+    }
+    const cols = Math.min(5, Math.max(2, total));
+    const col = idx % cols, row = Math.floor(idx / cols);
+    return { x: 16 + (col * (68 / Math.max(1, cols - 1 || 1))), y: 38 + (row * 18) % 50 };
+  }
+  function savePos(key, x, y) { localStorage.setItem(`jbd_pos_${key}`, `${x.toFixed(1)},${y.toFixed(1)}`); }
+
+  function renderVillage() {
+    const mons = getOwnedMons();
+    const props = getOwnedProps();
+    document.getElementById('village-count').textContent = `포켓몬 ${mons.length} · 소품 ${props.length}`;
+    const canvas = document.getElementById('village-canvas');
+    canvas.querySelectorAll('.v-entity').forEach(el => el.remove());
+
+    const all = [
+      ...props.map(p => ({ kind: 'prop', key: 'prop_' + p.id, label: p.name, html: `<div class="prop-ico">${p.ico}</div>` })),
+      ...mons.map(m => {
+        const stg = getStage(getCnt(m.id));
+        return { kind: 'mon', key: 'mon_' + m.id, label: m.stages[stg], html: getMonSvg(m, stg) };
+      })
+    ];
+
+    all.forEach((ent, i) => {
+      const pos = getPos(ent.key, i, all.length);
+      const el = document.createElement('div');
+      el.className = 'v-entity';
+      el.dataset.key = ent.key;
+      el.dataset.kind = ent.kind;
+      el.style.left = `${pos.x}%`;
+      el.style.top = `${pos.y}%`;
+      el.innerHTML = `${ent.html}<span class="v-name">${ent.label}</span>`;
+
+      let dragging = false;
+      el.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        el.classList.add('dragging');
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const r = canvas.getBoundingClientRect();
+        const x = Math.min(92, Math.max(8, ((e.clientX - r.left) / r.width) * 100));
+        const y = Math.min(90, Math.max(26, ((e.clientY - r.top) / r.height) * 100));
+        el.style.left = `${x}%`;
+        el.style.top = `${y}%`;
+        savePos(ent.key, x, y);
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('dragging');
+      };
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+      canvas.appendChild(el);
+    });
+  }
+
+  function startRoam() {
+    clearInterval(roamTimer);
+    roamTimer = setInterval(() => {
+      if (!roamOn || document.getElementById('view-village').classList.contains('hidden')) return;
+      document.querySelectorAll('#village-canvas .v-entity[data-kind="mon"]').forEach(el => {
+        if (el.classList.contains('dragging')) return;
+        const curX = parseFloat(el.style.left) || 50;
+        const curY = parseFloat(el.style.top) || 60;
+        const nx = Math.min(90, Math.max(10, curX + (Math.random() - 0.5) * 14));
+        const ny = Math.min(88, Math.max(32, curY + (Math.random() - 0.5) * 10));
+        el.style.left = `${nx}%`;
+        el.style.top = `${ny}%`;
+      });
+    }, 2400);
+  }
+  startRoam();
+
+  document.getElementById('toggle-roam-btn').onclick = (e) => {
+    roamOn = !roamOn;
+    e.target.textContent = roamOn ? '산책 ON' : '산책 OFF';
+  };
+  document.getElementById('reset-pos-btn').onclick = () => {
+    Object.keys(localStorage).filter(k => k.startsWith('jbd_pos_')).forEach(k => localStorage.removeItem(k));
+    renderVillage();
+    showToast('마을 자리를 깔끔하게 정돈했어요!');
+  };
+
+  // === Render Timetable ===
+  function renderTimetable() {
+    const grid = document.getElementById('tt-grid');
+    grid.innerHTML = '';
+    const tIdx = getTodayIdx();
+    DAYS.forEach((d, i) => {
+      const box = document.createElement('div');
+      box.className = 'tt-day' + (i === tIdx ? ' today' : '');
+      const isWk = (i === 5 || i === 6);
+      const studyRows = isWk
+        ? `<div class="tt-row"><span class="tt-time">10:00</span><span>올인원 연산 풀기</span></div>
+           <div class="tt-row"><span class="tt-time">11:00 ~ 11:20</span><span>숙제 1 (${d.hw})</span></div>
+           <div class="tt-row"><span class="tt-time">숙제 1 다음</span><span>숙제 2 → 자유시간 게임!</span></div>
+           <div class="tt-row"><span class="tt-time">21:00</span><span>책 한 권 · 목욕하기</span></div>`
+        : `<div class="tt-row"><span class="tt-time">10:00</span><span>올인원 연산 풀기</span></div>
+           ${(i === 0 || i === 1) ? '<div class="tt-row"><span class="tt-time">10:45 (1/4~)</span><span>EBS 겨울방학생활 (PLUS2)</span></div>' : ''}
+           ${(i === 3) ? '<div class="tt-row"><span class="tt-time">11:00 (1/7~)</span><span>EBS 겨울방학생활 (2TV)</span></div>' : ''}
+           <div class="tt-row"><span class="tt-time">11:00 ~ 11:20</span><span>숙제 1 (${d.hw})</span></div>
+           <div class="tt-row"><span class="tt-time">13:30 ~ 13:45</span><span>${(i === 1 || i === 3) ? '오투 과학 5-1' : '빠작 비문학독해 4단계'}</span></div>
+           <div class="tt-row"><span class="tt-time">19:30 ~ 19:50</span><span>숙제 2 마무리</span></div>
+           <div class="tt-row"><span class="tt-time">21:00</span><span>책 한 권 · 목욕하기</span></div>`;
+      box.innerHTML = `
+        <div class="tt-head"><strong>${d.label}요일 ${i === tIdx ? '· 오늘' : ''}</strong><span class="chip">${d.academy}</span></div>
+        ${studyRows}`;
+      grid.appendChild(box);
+    });
+  }
+
+  // === Render Dex ===
+  function renderDex() {
+    const owned = getOwnedMons().length;
+    document.getElementById('dex-badge').textContent = `${owned} / ${POKEMON.length}`;
+    const grid = document.getElementById('dex-grid');
+    grid.innerHTML = '';
+    POKEMON.filter(m => {
+      if (dexFilter === 'owned') return getCnt(m.id) > 0;
+      if (dexFilter === 'legend') return m.group === 'legend';
+      if (dexFilter === 'normal') return m.group === 'normal';
+      return true;
+    }).forEach(m => {
+      const cnt = getCnt(m.id);
+      const stg = getStage(cnt);
+      const cp = calcCP(m, stg, getBattleBonus().atk);
+      const el = document.createElement('div');
+      el.className = 'dex-card' + (cnt === 0 ? ' locked' : '') + (m.group === 'legend' ? ' legend' : '');
+      el.innerHTML = `
+        <div class="dex-cp">CP ${cp}</div>
+        ${getMonSvg(m, stg)}
+        <div class="dex-name">${cnt > 0 ? m.stages[stg] : m.stages[0]}</div>
+        <div class="dex-hp-line"></div>
+        <div class="dex-meta">${m.group === 'legend' ? '전설' : '일반'} · 사탕 ${cnt}</div>`;
+      grid.appendChild(el);
+    });
+  }
+  document.querySelectorAll('#dex-filters button').forEach(b => {
+    b.onclick = () => { dexFilter = b.dataset.f; renderDex(); };
+  });
+
+  // === Battle (Pokemon GO 3v3 Party + CP + Shields + Charged Move!) ===
+  let myParty = [], foeParty = [], myActive = 0, foeActive = 0;
+  let myShields = 2, foeShields = 2, spGauge = 0, battleBusy = false;
+
+  function calcCP(mon, stg, bonusAtk = 0) {
+    return (mon.group === 'legend' ? 2400 : 1300) + stg * 750 + getCnt(mon.id) * 95 + bonusAtk * 35;
+  }
+
+  function setupBattle() {
+    const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
+    const h1 = isDone(dk, 'hw1'), h2 = isDone(dk, 'hw2');
+    const lock = document.getElementById('battle-lock');
+    const open = document.getElementById('battle-open');
+    document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
+    if (!(h1 && h2)) {
+      lock.classList.remove('hidden'); open.classList.add('hidden');
+      document.getElementById('battle-lock-status').textContent = `숙제 1: ${h1 ? '완료 ✅' : '미완료 ⬜'} · 숙제 2: ${h2 ? '완료 ✅' : '미완료 ⬜'}`;
       return;
     }
-
-    // Enemy counterattack
-    const eBase = 12 + battleState.enemyStage * 6 + (e.group === 'legend' ? 4 : 0);
-    let eDmg = eBase + Math.floor(Math.random() * 10);
-    if (shield) eDmg = Math.max(3, Math.round(eDmg * 0.35));
-    battleState.playerHp = Math.max(0, battleState.playerHp - eDmg);
-    pulseSprite('player-sprite');
-    playChime('normal');
-
-    if (battleState.playerHp <= 0) {
-      battleState.over = true;
-      document.getElementById('battle-log').textContent = `${msg} / 아쉽지만 패배… 다시 도전해 보자!`;
-    } else {
-      document.getElementById('battle-log').textContent = `${msg} / 상대 반격 -${eDmg}`;
-    }
-    drawArena();
+    lock.classList.add('hidden'); open.classList.remove('hidden');
+    renderPartyPicker();
   }
 
-  document.getElementById('mv-atk').addEventListener('click', () => playerTurn('atk'));
-  document.getElementById('mv-spc').addEventListener('click', () => playerTurn('spc'));
-  document.getElementById('mv-def').addEventListener('click', () => playerTurn('def'));
-  document.getElementById('battle-restart-btn').addEventListener('click', startBattle);
-
-  // Backup & Restore helpers
-  function collectBackup() {
-    const data = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('jws_')) data[k] = localStorage.getItem(k);
+  function renderPartyPicker() {
+    const b = getBattleBonus();
+    const owned = getOwnedMons();
+    const pool = owned.length ? owned : [POKEMON[0]];
+    // Fill default 3 slots from owned mons (always refresh stage/CP/maxHp with latest candies & gear!)
+    while (myParty.length < 3) {
+      const m = pool[myParty.length % pool.length];
+      const stg = getStage(getCnt(m.id));
+      myParty.push({ mon: m, stg, maxHp: 100 + b.hp, hp: 100 + b.hp, cp: calcCP(m, stg, b.atk) });
     }
-    return JSON.stringify(data);
+    myParty = myParty.map(p => {
+      const stg = getStage(getCnt(p.mon.id));
+      return { ...p, stg, maxHp: 100 + b.hp, hp: 100 + b.hp, cp: calcCP(p.mon, stg, b.atk) };
+    });
+    const grid = document.getElementById('pgo-party-grid');
+    grid.innerHTML = '';
+    myParty.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = 'pgo-slot active';
+      card.innerHTML = `<div class="cp">CP ${p.cp}</div>${getMonSvg(p.mon, p.stg)}<div class="nm">${p.mon.stages[p.stg]}</div><div style="font-size:10px; color:var(--sub);">탭해서 교체</div>`;
+      card.onclick = () => {
+        if (pool.length <= 1) return showToast('포켓몬을 더 모으면 바꿀 수 있어요!');
+        const curI = pool.findIndex(x => x.id === p.mon.id);
+        const nxt = pool[(curI + 1) % pool.length];
+        const stg = getStage(getCnt(nxt.id));
+        myParty[idx] = { mon: nxt, stg, maxHp: 100 + b.hp, hp: 100 + b.hp, cp: calcCP(nxt, stg, b.atk) };
+        renderPartyPicker();
+      };
+      grid.appendChild(card);
+    });
   }
-  function applyBackupText(raw) {
-    try {
-      const parsed = JSON.parse((raw || '').trim());
-      if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
-      const keys = Object.keys(parsed).filter(k => k.startsWith('jws_'));
-      if (keys.length === 0) { showToast('복원할 기록이 없어요'); return; }
-      const oldKeys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith('jws_')) oldKeys.push(k);
+
+  function startPgoBattle() {
+    const b = getBattleBonus();
+    myParty = myParty.map(p => ({ ...p, maxHp: 100 + b.hp, hp: 100 + b.hp, cp: calcCP(p.mon, p.stg, b.atk) }));
+    foeParty = [];
+    for (let i = 0; i < 3; i++) {
+      const m = POKEMON[Math.floor(Math.random() * POKEMON.length)];
+      foeParty.push({ mon: m, stg: 0, maxHp: 95, hp: 95, cp: calcCP(m, 0, 0) - 200 });
+    }
+    myActive = 0; foeActive = 0; myShields = 2; foeShields = 2; spGauge = 0; battleBusy = false;
+    document.getElementById('pgo-picker').classList.add('hidden');
+    document.getElementById('pgo-arena-wrap').classList.remove('hidden');
+    const go = document.getElementById('pgo-go-banner');
+    go.classList.remove('show'); void go.offsetWidth; go.classList.add('show');
+    document.getElementById('b-log').textContent = `상대가 ${foeParty[0].mon.stages[0]}을(를) 내보냈다!`;
+    drawBattle();
+  }
+
+  function renderDots(containerId, party, shields) {
+    const balls = party.map(p => `<span class="pgo-ball-dot ${p.hp <= 0 ? 'off' : ''}"></span>`).join('');
+    const sh = [0, 1].map(i => `<span class="pgo-shield-dot ${i >= shields ? 'off' : ''}">🛡️</span>`).join('');
+    document.getElementById(containerId).innerHTML = `${balls}<span style="margin-left:4px;">${sh}</span>`;
+  }
+
+  function drawBattle() {
+    const my = myParty[myActive], foe = foeParty[foeActive];
+    if (!my || !foe) return;
+    document.getElementById('b-my-svg').innerHTML = getMonSvg(my.mon, my.stg);
+    document.getElementById('b-my-name').textContent = my.mon.stages[my.stg];
+    document.getElementById('b-my-cp').textContent = `CP ${my.cp}`;
+    document.getElementById('b-my-hp').style.width = `${Math.max(0, (my.hp / my.maxHp) * 100)}%`;
+    document.getElementById('b-my-hp-txt').textContent = `${Math.max(0, my.hp)} / ${my.maxHp}`;
+
+    document.getElementById('b-foe-svg').innerHTML = foe.mon.baseSvg;
+    document.getElementById('b-foe-name').textContent = foe.mon.stages[0];
+    document.getElementById('b-foe-cp').textContent = `CP ${foe.cp}`;
+    document.getElementById('b-foe-hp').style.width = `${Math.max(0, (foe.hp / foe.maxHp) * 100)}%`;
+    document.getElementById('b-foe-hp-txt').textContent = `${Math.max(0, foe.hp)} / ${foe.maxHp}`;
+
+    renderDots('b-my-dots', myParty, myShields);
+    renderDots('b-foe-dots', foeParty, foeShields);
+
+    const spBtn = document.getElementById('mv-sp');
+    spBtn.classList.toggle('ready', spGauge >= 100);
+    document.getElementById('sp-gauge-txt').textContent = `${Math.min(100, spGauge)}%`;
+    document.getElementById('mv-def').disabled = myShields <= 0;
+
+    const swCol = document.getElementById('pgo-switch-col');
+    swCol.innerHTML = '';
+    myParty.forEach((p, idx) => {
+      if (idx === myActive) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pgo-sw-btn';
+      b.disabled = p.hp <= 0 || battleBusy;
+      b.textContent = `${p.mon.stages[p.stg].slice(0,4)} · ${p.hp > 0 ? '교체' : '기절'}`;
+      b.onclick = () => { myActive = idx; showToast(`${p.mon.stages[p.stg]} 출동!`); drawBattle(); };
+      swCol.appendChild(b);
+    });
+  }
+
+  function playAnim(elId, cls, dur = 450) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), dur);
+  }
+  function popDmg(containerId, text, kind = 'hit') {
+    const parent = document.getElementById(containerId)?.parentElement;
+    if (!parent) return;
+    const d = document.createElement('div');
+    d.className = `dmg-pop ${kind}`; d.textContent = text;
+    parent.appendChild(d);
+    setTimeout(() => d.remove(), 900);
+  }
+
+  function turn(kind) {
+    if (battleBusy) return;
+    const my = myParty[myActive], foe = foeParty[foeActive];
+    if (!my || !foe || my.hp <= 0) return;
+    if (kind === 'sp' && spGauge < 100) return showToast('일반 공격으로 필살기 게이지를 100% 채워 주세요!');
+    if (kind === 'def' && myShields <= 0) return;
+    battleBusy = true;
+    const b = getBattleBonus();
+    let msg = '';
+    let shieldActive = false;
+
+    if (kind === 'atk') {
+      const dmg = 22 + b.atk + Math.floor(Math.random() * 10);
+      foe.hp = Math.max(0, foe.hp - dmg);
+      spGauge = Math.min(100, spGauge + 35);
+      msg = `일반 공격! -${dmg} (게이지 +35%)`;
+      playAnim('b-my-svg', 'anim-lunge-r', 360);
+      setTimeout(() => { playAnim('b-foe-svg', 'anim-hit', 420); popDmg('b-foe-svg', `-${dmg}`, 'hit'); drawBattle(); }, 160);
+    } else if (kind === 'sp') {
+      spGauge = 0;
+      const blocked = foeShields > 0 && Math.random() < 0.35;
+      if (blocked) {
+        foeShields--;
+        msg = '상대가 실드로 필살기를 막았다!!';
+        playAnim('b-my-svg', 'anim-lunge-r', 360);
+        setTimeout(() => { playAnim('b-foe-svg', 'anim-shield', 500); popDmg('b-foe-svg', '막음!', 'heal'); drawBattle(); }, 160);
+      } else {
+        const dmg = 42 + b.sp + Math.floor(Math.random() * 14);
+        foe.hp = Math.max(0, foe.hp - dmg);
+        msg = `⚡ 필살기 작렬!! -${dmg}`;
+        playAnim('b-my-svg', 'anim-lunge-r', 360);
+        burstFireworks(48);
+        setTimeout(() => { playAnim('b-foe-svg', 'anim-hit', 460); popDmg('b-foe-svg', `⚡-${dmg}!`, 'sp'); drawBattle(); }, 160);
       }
-      oldKeys.forEach(k => localStorage.removeItem(k));
-      keys.forEach(k => localStorage.setItem(k, String(parsed[k])));
-      render();
-      updateSaveLabel();
-      showToast(`복원 완료! (${keys.length}개 기록)`);
-      document.getElementById('bk-restore-panel').classList.remove('open');
-      document.getElementById('bk-textarea').value = '';
-    } catch (e) {
-      showToast('백업 코드를 다시 확인해 주세요');
+    } else if (kind === 'def') {
+      myShields--; shieldActive = true;
+      msg = '🛡️ 실드 전개! 상대 공격 완벽 방어!';
+      playAnim('b-my-svg', 'anim-shield', 550);
+      popDmg('b-my-svg', '실드!', 'heal');
+      drawBattle();
     }
-  }
-  document.getElementById('bk-copy-btn').addEventListener('click', () => {
-    const text = collectBackup();
-    const panel = document.getElementById('bk-restore-panel');
-    const ta = document.getElementById('bk-textarea');
-    panel.classList.add('open');
-    ta.value = text;
-    ta.focus();
-    ta.select();
-    showToast('위 코드를 길게 눌러 복사하세요!');
-  });
-  document.getElementById('bk-dl-btn').addEventListener('click', () => {
-    const text = collectBackup();
-    const d = new Date();
-    const fname = `jeongbin-pokemon-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-    const blob = new Blob([text], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = fname;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
-    showToast('백업 파일 저장 완료!');
-  });
-  document.getElementById('bk-open-restore').addEventListener('click', () => {
-    document.getElementById('bk-restore-panel').classList.toggle('open');
-  });
-  document.getElementById('bk-apply-btn').addEventListener('click', () => {
-    applyBackupText(document.getElementById('bk-textarea').value);
-  });
-  document.getElementById('bk-file-input').addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => applyBackupText(String(reader.result || ''));
-    reader.readAsText(f);
-    e.target.value = '';
-  });
+    document.getElementById('b-log').textContent = msg;
 
-  render(); drawTimer(); updateSaveLabel();
+    setTimeout(() => {
+      if (foe.hp <= 0) {
+        const nextFoe = foeParty.findIndex(p => p.hp > 0);
+        if (nextFoe === -1) {
+          setNum('jbd_battle_wins', getNum('jbd_battle_wins') + 1);
+          setNum('jbd_xp', getNum('jbd_xp') + 25);
+          setNum('jbd_coin', getNum('jbd_coin') + 20);
+          burstFireworks(95);
+          document.getElementById('b-log').textContent = `🏆 3:3 완전 승리! +25 XP · +20🪙 획득!`;
+          document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
+          renderHero();
+          battleBusy = false;
+          return;
+        }
+        foeActive = nextFoe;
+        document.getElementById('b-log').textContent = `상대가 ${foeParty[foeActive].mon.stages[0]}을(를) 내보냈다!`;
+        drawBattle();
+        battleBusy = false;
+        return;
+      }
+
+      // Enemy counter-attack
+      const rawFd = 14 + Math.floor(Math.random() * 10);
+      const fd = shieldActive ? 0 : Math.max(2, rawFd - b.def);
+      my.hp = Math.max(0, my.hp - fd);
+      playAnim('b-foe-svg', 'anim-lunge-l', 360);
+      setTimeout(() => {
+        if (shieldActive) {
+          playAnim('b-my-svg', 'anim-shield', 420);
+          popDmg('b-my-svg', '0!', 'heal');
+        } else {
+          playAnim('b-my-svg', 'anim-hit', 420);
+          popDmg('b-my-svg', `-${fd}`, 'hit');
+        }
+        if (my.hp <= 0) {
+          const nextMy = myParty.findIndex(p => p.hp > 0);
+          if (nextMy === -1) {
+            document.getElementById('b-log').textContent = '아쉽다! 다시 도전해 보세요!';
+          } else {
+            myActive = nextMy;
+            document.getElementById('b-log').textContent = `${my.mon.stages[my.stg]} 기절! ${myParty[myActive].mon.stages[myParty[myActive].stg]} 출동!`;
+          }
+        }
+        drawBattle();
+        battleBusy = false;
+      }, 160);
+    }, 620);
+  }
+
+  document.getElementById('pgo-start-btn').onclick = startPgoBattle;
+  document.getElementById('b-back-party').onclick = () => {
+    document.getElementById('pgo-arena-wrap').classList.add('hidden');
+    document.getElementById('pgo-picker').classList.remove('hidden');
+    renderPartyPicker();
+  };
+  document.getElementById('mv-atk').onclick = () => turn('atk');
+  document.getElementById('mv-sp').onclick = () => turn('sp');
+  document.getElementById('mv-def').onclick = () => turn('def');
+  document.getElementById('b-new-btn').onclick = startPgoBattle;
+  document.getElementById('go-quest-btn').onclick = () => switchTab('quest');
+
+  // === iOS Clock (20min Timer + Stopwatch) ===
+  let tSec = 1200, tInt = null;
+  function updTimer() {
+    document.getElementById('timer-disp').textContent = `${String(Math.floor(tSec/60)).padStart(2,'0')}:${String(tSec%60).padStart(2,'0')}`;
+  }
+  document.getElementById('timer-start').onclick = (e) => {
+    if (tInt) { clearInterval(tInt); tInt = null; e.target.textContent = '시작'; e.target.className = 'ios-circle ios-green'; return; }
+    e.target.textContent = '정지'; e.target.className = 'ios-circle ios-orange';
+    tInt = setInterval(() => {
+      if (tSec > 0) { tSec--; updTimer(); }
+      else { clearInterval(tInt); tInt = null; e.target.textContent = '시작'; e.target.className = 'ios-circle ios-green'; burstFireworks(60); showToast('⏰ 20분 공부 완료! 최고예요!'); }
+    }, 1000);
+  };
+  document.getElementById('timer-reset').onclick = () => {
+    clearInterval(tInt); tInt = null; tSec = 1200; updTimer();
+    const b = document.getElementById('timer-start'); b.textContent = '시작'; b.className = 'ios-circle ios-green';
+  };
+
+  let swMs = 0, swInt = null, swStartTs = 0, laps = [];
+  const fmtSw = (ms) => {
+    const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), c = Math.floor((ms % 1000) / 10);
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(c).padStart(2,'0')}`;
+  };
+  document.getElementById('sw-start').onclick = (e) => {
+    if (swInt) { clearInterval(swInt); swInt = null; swMs = Date.now() - swStartTs; e.target.textContent = '시작'; e.target.className = 'ios-circle ios-green'; document.getElementById('sw-lap').textContent = '재설정'; return; }
+    swStartTs = Date.now() - swMs;
+    e.target.textContent = '중단'; e.target.className = 'ios-circle ios-red'; document.getElementById('sw-lap').textContent = '랩';
+    swInt = setInterval(() => { document.getElementById('sw-disp').textContent = fmtSw(Date.now() - swStartTs); }, 31);
+  };
+  document.getElementById('sw-lap').onclick = () => {
+    if (!swInt) { swMs = 0; laps = []; document.getElementById('sw-disp').textContent = '00:00.00'; document.getElementById('lap-list').innerHTML = ''; return; }
+    laps.unshift(Date.now() - swStartTs);
+    document.getElementById('lap-list').innerHTML = laps.map((v, i) => `<div class="lap-row"><span>랩 ${laps.length - i}</span><span>${fmtSw(v)}</span></div>`).join('');
+  };
+  document.getElementById('seg-timer').onclick = () => {
+    document.getElementById('seg-timer').classList.add('active'); document.getElementById('seg-sw').classList.remove('active');
+    document.getElementById('panel-timer').classList.remove('hidden'); document.getElementById('panel-sw').classList.add('hidden');
+  };
+  document.getElementById('seg-sw').onclick = () => {
+    document.getElementById('seg-sw').classList.add('active'); document.getElementById('seg-timer').classList.remove('active');
+    document.getElementById('panel-sw').classList.remove('hidden'); document.getElementById('panel-timer').classList.add('hidden');
+  };
+
+  // === Tab Switching ===
+  const tabIds = ['quest','shop','village','timetable','dex','battle'];
+  function switchTab(name) {
+    tabIds.forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== name));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    if (name === 'village') renderVillage();
+    if (name === 'battle') setupBattle();
+    if (name === 'shop') renderShop();
+    if (name === 'dex') renderDex();
+    if (name === 'timetable') renderTimetable();
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  // === Stamp Board (도장판 · 주간 용돈 적립 · 월간 원하는 거 1개) ===
+  const MINI_STAMP_SVG = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#FFF" stroke="#16231D" stroke-width="4"/><path d="M4 32 A28 28 0 0 1 60 32 Z" fill="#FF4B3A" stroke="#16231D" stroke-width="4"/><rect x="4" y="29" width="56" height="6" fill="#16231D"/><circle cx="32" cy="32" r="8" fill="#FFF" stroke="#16231D" stroke-width="4"/></svg>`;
+
+  function dayHasAnyDone(dk, dayIdx) {
+    return getMissions(dayIdx).some(x => isDone(dk, x.id));
+  }
+  function dayIsAllDone(dk, dayIdx) {
+    const list = getMissions(dayIdx);
+    return list.length > 0 && list.every(x => isDone(dk, x.id));
+  }
+  function getDayIdxFromDate(d) {
+    const w = d.getDay();
+    return w === 0 ? 6 : w - 1;
+  }
+  function fmtDk(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function renderStampBoard() {
+    const now = new Date();
+    const tIdx = getTodayIdx();
+    const tDk = getDateKeyForDay(tIdx);
+
+    // Streak (consecutive days up to today with >=1 mission done)
+    let streak = 0;
+    for (let back = 0; back < 365; back++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+      const dk = fmtDk(d);
+      if (dayHasAnyDone(dk, getDayIdxFromDate(d))) streak++;
+      else break;
+    }
+    document.getElementById('stamp-streak').textContent = `🔥 ${streak}일 연속`;
+
+    // Weekly 7 stamp circles
+    const row = document.getElementById('stamp-week-row');
+    row.innerHTML = '';
+    let wkAll = 0;
+    for (let i = 0; i < 7; i++) {
+      const wdk = getDateKeyForDay(i);
+      const any = dayHasAnyDone(wdk, i);
+      const all = dayIsAllDone(wdk, i);
+      if (all) wkAll++;
+      const slot = document.createElement('div');
+      slot.className = 'stamp-slot';
+      slot.innerHTML = `
+        <span class="stamp-day-lbl">${DAYS[i].label}</span>
+        <div class="stamp-circle ${any ? 'stamped' : ''}">${all ? MINI_STAMP_SVG : (any ? '⚡' : '')}</div>`;
+      row.appendChild(slot);
+    }
+
+    // Monthly counts
+    const year = now.getFullYear(), month = now.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let mStamped = 0, mAll = 0;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(year, month, day);
+      const dk = fmtDk(d);
+      const di = getDayIdxFromDate(d);
+      if (dayHasAnyDone(dk, di)) mStamped++;
+      if (dayIsAllDone(dk, di)) mAll++;
+    }
+    const todayStamped = dayHasAnyDone(tDk, tIdx);
+    document.getElementById('stamp-month-meta').textContent = `이번 달 ${mStamped}개${todayStamped ? ' · 오늘 ✓' : ''}`;
+
+    const wkSpan = document.getElementById('goal-week-txt');
+    wkSpan.classList.toggle('done', wkAll === 7);
+    wkSpan.textContent = wkAll === 7 ? '🎉 주간 완료! 용돈 적립!' : `💰 주간 ${wkAll}/7 → 용돈 적립`;
+
+    const moSpan = document.getElementById('goal-month-txt');
+    moSpan.classList.toggle('done', mAll === daysInMonth);
+    moSpan.textContent = mAll === daysInMonth ? '🎉 월간 완료! 원하는 거 1개!' : `🎁 월간 ${mAll}/${daysInMonth} → 원하는 거 1개`;
+  }
+
+  function openStampCalendar() {
+    const now = new Date();
+    const year = now.getFullYear(), month = now.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDow = new Date(year, month, 1).getDay();
+    const leadEmpty = firstDow === 0 ? 6 : firstDow - 1;
+    const tDk = getDateKeyForDay(getTodayIdx());
+
+    document.getElementById('cal-modal-title').textContent = `${year}년 ${month + 1}월 도장판`;
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = DAYS.map(d => `<div class="cal-hdr">${d.label}</div>`).join('');
+    for (let e = 0; e < leadEmpty; e++) {
+      grid.innerHTML += `<div class="cal-cell empty"></div>`;
+    }
+    let mStamped = 0, mAll = 0;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(year, month, day);
+      const dk = fmtDk(d);
+      const di = getDayIdxFromDate(d);
+      const any = dayHasAnyDone(dk, di);
+      const all = dayIsAllDone(dk, di);
+      if (any) mStamped++;
+      if (all) mAll++;
+      grid.innerHTML += `<div class="cal-cell ${any ? 'stamped' : ''} ${dk === tDk ? 'today' : ''}"><span>${day}</span><span class="c-dot">${all ? '⭐' : (any ? '🔴' : '')}</span></div>`;
+    }
+    document.getElementById('cal-modal-summary').textContent = `도장 ${mStamped}일 · 올클리어 ${mAll} / ${daysInMonth}일 (🔴 일부 완료 · ⭐ 올클리어)`;
+    document.getElementById('cal-modal-bg').classList.remove('hidden');
+  }
+  document.getElementById('open-stamp-cal-btn').onclick = openStampCalendar;
+  document.getElementById('cal-modal-close').onclick = () => document.getElementById('cal-modal-bg').classList.add('hidden');
+
+  function renderAll() {
+    renderHero();
+    renderStampBoard();
+    renderQuest();
+    renderShop();
+    renderVillage();
+    renderTimetable();
+    renderDex();
+    setupBattle();
+  }
+  renderAll();
 })();
 </script>
 </body>
