@@ -2229,16 +2229,16 @@
           sfx('win');
           document.getElementById('b-log').textContent = `🏆 3:3 승리! 기본 +10 XP · +5🪙! 아래 버튼을 3초간 연타하세요!`;
           document.getElementById('battle-wins-chip').textContent = `오늘 ${Math.min(dayWins, limit)}/${limit}승 · 누적 ${getNum('jbd_battle_wins')}승`;
+          battleBusy = false;
           drawBattle();
           renderHero();
           startRushBonus();
-          battleBusy = false;
           return;
         }
         foeActive = nextFoe;
         document.getElementById('b-log').textContent = `상대가 ${foeParty[foeActive].mon.stages[0]}을(를) 내보냈다!`;
-        drawBattle();
         battleBusy = false;
+        drawBattle();
         return;
       }
 
@@ -2266,8 +2266,8 @@
             document.getElementById('b-log').textContent = `${my.mon.stages[my.stg]} 기절! ${myParty[myActive].mon.stages[myParty[myActive].stg]} 출동!`;
           }
         }
-        drawBattle();
         battleBusy = false;
+        drawBattle();
       }, 160);
     }, 620);
   }
