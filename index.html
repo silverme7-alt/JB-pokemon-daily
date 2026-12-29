@@ -705,7 +705,7 @@
                 <span id="rush-timer">3.0초</span>
               </div>
               <button type="button" class="rush-btn" id="rush-btn">⚡ 연타! +1🪙</button>
-              <div id="rush-count" style="font-size:12.5px; font-weight:800; color:#78350F; margin-top:7px;">연타 보너스: 0 / 10🪙</div>
+              <div id="rush-count" style="font-size:12.5px; font-weight:800; color:#78350F; margin-top:7px;">연타 보너스: 0 / 5🪙</div>
             </div>
             <div class="pgo-controls">
               <div style="flex:1;">
@@ -766,7 +766,7 @@
     <div class="cheer-bubble title-font">오늘도 성공! 최고야 정빈!</div>
     <div class="cheer-poke" id="cheer-poke-art"></div>
     <h3 class="title-font" style="margin:4px 0 6px; font-size:22px; color:#92400E;">🎉 오늘 미션 올클리어!</h3>
-    <p id="cheer-sub" style="font-size:13.5px; font-weight:700; color:#334155; margin:0 0 14px;">하루 올클리어 +50🪙 · 추가 배틀 +5승 오픈! ⚔️</p>
+    <p id="cheer-sub" style="font-size:13.5px; font-weight:700; color:#334155; margin:0 0 14px;">하루 올클리어 +50🪙 · 오늘 배틀 20승 모두 오픈! ⚔️</p>
     <button type="button" class="btn-main" id="cheer-close">신난다! 확인 🎉</button>
   </div>
 </div>
@@ -1602,7 +1602,7 @@
     if (allDone && localStorage.getItem(`jbd_daily_bonus_${dk}`) !== '1') {
       localStorage.setItem(`jbd_daily_bonus_${dk}`, '1');
       setNum('jbd_coin', getNum('jbd_coin') + 50);
-      extraMsg = ' · 하루 올클리어 +50🪙 · 추가 배틀 +5승 오픈!';
+      extraMsg = ' · 하루 올클리어 +50🪙!';
       pendingCheer = true;
     }
 
@@ -1955,12 +1955,12 @@
   }
 
   function getDailyBattleWins(dk) { return getNum(`jbd_battle_wins_${dk}`); }
-  function isTodayAllCleared(dk, dayIdx) {
-    const list = getMissions(dayIdx);
-    return list.length > 0 && list.every(x => isDone(dk, x.id));
-  }
-  function getDailyBattleLimit(dk, dayIdx) {
-    return isTodayAllCleared(dk, dayIdx) ? 10 : 5;
+  function getDailyBattleLimit(dk) {
+    let lim = 0;
+    if (isDone(dk, 'brush')) lim += 2;
+    if (isDone(dk, 'calc')) lim += 3;
+    if (isDone(dk, 'hw1') && isDone(dk, 'hw2')) lim += 15;
+    return lim;
   }
 
   let rushTimerInt = null, rushActive = false, rushCoins = 0, rushEndAt = 0;
@@ -1986,7 +1986,7 @@
     btn.textContent = '⚡ 연타! +1🪙';
     labelEl.textContent = '⚡ 3초 연타 보너스!';
     timerEl.textContent = '3.0초';
-    countEl.textContent = '연타 보너스: 0 / 10🪙';
+    countEl.textContent = '연타 보너스: 0 / 5🪙';
 
     const finishRush = () => {
       if (!rushActive) return;
@@ -1995,19 +1995,19 @@
       btn.disabled = true;
       btn.textContent = `완료! +${rushCoins}🪙`;
       timerEl.textContent = '0.0초';
-      labelEl.textContent = rushCoins >= 10 ? '🔥 연타 보너스 MAX 달성!' : '⏰ 연타 보너스 종료!';
-      countEl.textContent = `총 획득: 기본 +10🪙 + 연타 +${rushCoins}🪙 = +${10 + rushCoins}🪙`;
+      labelEl.textContent = rushCoins >= 5 ? '🔥 연타 보너스 MAX 달성!' : '⏰ 연타 보너스 종료!';
+      countEl.textContent = `총 획득: 기본 +5🪙 + 연타 +${rushCoins}🪙 = +${5 + rushCoins}🪙`;
     };
 
     btn.onclick = () => {
-      if (!rushActive || rushCoins >= 10) return;
+      if (!rushActive || rushCoins >= 5) return;
       rushCoins++;
       setNum('jbd_coin', getNum('jbd_coin') + 1);
       sfx('coin', rushCoins);
       burstFireworks(18);
-      countEl.textContent = `연타 보너스: ${rushCoins} / 10🪙`;
+      countEl.textContent = `연타 보너스: ${rushCoins} / 5🪙`;
       renderHero();
-      if (rushCoins >= 10) finishRush();
+      if (rushCoins >= 5) finishRush();
     };
 
     rushTimerInt = setInterval(() => {
@@ -2020,9 +2020,10 @@
   function setupBattle() {
     cleanupRush();
     const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
-    const h1 = isDone(dk, 'hw1'), h2 = isDone(dk, 'hw2');
-    const allCleared = isTodayAllCleared(dk, tIdx);
-    const limit = getDailyBattleLimit(dk, tIdx);
+    const brushDone = isDone(dk, 'brush');
+    const calcDone = isDone(dk, 'calc');
+    const hwDone = isDone(dk, 'hw1') && isDone(dk, 'hw2');
+    const limit = getDailyBattleLimit(dk);
     const wins = getDailyBattleWins(dk);
     const lock = document.getElementById('battle-lock');
     const lockIco = document.getElementById('battle-lock-ico');
@@ -2030,22 +2031,23 @@
     const lockStatus = document.getElementById('battle-lock-status');
     const open = document.getElementById('battle-open');
     document.getElementById('battle-wins-chip').textContent = `오늘 ${Math.min(wins, limit)}/${limit}승 · 누적 ${getNum('jbd_battle_wins')}승`;
-    if (!(h1 && h2)) {
+    const statusLine = `양치(+2): ${brushDone ? '✅' : '⬜'} · 연산(+3): ${calcDone ? '✅' : '⬜'} · 숙제1·2(+15): ${hwDone ? '✅' : '⬜'}`;
+    if (limit === 0) {
       lock.classList.remove('hidden'); open.classList.add('hidden');
       lockIco.textContent = '🔒';
-      lockTitle.textContent = '오늘 숙제 1 · 숙제 2를 끝내면 열려요!';
-      lockStatus.textContent = `숙제 1: ${h1 ? '완료 ✅' : '미완료 ⬜'} · 숙제 2: ${h2 ? '완료 ✅' : '미완료 ⬜'}`;
+      lockTitle.textContent = '아침 양치 · 연산을 끝내면 배틀이 열려요!';
+      lockStatus.textContent = statusLine;
       return;
     }
     if (wins >= limit) {
       lock.classList.remove('hidden'); open.classList.add('hidden');
-      if (!allCleared) {
+      if (limit < 20) {
         lockIco.textContent = '⭐';
-        lockTitle.textContent = '오늘 기본 배틀 5승 완료!';
-        lockStatus.textContent = '오늘 미션을 모두 올클리어하면 추가 배틀 +5승이 바로 열려요!';
+        lockTitle.textContent = `열린 배틀 ${limit}승 완료!`;
+        lockStatus.textContent = `남은 미션을 끝내면 배틀이 더 열려요! (${statusLine})`;
       } else {
         lockIco.textContent = '💤';
-        lockTitle.textContent = '오늘 배틀 10승 끝! 내일 다시 열려요!';
+        lockTitle.textContent = '오늘 배틀 20승 끝! 내일 다시 열려요!';
         lockStatus.textContent = '포켓몬들이 푹 쉬러 갔어요. 내일 또 멋진 대결을 펼쳐요!';
       }
       return;
@@ -2217,15 +2219,15 @@
           if (battleOver) return;
           battleOver = true;
           const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
-          const limit = getDailyBattleLimit(dk, tIdx);
+          const limit = getDailyBattleLimit(dk);
           const dayWins = getDailyBattleWins(dk) + 1;
           setNum('jbd_battle_wins', getNum('jbd_battle_wins') + 1);
           setNum(`jbd_battle_wins_${dk}`, dayWins);
-          setNum('jbd_xp', getNum('jbd_xp') + 20);
-          setNum('jbd_coin', getNum('jbd_coin') + 10);
+          setNum('jbd_xp', getNum('jbd_xp') + 10);
+          setNum('jbd_coin', getNum('jbd_coin') + 5);
           burstFireworks(85);
           sfx('win');
-          document.getElementById('b-log').textContent = `🏆 3:3 승리! 기본 +20 XP · +10🪙! 아래 버튼을 3초간 연타하세요!`;
+          document.getElementById('b-log').textContent = `🏆 3:3 승리! 기본 +10 XP · +5🪙! 아래 버튼을 3초간 연타하세요!`;
           document.getElementById('battle-wins-chip').textContent = `오늘 ${Math.min(dayWins, limit)}/${limit}승 · 누적 ${getNum('jbd_battle_wins')}승`;
           drawBattle();
           renderHero();
@@ -2271,8 +2273,8 @@
   }
 
   document.getElementById('pgo-start-btn').onclick = () => {
-    const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
-    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk, tIdx)) { setupBattle(); return; }
+    const dk = getDateKeyForDay(getTodayIdx());
+    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk)) { setupBattle(); return; }
     cleanupRush();
     startPgoBattle();
   };
@@ -2284,8 +2286,8 @@
   document.getElementById('mv-sp').onclick = () => turn('sp');
   document.getElementById('mv-def').onclick = () => turn('def');
   document.getElementById('b-new-btn').onclick = () => {
-    const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
-    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk, tIdx)) { setupBattle(); return; }
+    const dk = getDateKeyForDay(getTodayIdx());
+    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk)) { setupBattle(); return; }
     cleanupRush();
     startPgoBattle();
   };
