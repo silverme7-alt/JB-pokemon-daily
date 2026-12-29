@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>v4 preview seed (임시)</title></head>
+<body style="font-family:sans-serif;padding:20px;">
+<p id="msg">테스트 저장값을 준비하는 중…</p>
+<script>
+  // v4 검증 전용 임시 시드 페이지 (검증 후 삭제됨)
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('reset') === '1') {
+      Object.keys(localStorage).filter(function (k) { return k.indexOf('jbd_') === 0 || k.indexOf('jws_') === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+    }
+    q.forEach(function (v, k) {
+      if (k === 'reset' || k === 'to') return;
+      localStorage.setItem(k, v);
+    });
+    var to = q.get('to') || 'index.html';
+    document.getElementById('msg').textContent = '완료! 이동 중…';
+    location.replace(to);
+  } catch (e) {
+    document.getElementById('msg').textContent = 'ERR: ' + e;
+  }
+</script>
+</body>
+</html>
