@@ -3532,6 +3532,7 @@
     closeBtn.classList.add('hidden');
     closeBtn.onclick = closePackModal;
     const stage = document.getElementById('pack-stage');
+    stage.style.display = '';
     stage.innerHTML = `
       <div class="pack-wrap" id="pack-wrap">
         <div class="pack-half pk-top"><div class="pack-art">${packSvg(theme)}</div></div>
@@ -3590,7 +3591,7 @@
     if (!packState) return;
     const rw = packState.rw, extraDesc = packState.extraDesc;
     const stage = document.getElementById('pack-stage');
-    if (stage) stage.innerHTML = '';
+    if (stage) { stage.innerHTML = ''; stage.style.display = 'none'; }
     const sv = rw.shinyVariant || 0;
     const result = document.getElementById('pack-result');
     const badges = [];
@@ -3925,24 +3926,24 @@
     const i = POKEMON.indexOf(m);
     return V_ZONE_KEYS[Math.max(0, i) % 3];
   }
-  function defaultPos(zoneKey, idx, total) {
+  function defaultPos(zoneKey, idx, total, cols) {
     const b = (V_ZONES[zoneKey] || V_ZONES.plaza).box;
     const n = Math.max(1, total);
-    const cols = Math.ceil(Math.sqrt(n));
-    const rows = Math.max(1, Math.ceil(n / cols));
-    const col = idx % cols, row = Math.floor(idx / cols);
+    const c = Math.max(1, cols || Math.ceil(Math.sqrt(n)));
+    const rows = Math.max(1, Math.ceil(n / c));
+    const col = idx % c, row = Math.floor(idx / c);
     return {
-      x: b.x0 + ((col + 0.5) / cols) * (b.x1 - b.x0),
+      x: b.x0 + ((col + 0.5) / c) * (b.x1 - b.x0),
       y: b.y0 + ((row + 0.5) / rows) * (b.y1 - b.y0)
     };
   }
-  function getPos(key, idx, total, zoneKey) {
+  function getPos(key, idx, total, zoneKey, cols) {
     const raw = localStorage.getItem(`jbd_pos_${key}`);
     if (raw) {
       const [x, y] = raw.split(',').map(Number);
       if (isFinite(x) && isFinite(y)) return { x, y };
     }
-    return defaultPos(zoneKey, idx, total);
+    return defaultPos(zoneKey, idx, total, cols);
   }
   function savePos(key, x, y) { localStorage.setItem(`jbd_pos_${key}`, `${x.toFixed(1)},${y.toFixed(1)}`); }
 
@@ -3980,13 +3981,21 @@
     const zoneCounts = {};
     entries.forEach(e => { zoneCounts[e.zone] = (zoneCounts[e.zone] || 0) + 1; });
     const zoneSeen = {};
+    // 구역 가로세로 비율에 맞춰 줄/칸을 계산해 아이패드에서도 서로 겹치지 않게 배치!
+    const cw = canvas.clientWidth || 900, ch = canvas.clientHeight || 600;
+    const zoneCols = {};
+    Object.keys(V_ZONES).forEach(z => {
+      const b = V_ZONES[z].box;
+      const ar = ((b.x1 - b.x0) / (b.y1 - b.y0)) * (cw / ch);
+      zoneCols[z] = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, zoneCounts[z] || 1) * ar * 0.8)));
+    });
     canvas.classList.toggle('v-dense', entries.length > 26);
     canvas.classList.toggle('v-xdense', entries.length > 44);
 
     entries.forEach((ent) => {
       const zi = zoneSeen[ent.zone] || 0;
       zoneSeen[ent.zone] = zi + 1;
-      const pos = getPos(ent.key, zi, zoneCounts[ent.zone], ent.zone);
+      const pos = getPos(ent.key, zi, zoneCounts[ent.zone], ent.zone, zoneCols[ent.zone]);
       const el = document.createElement('div');
       el.className = 'v-entity v-' + ent.kind + (ent.shiny ? ` shiny-v${ent.shiny}` : '');
       el.dataset.key = ent.key;
