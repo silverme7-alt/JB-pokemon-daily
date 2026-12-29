@@ -438,6 +438,68 @@
   .cal-cell.stamped { background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E; }
   .cal-cell.today { box-shadow: inset 0 0 0 2px var(--mint); }
   .cal-cell .c-dot { font-size: 13px; line-height: 1; margin-top: 1px; }
+
+  /* Sound toggle button */
+  .sfx-btn {
+    border: 1.5px solid rgba(255,255,255,0.65); background: rgba(255,255,255,0.88);
+    color: #1E293B; border-radius: 99px; width: 36px; height: 36px;
+    font-size: 17px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0;
+    transition: transform 0.1s ease;
+  }
+  .sfx-btn:active { transform: scale(0.9); }
+
+  /* 3-second rapid-tap bonus box */
+  .rush-box {
+    margin-top: 10px; padding: 12px; border-radius: 16px; text-align: center;
+    background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+    border: 2.5px solid #F59E0B; box-shadow: 0 6px 18px rgba(245,158,11,0.28);
+  }
+  .rush-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 900; color: #92400E; margin-bottom: 8px; }
+  .rush-btn {
+    width: 100%; border: none; border-radius: 14px; padding: 15px 10px;
+    background: linear-gradient(180deg, #FB923C, #EA580C); color: #FFF;
+    font-size: 18px; font-weight: 900; cursor: pointer; letter-spacing: 0.3px;
+    box-shadow: 0 5px 0 #9A3412, 0 8px 16px rgba(234,88,12,0.35);
+    transition: transform 0.05s ease; touch-action: manipulation;
+  }
+  .rush-btn:active { transform: translateY(3px) scale(0.97); box-shadow: 0 2px 0 #9A3412; }
+  .rush-btn:disabled { background: #CBD5E1; box-shadow: none; color: #475569; cursor: default; }
+
+  /* All-clear cheer popup */
+  .cheer-bg {
+    position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,0.68);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .cheer-card {
+    width: 100%; max-width: 340px; border-radius: 26px; padding: 22px 18px 20px;
+    background: linear-gradient(180deg, #FEFCE8 0%, #FFFFFF 55%, #ECFDF5 100%);
+    border: 3px solid #F59E0B; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    animation: cheerPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  }
+  @keyframes cheerPop {
+    0% { opacity: 0; transform: scale(0.45) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .cheer-bubble {
+    display: inline-block; position: relative; background: #1E293B; color: #FEF08A;
+    font-size: 19px; font-weight: 900; padding: 11px 18px; border-radius: 18px;
+    margin-bottom: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+  .cheer-bubble::after {
+    content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+    border-width: 10px 9px 0 9px; border-style: solid;
+    border-color: #1E293B transparent transparent transparent;
+  }
+  .cheer-poke svg {
+    width: 150px; height: 150px; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.18));
+    animation: cheerBounce 0.72s ease-in-out infinite alternate;
+  }
+  @keyframes cheerBounce {
+    0% { transform: translateY(0) scale(1, 0.96); }
+    100% { transform: translateY(-14px) scale(1.04, 1.04); }
+  }
 </style>
 </head>
 <body>
@@ -452,7 +514,10 @@
         <h1 class="title-font">⚡ 정빈이 포켓몬 대시보드</h1>
         <div class="hero-sub">매일 자정 체크박스만 리셋 · 코인 · 레벨 · 포켓몬 · 마을은 계속 유지!</div>
       </div>
-      <span class="chip gold" id="hero-today-chip">오늘</span>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="sfx-btn" id="sfx-toggle" aria-label="효과음 켜기 또는 끄기" title="효과음 켜기/끄기">🔊</button>
+        <span class="chip gold" id="hero-today-chip">오늘</span>
+      </div>
     </div>
     <div class="stats-row">
       <div class="stat-pill"><div class="lbl">레벨</div><div class="val" id="st-lv">Lv.1</div></div>
@@ -600,8 +665,8 @@
         <span class="chip purple" id="battle-wins-chip">승리 0회</span>
       </div>
       <div id="battle-lock" class="hidden" style="text-align:center; padding:22px 10px;">
-        <div style="font-size:42px; margin-bottom:8px;">🔒</div>
-        <h3 class="title-font" style="margin:0 0 6px; font-size:20px;">오늘 숙제 1 · 숙제 2를 끝내면 열려요!</h3>
+        <div id="battle-lock-ico" style="font-size:42px; margin-bottom:8px;">🔒</div>
+        <h3 id="battle-lock-title" class="title-font" style="margin:0 0 6px; font-size:20px;">오늘 숙제 1 · 숙제 2를 끝내면 열려요!</h3>
         <p id="battle-lock-status" style="font-size:13px; color:var(--sub); margin:0 0 14px;"></p>
         <button type="button" class="btn-main" id="go-quest-btn">🎯 퀘스트 하러 가기</button>
       </div>
@@ -634,6 +699,14 @@
               <div class="fighter"><div id="b-foe-svg"></div><div style="font-size:11px; font-weight:800;" id="b-foe-hp-txt">100 / 100</div></div>
             </div>
             <div id="b-log" style="background:rgba(255,255,255,0.9); border-radius:12px; padding:8px 10px; font-size:12px; font-weight:800; text-align:center; min-height:36px;">기술을 눌러 배틀하세요!</div>
+            <div id="rush-box" class="rush-box hidden">
+              <div class="rush-head">
+                <span id="rush-label">⚡ 3초 연타 보너스!</span>
+                <span id="rush-timer">3.0초</span>
+              </div>
+              <button type="button" class="rush-btn" id="rush-btn">⚡ 연타! +1🪙</button>
+              <div id="rush-count" style="font-size:12.5px; font-weight:800; color:#78350F; margin-top:7px;">연타 보너스: 0 / 10🪙</div>
+            </div>
             <div class="pgo-controls">
               <div style="flex:1;">
                 <div class="battle-moves">
@@ -684,6 +757,17 @@
     <div id="modal-art"></div>
     <p id="modal-desc" style="font-size:13px; color:var(--sub); margin:6px 0 14px;"></p>
     <button type="button" class="btn-main" id="modal-close">좋아요! 🎉</button>
+  </div>
+</div>
+
+<!-- All-clear cheer modal -->
+<div id="cheer-bg" class="cheer-bg hidden">
+  <div class="cheer-card">
+    <div class="cheer-bubble title-font">오늘도 성공! 최고야 정빈!</div>
+    <div class="cheer-poke" id="cheer-poke-art"></div>
+    <h3 class="title-font" style="margin:4px 0 6px; font-size:22px; color:#92400E;">🎉 오늘 미션 올클리어!</h3>
+    <p id="cheer-sub" style="font-size:13.5px; font-weight:700; color:#334155; margin:0 0 14px;">하루 올클리어 +50🪙 · 추가 배틀 +5승 오픈! ⚔️</p>
+    <button type="button" class="btn-main" id="cheer-close">신난다! 확인 🎉</button>
   </div>
 </div>
 
@@ -1165,7 +1249,7 @@
     { id: 'rand_normal', kind: 'rand', group: 'normal', name: '2km 초록 알 (일반)', desc: '일반 24종 중 랜덤 부화!', price: 100, ico: eggSvg('#4ADE80') },
     { id: 'rand_rare', kind: 'rand', group: 'normal', name: '5km 노랑 알 (인기)', desc: '랜덤 포켓몬 + 사탕 보너스!', price: 160, ico: eggSvg('#F59E0B') },
     { id: 'rand_legend', kind: 'rand', group: 'legend', name: '10km 보라 알 (전설)', desc: '전설 20종 중 랜덤 부화!', price: 250, ico: eggSvg('#A855F7') },
-    { id: 'pick_bulbasaur', kind: 'pick', monId: 'bulbasaur', name: '이상해씨 확정권', desc: '귀여운 이상해씨 사탕 +1! (진화: 이상해꽃)', price: 200, ico: '🌱' },
+    { id: 'pick_bulbasaur', kind: 'pick', monId: 'bulbasaur', name: '이상해씨 확정권', desc: '귀여운 이상해씨 사탕 +1! (진화: 이상해꽃)', price: 100, ico: '🌱' },
     { id: 'pick_duraludon', kind: 'pick', monId: 'duraludon', name: '두랄루돈 확정권', desc: '강철 빌딩 드래곤 두랄루돈 사탕 +1!', price: 240, ico: '🏢' },
     { id: 'pick_lucario', kind: 'pick', monId: 'lucario', name: '루카리오 확정권', desc: '멋진 루카리오 사탕 +1!', price: 220, ico: '🥊' },
     { id: 'pick_charizard', kind: 'pick', monId: 'charizard', name: '리자몽 확정권', desc: '날개 달린 리자몽 사탕 +1!', price: 300, ico: '🔥' },
@@ -1309,6 +1393,115 @@
   function resizeFx() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
   resizeFx();
   window.addEventListener('resize', resizeFx);
+
+  // === Game Sound Effects (Web Audio API, safe for iOS/iPad Safari) ===
+  let audioCtx = null;
+  function getAudioCtx() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function isMuted() { return localStorage.getItem('jbd_sfx_muted') === '1'; }
+  function updSfxBtn() {
+    const btn = document.getElementById('sfx-toggle');
+    if (btn) btn.textContent = isMuted() ? '🔇' : '🔊';
+  }
+  function playTone(ctx, freq, startOffset, dur, type = 'triangle', gainPeak = 0.14, freqEnd = null) {
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + dur + 0.02);
+  }
+  function sfx(kind, arg = 0) {
+    if (isMuted()) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      if (kind === 'tap') {
+        playTone(ctx, 540, 0, 0.07, 'sine', 0.09, 720);
+      } else if (kind === 'atk') {
+        playTone(ctx, 240, 0, 0.12, 'sawtooth', 0.12, 85);
+        playTone(ctx, 420, 0.04, 0.08, 'square', 0.05, 160);
+      } else if (kind === 'sp') {
+        playTone(ctx, 300, 0, 0.18, 'sawtooth', 0.13, 880);
+        playTone(ctx, 640, 0.12, 0.22, 'triangle', 0.13, 1280);
+      } else if (kind === 'def') {
+        playTone(ctx, 660, 0, 0.11, 'triangle', 0.11, 990);
+        playTone(ctx, 990, 0.09, 0.16, 'sine', 0.09, 1320);
+      } else if (kind === 'coin') {
+        const base = 660 + Math.min(12, arg) * 55;
+        playTone(ctx, base, 0, 0.08, 'sine', 0.13);
+        playTone(ctx, base * 1.4, 0.05, 0.12, 'triangle', 0.12);
+      } else if (kind === 'mission') {
+        playTone(ctx, 523.25, 0, 0.12, 'triangle', 0.13);
+        playTone(ctx, 659.25, 0.09, 0.12, 'triangle', 0.13);
+        playTone(ctx, 783.99, 0.18, 0.22, 'triangle', 0.15);
+      } else if (kind === 'shop') {
+        playTone(ctx, 659.25, 0, 0.10, 'sine', 0.12);
+        playTone(ctx, 783.99, 0.08, 0.10, 'sine', 0.12);
+        playTone(ctx, 987.77, 0.16, 0.10, 'sine', 0.12);
+        playTone(ctx, 1318.5, 0.24, 0.26, 'triangle', 0.14);
+      } else if (kind === 'win') {
+        playTone(ctx, 523.25, 0, 0.12, 'triangle', 0.14);
+        playTone(ctx, 659.25, 0.10, 0.12, 'triangle', 0.14);
+        playTone(ctx, 783.99, 0.20, 0.12, 'triangle', 0.14);
+        playTone(ctx, 1046.5, 0.30, 0.34, 'triangle', 0.16);
+      } else if (kind === 'lose') {
+        playTone(ctx, 330, 0, 0.16, 'triangle', 0.12, 260);
+        playTone(ctx, 250, 0.15, 0.26, 'triangle', 0.11, 180);
+      } else if (kind === 'cheer') {
+        playTone(ctx, 523.25, 0, 0.11, 'triangle', 0.15);
+        playTone(ctx, 659.25, 0.10, 0.11, 'triangle', 0.15);
+        playTone(ctx, 783.99, 0.20, 0.11, 'triangle', 0.15);
+        playTone(ctx, 1046.5, 0.30, 0.16, 'triangle', 0.16);
+        playTone(ctx, 783.99, 0.45, 0.10, 'triangle', 0.14);
+        playTone(ctx, 1046.5, 0.55, 0.42, 'triangle', 0.18);
+      }
+    } catch (e) {}
+  }
+  updSfxBtn();
+  const sfxToggleBtn = document.getElementById('sfx-toggle');
+  if (sfxToggleBtn) {
+    sfxToggleBtn.onclick = () => {
+      localStorage.setItem('jbd_sfx_muted', isMuted() ? '0' : '1');
+      updSfxBtn();
+      if (!isMuted()) sfx('coin', 2);
+    };
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || btn.disabled) return;
+    if (btn.id === 'sfx-toggle' || btn.id === 'rush-btn' || btn.id === 'mv-atk' || btn.id === 'mv-sp' || btn.id === 'mv-def') return;
+    sfx('tap');
+  }, true);
+
+  let pendingCheer = false;
+  function showCheerModal() {
+    const owned = getOwnedMons();
+    const pick = owned.length ? owned.slice().sort((a, b) => getCnt(b.id) - getCnt(a.id))[0] : POKEMON[0];
+    const stg = getStage(getCnt(pick.id));
+    document.getElementById('cheer-poke-art').innerHTML = getMonSvg(pick, stg);
+    document.getElementById('cheer-bg').classList.remove('hidden');
+    burstFireworks(120);
+    setTimeout(() => burstFireworks(80), 420);
+    sfx('cheer');
+  }
+  document.getElementById('cheer-close').onclick = () => {
+    document.getElementById('cheer-bg').classList.add('hidden');
+    setupBattle();
+  };
+
   function burstFireworks(count = 65) {
     const colors = ['#FDE047','#FB7185','#34D399','#60A5FA','#C084FC','#FB923C'];
     const cx = window.innerWidth / 2, cy = window.innerHeight * 0.38;
@@ -1345,7 +1538,13 @@
     document.getElementById('modal-desc').textContent = desc;
     document.getElementById('modal-bg').classList.remove('hidden');
   }
-  document.getElementById('modal-close').onclick = () => document.getElementById('modal-bg').classList.add('hidden');
+  document.getElementById('modal-close').onclick = () => {
+    document.getElementById('modal-bg').classList.add('hidden');
+    if (pendingCheer) {
+      pendingCheer = false;
+      setTimeout(showCheerModal, 140);
+    }
+  };
 
   // Grant Pokemon reward (bonusCandy > 0 for 5km Yellow Egg!)
   function awardPokemon(group, forcedId = null, bonusCandy = 0) {
@@ -1394,6 +1593,7 @@
     const rw = awardPokemon(m.rewardType);
     localStorage.setItem(`jbd_pick_${dk}_${m.id}`, rw.mon.id);
     burstFireworks(70);
+    sfx('mission');
 
     // Check daily all-clear bonus
     const list = getMissions(dayIdx);
@@ -1402,7 +1602,8 @@
     if (allDone && localStorage.getItem(`jbd_daily_bonus_${dk}`) !== '1') {
       localStorage.setItem(`jbd_daily_bonus_${dk}`, '1');
       setNum('jbd_coin', getNum('jbd_coin') + 50);
-      extraMsg = ' · 하루 올클리어 +50🪙!';
+      extraMsg = ' · 하루 올클리어 +50🪙 · 추가 배틀 +5승 오픈!';
+      pendingCheer = true;
     }
 
     // Check weekly all-clear bonus
@@ -1562,6 +1763,7 @@
         setNum('jbd_coin', getNum('jbd_coin') - item.price);
         const rw = awardPokemon(item.group || 'normal', item.monId || null, item.id === 'rand_rare' ? 1 : 0);
         burstFireworks(95);
+        sfx('shop');
         showModal(rw.kicker, rw.mon.stages[rw.stg], getMonSvg(rw.mon, rw.stg), `${rw.note} 마을에 놀러 왔어요! 🏡`);
         renderAll();
       };
@@ -1585,6 +1787,7 @@
           setNum('jbd_coin', getNum('jbd_coin') - prop.price);
           localStorage.setItem(`jbd_prop_${prop.id}`, '1');
           burstFireworks(95);
+          sfx('shop');
           showModal('⚔️ 새 장비 장착!', prop.name, `<div style="font-size:68px; margin:12px 0;">${prop.ico}</div>`, `${prop.desc} · 마을에도 전시됐어요!`);
           renderAll();
         };
@@ -1751,18 +1954,105 @@
     return (mon.group === 'legend' ? 2400 : 1300) + stg * 750 + getCnt(mon.id) * 95 + bonusAtk * 35;
   }
 
+  function getDailyBattleWins(dk) { return getNum(`jbd_battle_wins_${dk}`); }
+  function isTodayAllCleared(dk, dayIdx) {
+    const list = getMissions(dayIdx);
+    return list.length > 0 && list.every(x => isDone(dk, x.id));
+  }
+  function getDailyBattleLimit(dk, dayIdx) {
+    return isTodayAllCleared(dk, dayIdx) ? 10 : 5;
+  }
+
+  let rushTimerInt = null, rushActive = false, rushCoins = 0, rushEndAt = 0;
+  function cleanupRush() {
+    rushActive = false;
+    if (rushTimerInt) { clearInterval(rushTimerInt); rushTimerInt = null; }
+    const box = document.getElementById('rush-box');
+    if (box) box.classList.add('hidden');
+  }
+  function startRushBonus() {
+    cleanupRush();
+    rushActive = true;
+    rushCoins = 0;
+    rushEndAt = Date.now() + 3000;
+    const box = document.getElementById('rush-box');
+    const btn = document.getElementById('rush-btn');
+    const timerEl = document.getElementById('rush-timer');
+    const countEl = document.getElementById('rush-count');
+    const labelEl = document.getElementById('rush-label');
+    if (!box || !btn) return;
+    box.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = '⚡ 연타! +1🪙';
+    labelEl.textContent = '⚡ 3초 연타 보너스!';
+    timerEl.textContent = '3.0초';
+    countEl.textContent = '연타 보너스: 0 / 10🪙';
+
+    const finishRush = () => {
+      if (!rushActive) return;
+      rushActive = false;
+      if (rushTimerInt) { clearInterval(rushTimerInt); rushTimerInt = null; }
+      btn.disabled = true;
+      btn.textContent = `완료! +${rushCoins}🪙`;
+      timerEl.textContent = '0.0초';
+      labelEl.textContent = rushCoins >= 10 ? '🔥 연타 보너스 MAX 달성!' : '⏰ 연타 보너스 종료!';
+      countEl.textContent = `총 획득: 기본 +10🪙 + 연타 +${rushCoins}🪙 = +${10 + rushCoins}🪙`;
+    };
+
+    btn.onclick = () => {
+      if (!rushActive || rushCoins >= 10) return;
+      rushCoins++;
+      setNum('jbd_coin', getNum('jbd_coin') + 1);
+      sfx('coin', rushCoins);
+      burstFireworks(18);
+      countEl.textContent = `연타 보너스: ${rushCoins} / 10🪙`;
+      renderHero();
+      if (rushCoins >= 10) finishRush();
+    };
+
+    rushTimerInt = setInterval(() => {
+      const left = Math.max(0, rushEndAt - Date.now());
+      timerEl.textContent = `${(left / 1000).toFixed(1)}초`;
+      if (left <= 0) finishRush();
+    }, 60);
+  }
+
   function setupBattle() {
+    cleanupRush();
     const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
     const h1 = isDone(dk, 'hw1'), h2 = isDone(dk, 'hw2');
+    const allCleared = isTodayAllCleared(dk, tIdx);
+    const limit = getDailyBattleLimit(dk, tIdx);
+    const wins = getDailyBattleWins(dk);
     const lock = document.getElementById('battle-lock');
+    const lockIco = document.getElementById('battle-lock-ico');
+    const lockTitle = document.getElementById('battle-lock-title');
+    const lockStatus = document.getElementById('battle-lock-status');
     const open = document.getElementById('battle-open');
-    document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
+    document.getElementById('battle-wins-chip').textContent = `오늘 ${Math.min(wins, limit)}/${limit}승 · 누적 ${getNum('jbd_battle_wins')}승`;
     if (!(h1 && h2)) {
       lock.classList.remove('hidden'); open.classList.add('hidden');
-      document.getElementById('battle-lock-status').textContent = `숙제 1: ${h1 ? '완료 ✅' : '미완료 ⬜'} · 숙제 2: ${h2 ? '완료 ✅' : '미완료 ⬜'}`;
+      lockIco.textContent = '🔒';
+      lockTitle.textContent = '오늘 숙제 1 · 숙제 2를 끝내면 열려요!';
+      lockStatus.textContent = `숙제 1: ${h1 ? '완료 ✅' : '미완료 ⬜'} · 숙제 2: ${h2 ? '완료 ✅' : '미완료 ⬜'}`;
+      return;
+    }
+    if (wins >= limit) {
+      lock.classList.remove('hidden'); open.classList.add('hidden');
+      if (!allCleared) {
+        lockIco.textContent = '⭐';
+        lockTitle.textContent = '오늘 기본 배틀 5승 완료!';
+        lockStatus.textContent = '오늘 미션을 모두 올클리어하면 추가 배틀 +5승이 바로 열려요!';
+      } else {
+        lockIco.textContent = '💤';
+        lockTitle.textContent = '오늘 배틀 10승 끝! 내일 다시 열려요!';
+        lockStatus.textContent = '포켓몬들이 푹 쉬러 갔어요. 내일 또 멋진 대결을 펼쳐요!';
+      }
       return;
     }
     lock.classList.add('hidden'); open.classList.remove('hidden');
+    document.getElementById('pgo-arena-wrap').classList.add('hidden');
+    document.getElementById('pgo-picker').classList.remove('hidden');
     renderPartyPicker();
   }
 
@@ -1886,6 +2176,7 @@
     let shieldActive = false;
 
     if (kind === 'atk') {
+      sfx('atk');
       const dmg = 22 + b.atk + Math.floor(Math.random() * 10);
       foe.hp = Math.max(0, foe.hp - dmg);
       spGauge = Math.min(100, spGauge + 35);
@@ -1893,6 +2184,7 @@
       playAnim('b-my-svg', 'anim-lunge-r', 360);
       setTimeout(() => { playAnim('b-foe-svg', 'anim-hit', 420); popDmg('b-foe-svg', `-${dmg}`, 'hit'); drawBattle(); }, 160);
     } else if (kind === 'sp') {
+      sfx('sp');
       spGauge = 0;
       const blocked = foeShields > 0 && Math.random() < 0.35;
       if (blocked) {
@@ -1909,6 +2201,7 @@
         setTimeout(() => { playAnim('b-foe-svg', 'anim-hit', 460); popDmg('b-foe-svg', `⚡-${dmg}!`, 'sp'); drawBattle(); }, 160);
       }
     } else if (kind === 'def') {
+      sfx('def');
       myShields--; shieldActive = true;
       msg = '🛡️ 실드 전개! 상대 공격 완벽 방어!';
       playAnim('b-my-svg', 'anim-shield', 550);
@@ -1921,27 +2214,22 @@
       if (foe.hp <= 0) {
         const nextFoe = foeParty.findIndex(p => p.hp > 0);
         if (nextFoe === -1) {
+          if (battleOver) return;
           battleOver = true;
+          const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
+          const limit = getDailyBattleLimit(dk, tIdx);
+          const dayWins = getDailyBattleWins(dk) + 1;
           setNum('jbd_battle_wins', getNum('jbd_battle_wins') + 1);
-          const dk = getDateKeyForDay(getTodayIdx());
-          const coinKey = `jbd_battle_coin_${dk}`;
-          const isTodayBonusDay = dk === '2026-12-28';
-          const canGetCoin = isTodayBonusDay || localStorage.getItem(coinKey) !== '1';
-          if (canGetCoin) {
-            if (!isTodayBonusDay) localStorage.setItem(coinKey, '1');
-            setNum('jbd_xp', getNum('jbd_xp') + 25);
-            setNum('jbd_coin', getNum('jbd_coin') + 20);
-            burstFireworks(95);
-            document.getElementById('b-log').textContent = isTodayBonusDay
-              ? `🎉 첫날 특별 보너스 승리! +25 XP · +20🪙 획득!`
-              : `🏆 오늘 첫 3:3 완전 승리! +25 XP · +20🪙 획득!`;
-          } else {
-            burstFireworks(60);
-            document.getElementById('b-log').textContent = `🏆 3:3 승리! (오늘 배틀 코인 보상 완료 · 자유 대결)`;
-          }
-          document.getElementById('battle-wins-chip').textContent = `승리 ${getNum('jbd_battle_wins')}회`;
+          setNum(`jbd_battle_wins_${dk}`, dayWins);
+          setNum('jbd_xp', getNum('jbd_xp') + 20);
+          setNum('jbd_coin', getNum('jbd_coin') + 10);
+          burstFireworks(85);
+          sfx('win');
+          document.getElementById('b-log').textContent = `🏆 3:3 승리! 기본 +20 XP · +10🪙! 아래 버튼을 3초간 연타하세요!`;
+          document.getElementById('battle-wins-chip').textContent = `오늘 ${Math.min(dayWins, limit)}/${limit}승 · 누적 ${getNum('jbd_battle_wins')}승`;
           drawBattle();
           renderHero();
+          startRushBonus();
           battleBusy = false;
           return;
         }
@@ -1969,7 +2257,8 @@
           const nextMy = myParty.findIndex(p => p.hp > 0);
           if (nextMy === -1) {
             battleOver = true;
-            document.getElementById('b-log').textContent = '아쉽다! 다시 도전해 보세요!';
+            sfx('lose');
+            document.getElementById('b-log').textContent = '아쉽다! 횟수 차감 없이 바로 다시 도전할 수 있어요!';
           } else {
             myActive = nextMy;
             document.getElementById('b-log').textContent = `${my.mon.stages[my.stg]} 기절! ${myParty[myActive].mon.stages[myParty[myActive].stg]} 출동!`;
@@ -1981,16 +2270,25 @@
     }, 620);
   }
 
-  document.getElementById('pgo-start-btn').onclick = startPgoBattle;
+  document.getElementById('pgo-start-btn').onclick = () => {
+    const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
+    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk, tIdx)) { setupBattle(); return; }
+    cleanupRush();
+    startPgoBattle();
+  };
   document.getElementById('b-back-party').onclick = () => {
-    document.getElementById('pgo-arena-wrap').classList.add('hidden');
-    document.getElementById('pgo-picker').classList.remove('hidden');
-    renderPartyPicker();
+    cleanupRush();
+    setupBattle();
   };
   document.getElementById('mv-atk').onclick = () => turn('atk');
   document.getElementById('mv-sp').onclick = () => turn('sp');
   document.getElementById('mv-def').onclick = () => turn('def');
-  document.getElementById('b-new-btn').onclick = startPgoBattle;
+  document.getElementById('b-new-btn').onclick = () => {
+    const tIdx = getTodayIdx(), dk = getDateKeyForDay(tIdx);
+    if (getDailyBattleWins(dk) >= getDailyBattleLimit(dk, tIdx)) { setupBattle(); return; }
+    cleanupRush();
+    startPgoBattle();
+  };
   document.getElementById('go-quest-btn').onclick = () => switchTab('quest');
 
   // === iOS Clock (20min Timer + Stopwatch) ===
@@ -2039,6 +2337,7 @@
   // === Tab Switching ===
   const tabIds = ['quest','shop','village','timetable','dex','battle'];
   function switchTab(name) {
+    if (name !== 'battle') cleanupRush();
     tabIds.forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== name));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     if (name === 'village') renderVillage();
